@@ -128,7 +128,6 @@ const MATERIAL_CATEGORIES = [
     "ইলেকট্রনিক্স",
   "ইট ভাঙ্গানো মেশিন",
 ];
-];
 const WARD_OPTIONS = Array.from(
   { length: 54 },
   (_, index) => `ওয়ার্ড নং - ${index + 1}`
