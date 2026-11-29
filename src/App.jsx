@@ -1111,7 +1111,7 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
     });
   }, [users, settings, searchProf, searchDiv, searchDist, searchUpazila, searchUnionOrWard, searchArea]);
 
-  const filteredShops = useMemo(() => {
+    const filteredShops = useMemo(() => {
     return shops.filter((s) => {
       if (shopFilterCat && !(s.categories || []).includes(shopFilterCat)) return false;
       if (
@@ -1120,9 +1120,15 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
       ) {
         return false;
       }
+      if (
+        shopFilterUpazila.trim() &&
+        !(s.upazila || "").toLowerCase().includes(shopFilterUpazila.trim().toLowerCase())
+      ) {
+        return false;
+      }
       return true;
     });
-  }, [shops, shopFilterCat, shopFilterDistrict]);
+  }, [shops, shopFilterCat, shopFilterDistrict, shopFilterUpazila]);
 
   const ownersList = useMemo(() => users.filter((u) => u.accountType === "owner"), [users]);
   const providersList = useMemo(() => users.filter((u) => u.accountType === "provider"), [users]);
