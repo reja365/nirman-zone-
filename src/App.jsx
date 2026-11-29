@@ -2548,54 +2548,25 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                           className={`font-bold px-3 py-1.5 rounded-lg ${
                             u.isBlocked
                               ? "bg-amber-500 text-slate-950"
-                              : "bg-rose-600 text-white"
-                          }`}
-                        >
-                          {u.isBlocked ? "আনব্লক" : "ব্লক"}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => handleAdminDeleteUser(u)}
-                          className="bg-slate-800 hover:bg-slate-900 text-white font-bold px-3 py-1.5 rounded-lg"
-                        >
-                          ডিলিট
-                        </button>
-                      </div>
-                    </div>
-                  );
-                });
-            })()}
-                        <p className="text-xs text-slate-500">মালিক / মহাজন</p>
-                        <p className="text-xl font-extrabold">{ownersList.length}</p>
-                      </div>
-                      <div className="bg-white p-4 rounded-2xl border">
-                        <p className="text-xs text-slate-500">সার্ভিস প্রোভাইডার</p>
-                        <p className="text-xl font-extrabold">{providersList.length}</p>
-                      </div>
-                      <div className="bg-white p-4 rounded-2xl border">
-                        <p className="text-xs text-slate-500">অনুমোদিত আয়</p>
-                        <p className="text-xl font-extrabold text-emerald-700">
-                          {totalApprovedIncome} টাকা
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="bg-white p-4 rounded-2xl border space-y-3">
-                      <h3 className="font-extrabold text-sm">
-                        সকল ব্যবহারকারী (মেয়াদোত্তীর্ণ: {expiredProvidersList.length} জন)
-                      </h3>
-                      <div className="space-y-2">
-                        {users.map((u) => {
-                          const st = getMembershipStatus(u, settings);
-                          return (
-                            <div
-                              key={u.id}
-
-                        })}
-                      </div>
+                                                          : "bg-rose-600 text-white"
+                        }`}
+                      >
+                        {u.isBlocked ? "আনব্লক" : "ব্লক"}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleAdminDeleteUser(u)}
+                        className="bg-slate-800 hover:bg-slate-900 text-white font-bold px-3 py-1.5 rounded-lg"
+                      >
+                        ডিলিট
+                      </button>
                     </div>
                   </div>
-                )}
+                );
+              });
+          })()}
+        </div>
+      </div>
 
                 {adminSubTab === "payments" && (
                   <div className="bg-white p-4 rounded-2xl border space-y-3">
