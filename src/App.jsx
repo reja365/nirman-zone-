@@ -662,7 +662,7 @@ export default function App() {
     }
   };
 
-  const handleLogout = () => {
+    const handleLogout = () => {
     setCurrentUserPhone("");
     setIsAdminAuthenticated(false);
     localStorage.removeItem("nirmanzone_active_phone");
@@ -670,6 +670,28 @@ export default function App() {
     showToast("আপনি লগআউট করেছেন।", "info");
   };
 
+  const handleDeleteOwnAccount = async () => {
+    if (!currentUser) return;
+    if (currentUser.accountType !== "provider") {
+      return showToast("শুধুমাত্র সার্ভিস প্রোভাইডার একাউন্ট এখান থেকে ডিলিট করা যাবে।", "error");
+    }
+    const ok = window.confirm(
+      "আপনি কি নিশ্চিতভাবে আপনার একাউন্টটি ডিলিট করতে চান? ডিলিট করলে পরবর্তীতে একই নম্বর দিয়ে নতুন করে রেজিস্ট্রেশন করতে পারবেন।"
+    );
+    if (!ok) return;
+
+    try {
+      const targetDocId = currentUser.id || currentUser.uid || cleanPhone(currentUser.phone);
+      await deleteDoc(doc(db, "nirmanzone_users", targetDocId));
+      setCurrentUserPhone("");
+      setIsAdminAuthenticated(false);
+      localStorage.removeItem("nirmanzone_active_phone");
+      setActiveTab("home");
+      showToast("আপনার একাউন্ট ডিলিট করা হয়েছে। এখন চাইলে নতুন করে একাউন্ট করতে পারেন।", "success");
+    } catch (err) {
+      showToast(`একাউন্ট ডিলিট করতে সমস্যা হয়েছে: ${err.message}`, "error");
+    }
+  };
   const handleToggleLookingForWork = async () => {
     if (!currentUser || currentUser.accountType !== "provider") return;
     try {
