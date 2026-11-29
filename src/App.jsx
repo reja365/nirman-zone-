@@ -768,16 +768,43 @@ export default function App() {
   };
 
   const handleCloseJob = async (jobId) => {
-    try {
-      await updateDoc(doc(db, "nirmanzone_jobs", jobId), {
-        status: "closed",
-        closedAt: new Date().toISOString(),
-      });
-      showToast("কাজ সম্পন্ন হিসেবে বিজ্ঞাপনটি বন্ধ করা হয়েছে।", "success");
-    } catch (err) {
-      showToast(`বন্ধ করতে সমস্যা: ${err.message}`, "error");
-    }
-  };
+      try {
+    await updateDoc(doc(db, "nirmanzone_jobs", jobId), {
+      status: "closed",
+      closedAt: new Date().toISOString(),
+    });
+    showToast("কাজ সম্পন্ন হিসেবে বিজ্ঞাপনটি বন্ধ করা হয়েছে!", "success");
+  } catch (err) {
+    showToast(`বন্ধ করতে সমস্যা: ${err.message}`, "error");
+  }
+};
+
+const handleDeleteJob = async (jobItem) => {
+  if (!currentUser || !jobItem?.id) return;
+  const isOwner =
+    cleanPhone(jobItem.ownerPhone || jobItem.contactPhone) ===
+    cleanPhone(currentUser.phone);
+  if (!isOwner) {
+    showToast("শুধুমাত্র এই কাজের পোস্টদাতা পোস্টটি ডিলিট করতে পারবেন।", "error");
+    return;
+  }
+  const ok = window.confirm(
+    `আপনি কি "${jobItem.title}" কাজের পোস্টটি স্থায়ীভাবে ডিলিট করতে চান?`
+  );
+  if (!ok) return;
+
+  try {
+    await deleteDoc(doc(db, "nirmanzone_jobs", jobItem.id));
+    await writeAuditLog(
+      currentUser.phone,
+      "JOB_DELETED_BY_OWNER",
+      `কাজের পোস্ট ডিলিট: ${jobItem.title} (${jobItem.id})`
+    );
+    showToast("কাজের পোস্টটি সফলভাবে ডিলিট করা হয়েছে।", "success");
+  } catch (err) {
+    showToast(`পোস্ট ডিলিট করতে সমস্যা হয়েছে: ${err.message}`, "error");
+  }
+};
 
   // ==========================================
   // ৭. পেমেন্ট জমা ও অ্যাডমিন অনুমোদন
