@@ -2789,11 +2789,11 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                         </p>
                         <p className="text-slate-600">{log.details}</p>
                         <p className="text-slate-400">
-                          {new Date(log.createdAt).toLocaleString("bn-BD")}
+                          {new Date(log.createdAt).toLocaleString("bn-BD") 
                         </p>
-                      </div>         
-                     ))}
-                  </div>
+                        ))}
+                      </div>  
+                    </div>
                 </main>
 
       {/* =============== নতুন কাজের বিজ্ঞাপন মডাল =============== */}
