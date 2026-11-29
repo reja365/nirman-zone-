@@ -89,7 +89,6 @@ const SERVICE_PROVIDER_PROFESSIONS = [
     "লেজার কাটিং কাঠের",
   "ইট ভাঙ্গানো মেশিন",
 ];
-];
 
 const JOB_CATEGORIES = [
   "নতুন বাড়ি নির্মাণ",
