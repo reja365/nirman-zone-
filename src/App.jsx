@@ -2508,12 +2508,22 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                                 <p className="font-bold text-sm">
                                   {u.fullName} ({u.phone})
                                 </p>
-                                <p className="text-slate-600">
-                                  {u.accountType === "owner"
-                                    ? "মালিক/মহাজন"
-                                    : `সার্ভিস প্রোভাইডার (${u.profession})`}{" "}
-                                  • {st.statusText}
-                                </p>
+                                                <p className="text-slate-600">
+                  {u.accountType === "owner"
+                    ? "মালিক/মহাজন"
+                    : `সার্ভিস প্রোভাইডার (${u.profession})`}
+                  {" · "}
+                  {st.statusText}
+                  {payments.some(
+                    (p) =>
+                      cleanPhone(p.userPhone) === cleanPhone(u.phone) &&
+                      p.status === "pending"
+                  ) && (
+                    <span className="ml-2 inline-block bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">
+                      পেমেন্ট জমা দিয়েছে
+                    </span>
+                  )}
+                </p>
                               </div>
                                             <div className="flex flex-wrap gap-2">
                 {u.accountType === "provider" && !u.isPermanentFree && (
