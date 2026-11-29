@@ -393,7 +393,8 @@ export default function App() {
   const [searchUnionOrWard, setSearchUnionOrWard] = useState("");
   const [searchArea, setSearchArea] = useState("");
   const [shopFilterCat, setShopFilterCat] = useState("");
-  const [shopFilterDistrict, setShopFilterDistrict] = useState("");
+    const [shopFilterDistrict, setShopFilterDistrict] = useState("");
+  const [shopFilterUpazila, setShopFilterUpazila] = useState("");
 
   // পেমেন্ট জমা মডাল স্টেট
   const [showPaymentModal, setShowPaymentModal] = useState(false);
