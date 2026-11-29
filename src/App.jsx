@@ -2561,14 +2561,13 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                         ডিলিট
                       </button>
                     </div>
-                  </div>
-                );
-              });
-          })()}
-        </div>
-      </div>
-
-                {adminSubTab === "payments" && (
+                  </div>                 
+                                      );
+                  });
+            })()}
+          </div>
+          
+                      {adminSubTab === "payments" && (
                   <div className="bg-white p-4 rounded-2xl border space-y-3">
                     <h3 className="font-extrabold text-sm">পেমেন্ট অনুমোদন ও হিসাব</h3>
                     {payments.length === 0 ? (
