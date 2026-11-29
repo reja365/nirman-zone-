@@ -2477,30 +2477,35 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                                   • {st.statusText}
                                 </p>
                               </div>
-                              <div className="flex flex-wrap gap-2">
-                                {u.accountType === "provider" && !u.isPermanentFree && (
-                                  <button
-                                    type="button"
-                                    onClick={() =>
-                                      handleAdminToggleMembership(u, settings.subscriptionDays)
-                                    }
-                                    className="bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg"
-                                  >
-                                    {st.isActive ? "সদস্যপদ বন্ধ করুন" : "সদস্যপদ চালু করুন"}
-                                  </button>
-                                )}
-                                <button
-                                  type="button"
-                                  onClick={() => handleAdminToggleBlock(u)}
-                                  className={`font-bold px-3 py-1.5 rounded-lg ${
-                                    u.isBlocked
-                                      ? "bg-amber-500 text-slate-950"
-                                      : "bg-rose-600 text-white"
-                                  }`}
-                                >
-                                  {u.isBlocked ? "আনব্লক" : "ব্লক"}
-                                </button>
-                              </div>
+                                            <div className="flex flex-wrap gap-2">
+                {u.accountType === "provider" && !u.isPermanentFree && (
+                  <button
+                    type="button"
+                    onClick={() => handleAdminToggleMembership(u, settings.subscriptionDays)}
+                    className="bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg"
+                  >
+                    {st.isActive ? "সদস্যপদ বন্ধ করুন" : "সদস্যপদ চালু করুন"}
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => handleAdminToggleBlock(u)}
+                  className={`font-bold px-3 py-1.5 rounded-lg ${
+                    u.isBlocked
+                      ? "bg-amber-500 text-slate-950"
+                      : "bg-rose-600 text-white"
+                  }`}
+                >
+                  {u.isBlocked ? "আনব্লক" : "ব্লক"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleAdminDeleteUser(u)}
+                  className="bg-slate-800 hover:bg-slate-900 text-white font-bold px-3 py-1.5 rounded-lg"
+                >
+                  ডিলিট
+                </button>
+              </div>
                             </div>
                           );
                         })}
