@@ -3254,10 +3254,9 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
               >
                 বুঝেছি ও বন্ধ করুন
               </button>
-            </div>
-          </div>
-        </div>
+                    </div>
       )}
     </div>
   );
 }
+
