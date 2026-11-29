@@ -2791,12 +2791,14 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                         <p className="text-slate-400">
                           {new Date(log.createdAt).toLocaleString("bn-BD")}
                         </p>
-                      </div>
-                    ))}
-                          </div>
+                      </div>         
+                 ))}             
+                 </div>
       )}
     </div>
-      </main>
+  </main>
+
+                
       {/* ==================== নতুন কাজের বিজ্ঞাপন মডাল ==================== */}
       {showJobModal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 overflow-y-auto">
