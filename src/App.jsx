@@ -1864,13 +1864,24 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                     </p>
                   </div>
 
+                                <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3.5 py-2 rounded-xl text-xs"
+                >
+                  লগআউট
+                </button>
+                {currentUser?.accountType === "provider" && (
                   <button
                     type="button"
-                    onClick={handleLogout}
-                    className="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-3.5 py-2 rounded-xl text-xs"
+                    onClick={handleDeleteOwnAccount}
+                    className="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold px-3.5 py-2 rounded-xl text-xs border border-rose-200"
                   >
-                    লগআউট
+                    একাউন্ট ডিলিট করুন
                   </button>
+                )}
+              </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
