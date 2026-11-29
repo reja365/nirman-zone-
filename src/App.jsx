@@ -1730,14 +1730,21 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                     </option>
                   ))}
                 </select>
-                <input
-                  type="text"
-                  value={shopFilterDistrict}
-                  onChange={(e) => setShopFilterDistrict(e.target.value)}
-                  placeholder="জেলার নাম দিয়ে খুঁজুন"
-                  className="border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
-                />
-              </div>
+                          <input
+            type="text"
+            value={shopFilterDistrict}
+            onChange={(e) => setShopFilterDistrict(e.target.value)}
+            placeholder="জেলার নাম দিয়ে খুঁজুন"
+            className="border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
+          />
+          <input
+            type="text"
+            value={shopFilterUpazila}
+            onChange={(e) => setShopFilterUpazila(e.target.value)}
+            placeholder="উপজেলার নাম দিয়ে খুঁজুন"
+            className="border border-slate-300 rounded-xl px-3 py-2.5 text-sm sm:col-span-2"
+          />
+        </div>
             </div>
 
             {filteredShops.length === 0 ? (
