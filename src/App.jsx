@@ -1082,6 +1082,27 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
     } catch (err) {
       showToast(`ব্যর্থ: ${err.message}`, "error");
     }
+    };
+
+  const handleAdminDeleteUser = async (userItem) => {
+    if (!isAdminAuthenticated || !userItem) return;
+    const ok = window.confirm(
+      `আপনি কি নিশ্চিতভাবে "${userItem.fullName || userItem.phone}" (${userItem.phone}) এর একাউন্টটি ডিলিট করতে চান? ডিলিট করলে পরবর্তীতে একই নম্বর দিয়ে নতুন করে রেজিস্ট্রেশন করতে পারবেন।`
+    );
+    if (!ok) return;
+
+    try {
+      const targetDocId = userItem.id || userItem.uid || cleanPhone(userItem.phone);
+      await deleteDoc(doc(db, "nirmanzone_users", targetDocId));
+      await writeAuditLog(
+        settings.adminPhone,
+        "USER_DELETED",
+        `${userItem.fullName || ""} (${userItem.phone}) এর একাউন্ট ডিলিট করা হয়েছে`
+      );
+      showToast("একাউন্টটি সফলভাবে ডিলিট করা হয়েছে।", "success");
+    } catch (err) {
+      showToast(`একাউন্ট ডিলিট করতে সমস্যা হয়েছে: ${err.message}`, "error");
+    }
   };
 
   const handleSaveSettings = async (e) => {
