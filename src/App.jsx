@@ -126,7 +126,9 @@ const MATERIAL_CATEGORIES = [
   "SS পাইপ",
   "SS বক্স ও মালামাল",
   "হার্ডওয়ার",
-  "ইলেকট্রনিক্স",
+    "ইলেকট্রনিক্স",
+  "ইট ভাঙ্গানো মেশিন",
+];
 ];
 const WARD_OPTIONS = Array.from(
   { length: 54 },
