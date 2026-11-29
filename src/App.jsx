@@ -2792,7 +2792,7 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                           {new Date(log.createdAt).toLocaleString("bn-BD")}
                         </p>
                       </div>         
-                     )}
+                     ))}
                   </div>
                 </main>
 
