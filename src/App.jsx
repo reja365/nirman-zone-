@@ -1568,15 +1568,24 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                           </a>
                         )}
 
-                        {isOwnerOfPost && job.status === "open" && (
-                          <button
-                            type="button"
-                            onClick={() => handleCloseJob(job.id)}
-                            className="bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 px-3.5 rounded-xl text-xs"
-                          >
-                            কাজ সম্পন্ন / বন্ধ করুন
-                          </button>
-                        )}
+                              {isOwnerOfPost && job.status === "open" && (
+        <button
+          type="button"
+          onClick={() => handleCloseJob(job.id)}
+          className="bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 px-3 rounded-xl text-xs"
+        >
+          কাজ সম্পন্ন / বন্ধ করুন
+        </button>
+      )}
+      {isOwnerOfPost && (
+        <button
+          type="button"
+          onClick={() => handleDeleteJob(job)}
+          className="bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs"
+        >
+          পোস্ট ডিলিট করুন
+        </button>
+      )}
 
                         <button
                           type="button"
