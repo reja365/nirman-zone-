@@ -2477,6 +2477,94 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                         <p className="text-xl font-extrabold">{users.length}</p>
                       </div>
                       <div className="bg-white p-4 rounded-2xl border">
+            {(() => {
+              const getUserPriority = (u) => {
+                const st = getMembershipStatus(u, settings);
+                const hasPending = payments.some(
+                  (p) =>
+                    cleanPhone(p.userPhone) === cleanPhone(u.phone) &&
+                    p.status === "pending"
+                );
+                const isUnpaidOrExpired =
+                  u.accountType === "provider" &&
+                  !u.isPermanentFree &&
+                  !st.isActive;
+
+                if (hasPending) return 1; // Approval বাকি -> সবার আগে
+                if (isUnpaidOrExpired) return 2; // পেমেন্ট পরিশোধ করা হয়নি -> দ্বিতীয়
+                return 3; // সক্রিয় বা অন্যান্য -> শেষে
+              };
+
+              return [...users]
+                .sort((a, b) => getUserPriority(a) - getUserPriority(b))
+                .map((u) => {
+                  const st = getMembershipStatus(u, settings);
+                  const pendingPay = payments.find(
+                    (p) =>
+                      cleanPhone(p.userPhone) === cleanPhone(u.phone) &&
+                      p.status === "pending"
+                  );
+                  const isUnpaidOrExpired =
+                    u.accountType === "provider" &&
+                    !u.isPermanentFree &&
+                    !st.isActive;
+
+                  return (
+                    <div
+                      key={u.id}
+                      className="border rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                    >
+                      <div>
+                        <p className="font-bold text-sm">
+                          {u.fullName} ({u.phone})
+                        </p>
+                        <p className="text-slate-600">
+                          {u.accountType === "owner"
+                            ? "মালিক/মহাজন"
+                            : `সার্ভিস প্রোভাইডার (${u.profession})`}
+                          {" · "}
+                          {pendingPay
+                            ? "Approval"
+                            : isUnpaidOrExpired
+                            ? "পেমেন্ট পরিশোধ করা হয়নি"
+                            : st.statusText}
+                        </p>
+                      </div>
+                      <div className="flex flex-wrap gap-2 items-center">
+                        {u.accountType === "provider" &&
+                          !u.isPermanentFree &&
+                          pendingPay && (
+                            <button
+                              type="button"
+                              onClick={() => handleApprovePayment(pendingPay)}
+                              className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg"
+                            >
+                              Approval
+                            </button>
+                          )}
+                        <button
+                          type="button"
+                          onClick={() => handleAdminToggleBlock(u)}
+                          className={`font-bold px-3 py-1.5 rounded-lg ${
+                            u.isBlocked
+                              ? "bg-amber-500 text-slate-950"
+                              : "bg-rose-600 text-white"
+                          }`}
+                        >
+                          {u.isBlocked ? "আনব্লক" : "ব্লক"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleAdminDeleteUser(u)}
+                          className="bg-slate-800 hover:bg-slate-900 text-white font-bold px-3 py-1.5 rounded-lg"
+                        >
+                          ডিলিট
+                        </button>
+                      </div>
+                    </div>
+                  );
+                });
+            })()}
                         <p className="text-xs text-slate-500">মালিক / মহাজন</p>
                         <p className="text-xl font-extrabold">{ownersList.length}</p>
                       </div>
@@ -2502,60 +2590,7 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                           return (
                             <div
                               key={u.id}
-                              className="border rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"
-                            >
-                              <div>
-                                <p className="font-bold text-sm">
-                                  {u.fullName} ({u.phone})
-                                </p>
-                                                <p className="text-slate-600">
-                  {u.accountType === "owner"
-                    ? "মালিক/মহাজন"
-                    : `সার্ভিস প্রোভাইডার (${u.profession})`}
-                  {" · "}
-                  {st.statusText}
-                  {payments.some(
-                    (p) =>
-                      cleanPhone(p.userPhone) === cleanPhone(u.phone) &&
-                      p.status === "pending"
-                  ) && (
-                    <span className="ml-2 inline-block bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded-full">
-                      পেমেন্ট জমা দিয়েছে
-                    </span>
-                  )}
-                </p>
-                              </div>
-                                            <div className="flex flex-wrap gap-2">
-                {u.accountType === "provider" && !u.isPermanentFree && (
-                  <button
-                    type="button"
-                    onClick={() => handleAdminToggleMembership(u, settings.subscriptionDays)}
-                    className="bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg"
-                  >
-                    {st.isActive ? "সদস্যপদ বন্ধ করুন" : "সদস্যপদ চালু করুন"}
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => handleAdminToggleBlock(u)}
-                  className={`font-bold px-3 py-1.5 rounded-lg ${
-                    u.isBlocked
-                      ? "bg-amber-500 text-slate-950"
-                      : "bg-rose-600 text-white"
-                  }`}
-                >
-                  {u.isBlocked ? "আনব্লক" : "ব্লক"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleAdminDeleteUser(u)}
-                  className="bg-slate-800 hover:bg-slate-900 text-white font-bold px-3 py-1.5 rounded-lg"
-                >
-                  ডিলিট
-                </button>
-              </div>
-                            </div>
-                          );
+
                         })}
                       </div>
                     </div>
