@@ -2794,11 +2794,10 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                       </div>
                     ))}
                   </div>
-                )}
-                            </div>
-            )}
-          </div>
-        )}
+                          )}
+        </div>
+      )}
+    </div>
       </main>
 
       {/* ==================== নতুন কাজের বিজ্ঞাপন মডাল ==================== */}
