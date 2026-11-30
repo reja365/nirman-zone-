@@ -2793,11 +2793,12 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
               ))}
             </div>
           )}
-        </div>
-      )}
-    </main>
+                </div>
+      </div>
+    )}
+  </main>
 
-      {/* =============== নতুন কাজের বিজ্ঞাপন মডাল =============== */}
+{/* =============== নতুন কাজের বিজ্ঞাপন মডাল =============== */}
       {showJobModal && (
         <div className="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 overflow-y-auto">
           <form
