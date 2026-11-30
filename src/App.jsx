@@ -2739,7 +2739,6 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
               className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
             />
 
-            <div className="grid grid-cols-1 sm:grid
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <select
                 value={jobDivision}
