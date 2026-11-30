@@ -2790,10 +2790,11 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                     {new Date(log.createdAt).toLocaleString("bn-BD")}
                   </p>
                 </div>
-              ))}
-            </div>
-          )}
-        </main>
+                          </div>
+          </div>
+        </div>
+      )}
+    </main>
 
       {/* =============== নতুন কাজের বিজ্ঞাপন মডাল =============== */}
       {showJobModal && (
