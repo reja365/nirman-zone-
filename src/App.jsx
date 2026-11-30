@@ -2741,8 +2741,6 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                           className="w-full border rounded-xl px-3 py-2 text-sm"
                         />
                       </div>
-                    </div>
-
                     <div>
                       <label className="block text-xs font-bold mb-1">অ্যাডমিন মোবাইল নম্বর</label>
                       <input
