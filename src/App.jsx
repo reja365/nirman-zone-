@@ -2778,7 +2778,7 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                     </button>
                   </form>
                 )}
-                          {adminSubTab === "logs" && (
+                                    {adminSubTab === "logs" && (
             <div className="bg-white p-4 rounded-2xl border space-y-2">
               <h3 className="font-extrabold text-sm">নিরাপত্তা ও কার্যক্রমের রেকর্ড (Audit Log)</h3>
               {auditLogs.map((log) => (
@@ -2792,8 +2792,7 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                   </p>
                 </div>
               ))}
-                        </div>
-          </div>
+            </div>
           )}
         </main>
 
