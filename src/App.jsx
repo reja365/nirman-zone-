@@ -2778,23 +2778,21 @@ await updateDoc(doc(db, "nirmanzone_users", targetDocId), {
                     </button>
                   </form>
                 )}
-
-                {adminSubTab === "logs" && (
-                  <div className="bg-white p-4 rounded-2xl border space-y-2">
-                    <h3 className="font-extrabold text-sm">নিরাপত্তা ও কার্যক্রমের রেকর্ড (Audit Log)</h3>
-                    {auditLogs.map((log) => (
-                      <div key={log.id} className="border-b pb-2 text-xs">
-                        <p className="font-bold">
-                          {log.action} • {log.actorPhone}
-                        </p>
-                        <p className="text-slate-600">{log.details}</p>
-                                            <p className="text-slate-400">
-                      {new Date(log.createdAt).toLocaleString("bn-BD")}
-                    </p>
-                  </div>        
-                  ))}
+                          {adminSubTab === "logs" && (
+            <div className="bg-white p-4 rounded-2xl border space-y-2">
+              <h3 className="font-extrabold text-sm">নিরাপত্তা ও কার্যক্রমের রেকর্ড (Audit Log)</h3>
+              {auditLogs.map((log) => (
+                <div key={log.id} className="border-b pb-2 text-xs">
+                  <p className="font-bold">
+                    {log.action} • {log.actorPhone}
+                  </p>
+                  <p className="text-slate-600">{log.details}</p>
+                  <p className="text-slate-400">
+                    {new Date(log.createdAt).toLocaleString("bn-BD")}
+                  </p>
+                </div>
+              ))}
             </div>
-          </div>
           )}
         </main>
 
