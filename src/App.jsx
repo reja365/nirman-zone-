@@ -1894,7 +1894,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                     <p className="text-xs text-slate-600">
                       {currentUser.accountType === "owner"
                         ? "মালিক / গ্রাহক (ফ্রি অ্যাকাউন্ট)"
-                        : `সার্ভিস প্রোভাইডার • ${currentUser.profession}`}
+                                              : `মিস্ত্রি ও দোকানদার (নির্মাণ সামগ্রী বিক্রেতা) • ${currentUser.profession}`}
                     </p>
                   </div>
 
