@@ -1363,7 +1363,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                 বাড়ির মালিক, মিস্ত্রি, ঠিকাদার ও নির্মাণসামগ্রীর বিশ্বস্ত ঠিকানা
               </h2>
               <p className="text-sm text-slate-600 mt-1">
-                মালিক ও গ্রাহকের জন্য সম্পূর্ণ ফ্রি। সার্ভিস প্রোভাইডারের জন্য {settings.subscriptionFee} টাকায় {settings.subscriptionDays} দিনের সদস্যপদ (বিকাশ: {settings.bkashNumber})।
+                মালিক ও গ্রাহক অ্যাকাউন্ট সম্পূর্ণ ফ্রি। মিস্ত্রি ও দোকানদারদের জন্য {settings.subscriptionFee} টাকা ({settings.subscriptionDays} দিনের সদস্যপদ (বিকাশ: {settings.bkashNumber}))
               </p>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
