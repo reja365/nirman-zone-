@@ -2181,10 +2181,38 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                               return (
                                 <button
                                   key={cat}
-                                  type="button"
-                             
+                                  type="button"                   
                           </div>
                         </div>
+                            <input
+        type="text"
+        value={regShopName}
+        onChange={(e) => setRegShopName(e.target.value)}
+        placeholder="দোকানের নাম"
+        className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+      />  
+                {regAccountType === "provider" &&
+        !regShopName.trim() &&
+        regShopCategories.length === 0 && (
+          <>
+            <select
+              value={regProfession}
+              onChange={(e) => setRegProfession(e.target.value)}
+              className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"
+            >
+              {SERVICE_PROVIDER_PROFESSIONS.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+            <input
+              type="text"
+              value={regExperience}
+              onChange={(e) => setRegExperience(e.target.value)}
+              placeholder="অভিজ্ঞতা (যেমন: ৫ বছর)"
+              className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
+            />
                       </>
                     )}
 
