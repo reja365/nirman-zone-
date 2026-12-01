@@ -2171,7 +2171,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                             value={regShopName}
                             onChange={(e) => setRegShopName(e.target.value)}
                             placeholder="দোকানের নাম"
-         {regAccountType === "provider" && !regShopName.trim() && regShopCategories.length === 0 && (
+               {regAccountType === "provider" && !regShopName.trim() && regShopCategories.length === 0 && (
   <>
     <select
       value={regProfession}
