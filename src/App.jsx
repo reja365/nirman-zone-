@@ -2181,7 +2181,8 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                               return (
                                 <button
                                   key={cat}
-                                  type="button"                   
+                                  type="button"   
+                                  >
                           </div>
                         </div>
                             <input
