@@ -2167,34 +2167,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                             নির্মাণসামগ্রীর দোকান থাকলে নাম ও পণ্য সিলেক্ট করুন
                           </p>
                           <input
-                            type="text"
-                            value={regShopName}
-                            onChange={(e) => setRegShopName(e.target.value)}
-                            placeholder="দোকানের নাম"
-               {regAccountType === "provider" && !regShopName.trim() && regShopCategories.length === 0 && (
-  <>
-    <select
-      value={regProfession}
-      onChange={(e) => setRegProfession(e.target.value)}
-      className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"
-    >
-      {SERVICE_PROVIDER_PROFESSIONS.map((p) => (
-        <option key={p} value={p}>
-          {p}
-        </option>
-      ))}
-    </select>
-
-    <input
-      type="text"
-      value={regExperience}
-      onChange={(e) => setRegExperience(e.target.value)}
-      placeholder="অভিজ্ঞতা (যেমন: ৫ বছর)"
-      className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
-    />
-  </>
-)}
-        
+                            
                             className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
                           />
 
@@ -2209,7 +2182,37 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                                 <button
                                   key={cat}
                                   type="button"
-                                  onClick={() => toggleShopCategory(cat)}
+                             type="text"
+              value={regShopName}
+              onChange={(e) => setRegShopName(e.target.value)}
+              placeholder="দোকানের নাম"
+              className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
+            />
+
+      {regAccountType === "provider" && !regShopName.trim() && regShopCategories.length === 0 && (
+        <>
+          <select
+            value={regProfession}
+            onChange={(e) => setRegProfession(e.target.value)}
+            className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white"
+          >
+            {SERVICE_PROVIDER_PROFESSIONS.map((p) => (
+              <option key={p} value={p}>
+                {p}
+              </option>
+            ))}
+          </select>
+
+          <input
+            type="text"
+            value={regExperience}
+            onChange={(e) => setRegExperience(e.target.value)}
+            placeholder="অভিজ্ঞতা (যেমন: ৫ বছর)"
+            className="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm"
+          />
+        </>
+      )}
+                   onClick={() => toggleShopCategory(cat)}
                                   className={`px-2.5 py-1 rounded-full text-xs font-bold border ${
                                     active
                                       ? "bg-amber-500 text-slate-950 border-amber-600"
