@@ -2185,6 +2185,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
           })}
         </div>
       </div>
+      </>
                     </div>
                             <input
         type="text"
