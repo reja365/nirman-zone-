@@ -36,7 +36,7 @@ const analytics = getAnalytics(app);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const DEFAULT_ADMIN_PHONE = "01920090430";
+const DEFAULT_ADMIN_PHONE = "01920098340";
 const SPECIAL_FREE_PROVIDER_PHONE = "01944121530";
 const SPECIAL_FREE_PROVIDER_PROFESSION = "গ্রিল মিস্ত্রি";
 
