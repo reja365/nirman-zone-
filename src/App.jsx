@@ -2166,11 +2166,6 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                           <p className="text-xs font-extrabold text-slate-800">
                             নির্মাণসামগ্রীর দোকান থাকলে নাম ও পণ্য সিলেক্ট করুন
                           </p>
-                          <input
-                            
-                            className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
-                          />
-
                           <p className="text-xs font-bold text-amber-900">
                             নির্বাচিত পণ্য সামগ্রী: {regShopCategories.length}টি
                           </p>
@@ -2181,10 +2176,14 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                               return (
                                 <button
                                   key={cat}
-                                  type="button"   
-                                  >
-                          </div>
-                        </div>
+                                                type="button"
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+      </div>
                             <input
         type="text"
         value={regShopName}
