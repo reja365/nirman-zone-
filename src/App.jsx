@@ -46,7 +46,7 @@ const DEFAULT_SETTINGS = {
   subscriptionFee: 50,
   subscriptionDays: 90,
   adminPhone: DEFAULT_ADMIN_PHONE,
-  adminEmailOrContact: "01920090430",
+  adminEmailOrContact: "01920098340",
 };
 
 const SERVICE_PROVIDER_PROFESSIONS = [
