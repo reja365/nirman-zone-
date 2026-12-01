@@ -2132,7 +2132,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                             : "bg-white border-slate-300 text-slate-700"
                         }`}
                       >
-                        সার্ভিস প্রোভাইডার / বিক্রেতা
+                        মিস্ত্রি / দোকানদার (নির্মাণ সামগ্রী বিক্রেতা)
                       </button>
                     </div>
 
