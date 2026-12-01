@@ -583,13 +583,21 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
       const selectedShopCategories =
         regShopCategories.length > 0 ? regShopCategories : [];
 
+            const isShopRegistration =
+        regAccountType === "provider" &&
+        (Boolean(regShopName.trim()) || selectedShopCategories.length > 0);
+
       const userDoc = {
         uid,
         phone: cleaned,
         fullName: regName.trim(),
         accountType: regAccountType,
-        profession: regAccountType === "provider" ? regProfession : "",
-        experience: regAccountType === "provider" ? regExperience.trim() : "",
+        profession:
+          regAccountType === "provider" && !isShopRegistration ? regProfession : "",
+        experience:
+          regAccountType === "provider" && !isShopRegistration
+            ? regExperience.trim()
+            : "",
         shopName: regAccountType === "provider" ? regShopName.trim() : "",
         shopCategories: regAccountType === "provider" ? selectedShopCategories : [],
         bio: "",
