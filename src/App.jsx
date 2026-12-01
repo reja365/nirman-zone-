@@ -1691,7 +1691,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
 
             {filteredProviders.length === 0 ? (
               <div className="bg-white rounded-2xl p-8 text-center text-slate-500 text-sm border border-slate-200">
-                এই অনুযায়ী সক্রিয় কোনো সার্ভিস প্রোভাইডার পাওয়া যায়নি।
+                এই অনুযায়ী সক্রিয় কোনো মিস্ত্রি বা দোকানদার পাওয়া যায়নি।
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
