@@ -2161,7 +2161,8 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                     />
 
                         {regAccountType === "provider" && !regProfession && !regExperience.trim() && (
-  <div className="border-t pt-3 space-y-2">
+  <>
+    <div className="border-t pt-3 space-y-2">
 
                           <p className="text-xs font-extrabold text-slate-800">
                             নির্মাণসামগ্রীর দোকান থাকলে নাম ও পণ্য সিলেক্ট করুন
@@ -2192,6 +2193,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
         placeholder="দোকানের নাম"
         className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
       />  
+                      </>
                     )}
                 {regAccountType === "provider" &&
         !regShopName.trim() &&
