@@ -1606,7 +1606,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
           <div className="space-y-4">
             <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
               <h2 className="text-lg font-extrabold text-slate-900">
-                মিস্ত্রি ও সার্ভিস প্রোভাইডার খুঁজুন
+                মিস্ত্রি ও দোকানদার (নির্মাণ সামগ্রী বিক্রেতা) খুঁজুন
               </h2>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
