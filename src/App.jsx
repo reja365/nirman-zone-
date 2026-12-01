@@ -637,7 +637,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
       await writeAuditLog(
         cleaned,
         "USER_REGISTER",
-        `নতুন ${regAccountType === "owner" ? "মালিক/গ্রাহক" : "সার্ভিস প্রোভাইডার"}: ${regName.trim()}`
+        `নতুন ${regAccountType === "owner" ? "মালিক/গ্রাহক" : "মিস্ত্রি ও দোকানদার"}: ${regName.trim()}`
       );
 
       setCurrentUserPhone(cleaned);
