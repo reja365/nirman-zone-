@@ -22,7 +22,7 @@ import {
 import { getAnalytics } from "firebase/analytics";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyB02LNJfudva_WN9QWFR9EZbSx0th8fxBz0",
+  apiKey: "AIzaSyB02LNJfuOva_WN9QWFR9EZbSx0th8fxBz0",
   authDomain: "nirman-zone.firebaseapp.com",
   projectId: "nirman-zone",
   storageBucket: "nirman-zone.firebasestorage.app",
