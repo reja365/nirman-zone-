@@ -677,7 +677,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
   const handleDeleteOwnAccount = async () => {
     if (!currentUser) return;
     if (currentUser.accountType !== "provider") {
-      return showToast("শুধুমাত্র সার্ভিস প্রোভাইডার অ্যাকাউন্ট ডিলিট করা যাবে।", "error");
+      return showToast("শুধুমাত্র মিস্ত্রি ও দোকানদার অ্যাকাউন্টই ডিলিট করা যাবে।", "error");
     }
 
     const ok = window.confirm(
