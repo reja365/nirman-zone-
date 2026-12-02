@@ -2191,8 +2191,8 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
         placeholder="দোকানের নাম"
         className="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm"
       />  
-                      </>
-                    )}
+        </div>
+      )}
                 {regAccountType === "provider" &&
         !regShopName.trim() &&
         regShopCategories.length === 0 && (
