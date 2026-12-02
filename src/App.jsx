@@ -3212,7 +3212,6 @@ function AccountSection({
             রেজিস্ট্রেশন সম্পন্ন করুন
           </button>
         </form>
-      )}
     </div>
   );
                       }
