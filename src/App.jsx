@@ -1241,13 +1241,9 @@ export default function App() {
         </div>
       </header>
 
-      {/* মূল কন্টেন্ট এরিয়া */}
-      <main className="max-w-3xl mx-auto px-3.5 pt-4 space-y-5">
-        {activeTab === "home" && (
-          <div className="space-y-5">
-                      {/* হিরো ব্যানার */}
+                {/* হিরো ব্যানার */}
           <div className="bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-900 rounded-3xl p-5 shadow-xl border border-emerald-700/40">
-            <h2 className="text-2xl font-black leading-snug text-red-500">
+            <h2 className="text-2xl font-black leading-snug text-yellow-400">
               ঘরে বসেই খুঁজুন বিশ্বস্ত মিস্ত্রি, কাজের পোস্ট ও নির্মাণ সামগ্রীর দোকান
             </h2>
           </div>
