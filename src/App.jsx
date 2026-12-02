@@ -2320,6 +2320,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
                     >
                       {submittingAuth ? "অ্যাকাউন্ট তৈরি হচ্ছে..." : "রেজিস্ট্রেশন সম্পন্ন করুন"}
                     </button>
+                      </>
                   </form>
                 )}
               </div>
