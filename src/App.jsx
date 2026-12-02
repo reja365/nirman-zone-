@@ -3025,7 +3025,6 @@ function AccountSection({
         </button>
       </div>
 
-     authMode === "login" ? (
         <form
           onSubmit={handleLogin}
           className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3"
@@ -3048,7 +3047,6 @@ function AccountSection({
             প্রোফাইলে প্রবেশ করুন
           </button>
         </form>
-      ) : (
         <form
           onSubmit={handleRegister}
           className="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-3.5"
