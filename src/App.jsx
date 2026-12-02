@@ -1246,10 +1246,6 @@ export default function App() {
         {activeTab === "home" && (
           <div className="space-y-5">
             {/* হিরো ব্যানার */}
-            <div className="bg-gradient-to-br from-slate-900 via-emerald-950 to-teal-900 text-white rounded-3xl p-5 shadow-xl border border-emerald-700/40">
-              <span className="inline-block bg-amber-400 text-slate-950 text-[11px] font-black px-3 py-1 rounded-full mb-2">
-                সমগ্র বাংলাদেশ • ৮ বিভাগ • ৬৪ জেলা • সব থানা, ইউনিয়ন ও ওয়ার্ড
-              </span>
               <h2 className="text-2xl font-black leading-snug">
                 ঘরে বসেই খুঁজুন বিশ্বস্ত মিস্ত্রি, কাজের পোস্ট ও নির্মাণ সামগ্রীর দোকান
               </h2>
