@@ -862,68 +862,13 @@ function getProviderStatusInfo(user) {
 
 // ==========================================
 // ১০. ডিফল্ট ডেমো ডেটা (প্রথমবার ওপেন হলে)
-// ==========================================
-const INITIAL_USERS = [
-  {
-    id: "u-1",
-    name: "মোঃ করিম মিয়া",
-    phone: "01711000001",
-    accountType: "owner",
-    division: "ঢাকা",
-    district: "গাজীপুর",
-    upazila: "কালিয়াকৈর",
-    unionName: "চন্দ্রা ইউনিয়ন",
-    ward: "ওয়ার্ড নং - ০৩",
-    villageOrMoholla: "সফিপুর বাজার",
-    isApproved: true,
-    isBlocked: false,
-    paymentStatus: "none",
-    paidUntil: null,
-    createdAt: Date.now() - 10 * DAY_MS,
-  },
-  {
-    id: "u-2",
-    name: "রফিকুল ইসলাম",
-    phone: "01811000002",
-    accountType: "provider",
-    providerCategory: "mistri",
-    profession: "রাজমিস্ত্রি (Mason)",
-    experience: "৮ বছর",
-    shopName: "",
-    shopCategories: [],
-    division: "ঢাকা",
-    district: "ঢাকা",
-    upazila: "সাভার",
-    unionName: "আশুলিয়া ইউনিয়ন",
-    ward: "ওয়ার্ড নং - ০৫",
-    villageOrMoholla: "বাইপাইল",
-    isApproved: true,
-    isBlocked: false,
-    paymentStatus: "paid",
-    paidUntil: Date.now() + 75 * DAY_MS,
-    lastTrxId: "BKS998877",
-    paymentMethod: "বিকাশ",
-    createdAt: Date.now() - 15 * DAY_MS,
-  },
-  {
-    id: "u-3",
-    name: "আল-মদিনা বিল্ডার্স সাপ্লাই",
-    phone: "01911000003",
-    accountType: "provider",
-    providerCategory: "shop",
-    profession: "",
-    experience: "",
-    shopName: "আল-মদিনা নির্মাণ সামগ্রী বিতান",
-    shopCategories: [
-      "সিমেন্ট (Cement)",
-      "রড / এমএস বার (MS Rod)",
-      "ইট - ১ নং / পিকেট / খোয়া (Bricks & Khoa)",
-
+// ========================================== 
 const INITIAL_USERS = [];
+const INITIAL_JOBS = [];
 
 // ==========================================
 // ১১. মূল অ্যাপ কম্পোনেন্ট ও স্টেটসমূহ
-// ==========================================
+============================
 export default function App() {
   const [users, setUsers] = useState(() => {
     try {
