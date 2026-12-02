@@ -2184,10 +2184,7 @@ const writeAuditLog = async (actorPhone, action, details = "") => {
             );
           })}
         </div>
-      </div>
-      </>
-                    </div>
-                            <input
+                        <input
         type="text"
         value={regShopName}
         onChange={(e) => setRegShopName(e.target.value)}
