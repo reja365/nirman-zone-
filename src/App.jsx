@@ -3220,6 +3220,14 @@ function AdminSection({
         u.id === userId ? { ...u, isBlocked: !u.isBlocked } : u
       )
     );
+    const targetUser = users.find((u) => u.id === userId);
+if (targetUser) {
+  updateDoc(doc(db, "users", userId), {
+    isBlocked: !targetUser.isBlocked,
+  }).catch((err) => {
+    console.error("Block toggle error:", err);
+  });
+}
     showToast("ইউজার ব্লক স্ট্যাটাস পরিবর্তন করা হয়েছে।");
   };
 
