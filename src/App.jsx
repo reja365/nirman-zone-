@@ -3234,6 +3234,10 @@ if (targetUser) {
   // ইউজার স্থায়ীভাবে ডিলিট করা
   const handleDeleteUser = (userId) => {
     setUsers((prev) => prev.filter((u) => u.id !== userId));
+    deleteDoc(doc(db, "users", userId)).catch((err) => {
+  console.error("Delete user error:", err);
+});
+   
     showToast("অ্যাকাউন্ট ডিলিট করা হয়েছে।");
   };
 
