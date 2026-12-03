@@ -2537,6 +2537,14 @@ function AccountSection({
           : u
       )
     );
+    updateDoc(doc(db, "users", currentUser.id), {
+  paymentMethod: selectedMethod,
+  senderPhone: senderPhone.trim(),
+  lastTrxId: trxId.trim(),
+  paymentStatus: "pending_approval",
+}).catch((err) => {
+  console.error("Payment update error:", err);
+});
     setSenderPhone("");
     setTrxId("");
     showToast(
