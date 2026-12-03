@@ -3142,7 +3142,7 @@ function AdminSection({
     e.preventDefault();
     if (
       phoneInput.trim() === APP_CONFIG.adminPhone.trim() &&
-      pinInput.trim() === APP_CONFIG.adminPin.trim()
+      pinInput.trim() === String(adminPinFromDb || "").trim()
     ) {
       setIsUnlocked(true);
       showToast("এডমিন প্যানেলে স্বাগতম!");
