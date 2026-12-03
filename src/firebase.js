@@ -1,21 +1,15 @@
-// Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+import { getFirestore } from "firebase/firestore";
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyB02LNjfuOva_WN3QMF9EZbSx01W8fxBz8",
+  apiKey: "AIzaSyB02LNJfuDva_WH3QBF9EZbSx0tW8fxBz8",
   authDomain: "nirman-zone.firebaseapp.com",
   projectId: "nirman-zone",
   storageBucket: "nirman-zone.firebasestorage.app",
-  messagingSenderId: "964321389020",
-  appId: "1:964321389020:web:b0c286a4cb41bda16bc719",
-  measurementId: "G-52ZMXCD67F"
+  messagingSenderId: "964321309020",
+  appId: "1:964321309020:web:b0c286a4cb41bda16fc719",
+  measurementId: "G-522MKCDE7F"
 };
 
-// Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+export const db = getFirestore(app);
