@@ -1,3 +1,5 @@
+import { db } from "./firebase";
+import { collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc } from "firebase/firestore";
 import React, { useState, useEffect, useMemo } from "react";
 
 // ==========================================
