@@ -3202,6 +3202,14 @@ function AdminSection({
           : u
       )
     );
+    updateDoc(doc(db, "users", userId), {
+  isApproved: true,
+  isBlocked: false,
+  paymentStatus: "paid",
+  paidUntil: newPaidUntil,
+}).catch((err) => {
+  console.error("Approve user error:", err);
+});
     showToast("অ্যাপ্রুভাল দেওয়া হয়েছে এবং ৯০ দিনের মেয়াদ সক্রিয় করা হয়েছে।");
   };
 
