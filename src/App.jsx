@@ -861,6 +861,28 @@ function getProviderStatusInfo(user) {
     daysRemaining: 0,
   };
 }
+function getExpiryReminderForToday(user) {
+  if (!user || user.accountType === "owner" || user.isBlocked || !user.isApproved || !user.paidUntil) {
+    return null;
+  }
+  const diffMs = Number(user.paidUntil) - Date.now();
+  if (diffMs <= 0) return null;
+
+  const daysLeft = Math.ceil(diffMs / DAY_MS);
+  if (daysLeft < 1 || daysLeft > 3) return null;
+
+  const todayKey = new Date().toISOString().slice(0, 10);
+  const storageKey = `nirmanExpiryNotice_${user.id}_${daysLeft}_${todayKey}`;
+
+  const message =
+    daysLeft === 3
+      ? "সতর্কবার্তা: আপনার কানেকশনের মেয়াদ আর মাত্র ৩ দিন বাকি আছে। ৩ দিন পর কানেকশন বন্ধ হয়ে যাবে।"
+      : daysLeft === 2
+      ? "জরুরি সতর্কবার্তা: আপনার কানেকশনের মেয়াদ আর মাত্র ২ দিন বাকি আছে। ২ দিন পর কানেকশন বন্ধ হয়ে যাবে।"
+      : "চূড়ান্ত সতর্কবার্তা: আপনার কানেকশনের মেয়াদ আর মাত্র ১ দিন বাকি আছে! আজই পেমেন্ট না করলে কাল কানেকশন বন্ধ হয়ে যাবে।";
+
+  return { daysLeft, storageKey, message };
+}
 
 // ==========================================
 // ১০. ডিফল্ট ডেমো ডেটা (প্রথমবার ওপেন হলে)
