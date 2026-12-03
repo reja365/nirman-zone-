@@ -3466,6 +3466,9 @@ if (targetUser) {
                 type="button"
                 onClick={() => {
                   setJobs((prev) => prev.filter((item) => item.id !== j.id));
+                  deleteDoc(doc(db, "jobs", j.id)).catch((err) => {
+  console.error("Admin job delete error:", err);
+});
                   showToast("কাজের পোস্ট ডিলিট করা হয়েছে।");
                 }}
                 className="bg-rose-100 text-rose-800 text-xs font-bold px-3 py-1.5 rounded-xl shrink-0"
