@@ -2420,6 +2420,10 @@ function AccountSection({
     };
 
     setUsers((prev) => [newUser, ...prev]);
+    setDoc(doc(db, "users", newUser.id), newUser).catch((err) => {
+  console.error("User save error:", err);
+});
+   
     setCurrentUserId(newUser.id);
     showToast(
       accountType === "owner"
