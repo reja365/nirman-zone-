@@ -2494,6 +2494,24 @@ function AccountSection({
           : u
       )
     );
+    updateDoc(doc(db, "users", currentUser.id), {
+  name: editName.trim() || currentUser.name,
+  phone: editPhone.trim() || currentUser.phone,
+  providerCategory: updatedCategory,
+  profession: finalProf,
+  experience: finalExp,
+  shopName: finalShop,
+  shopCategories: finalCats,
+  division: editDivision,
+  district: editDistrict,
+  upazila: editUpazila,
+  unionName: editUnionName.trim(),
+  ward: editWard,
+  villageOrMoholla: editVillageOrMoholla.trim(),
+}).catch((err) => {
+  console.error("Profile update error:", err);
+});
+    
     setIsEditingProfile(false);
     showToast("প্রোফাইল তথ্য আপডেট করা হয়েছে।");
   };
