@@ -1609,6 +1609,7 @@ export default function App() {
             sortedProviders={sortedProvidersForAdmin}
             ownerUsers={ownerUsersList}
             showToast={showToast}
+            adminPinFromDb={adminPinFromDb}
           />
         )}
       </main>
@@ -3132,6 +3133,7 @@ function AdminSection({
   sortedProviders,
   ownerUsers,
   showToast,
+  adminPinFromDb,
 }) {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [phoneInput, setPhoneInput] = useState("");
