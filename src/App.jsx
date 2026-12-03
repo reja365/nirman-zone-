@@ -889,7 +889,32 @@ export default function App() {
       return INITIAL_JOBS;
     }
   });
+  const [adminPinFromDb, setAdminPinFromDb] = useState("");
 
+  useEffect(() => {
+    const loadFromFirestore = async () => {
+      try {
+        const adminSnap = await getDoc(doc(db, "config", "admin"));
+        if (adminSnap.exists()) {
+          setAdminPinFromDb(String(adminSnap.data().pin || ""));
+        }
+
+        const usersSnap = await getDocs(collection(db, "users"));
+        if (!usersSnap.empty) {
+          setUsers(usersSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
+        }
+
+        const jobsSnap = await getDocs(collection(db, "jobs"));
+        if (!jobsSnap.empty) {
+          setJobs(jobsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
+        }
+      } catch (e) {
+        console.error("Firestore load error:", e);
+      }
+    };
+    loadFromFirestore();
+  }, []);
+  
   const [currentUserId, setCurrentUserId] = useState(() => {
     try {
       return localStorage.getItem("nirman_zone_current_user_v1") || "";
