@@ -982,6 +982,31 @@ export default function App() {
       setToastMsg((prev) => (prev === msg ? "" : prev));
     }, 3200);
   };
+  useEffect(() => {
+  const reminder = getExpiryReminderForToday(currentUser);
+  if (!reminder) return;
+  try {
+    if (localStorage.getItem(reminder.storageKey)) return;
+    localStorage.setItem(reminder.storageKey, "1");
+  } catch {}
+  showToast(reminder.message);
+  if (typeof window !== "undefined" && "Notification" in window) {
+    if (Notification.permission === "granted") {
+      try {
+        new Notification("নির্মাণ-জোন সতর্কবার্তা", { body: reminder.message });
+      } catch {}
+    } else if (Notification.permission === "default") {
+      Notification.requestPermission().then((perm) => {
+        if (perm === "granted") {
+          try {
+            new Notification("নির্মাণ-জোন সতর্কবার্তা", { body: reminder.message });
+          } catch {}
+        }
+      }).catch(() => {});
+    }
+  }
+}, [currentUser]);
+  
     // ==========================================
   // ১২. তালিকা ফিল্টার ও এডমিন সর্টিং লজিক
   // ==========================================
