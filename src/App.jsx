@@ -1960,6 +1960,9 @@ function JobBoardSection({
         createdAt: Date.now(),
       };
       setJobs((prev) => [newJob, ...prev]);
+      setDoc(doc(db, "jobs", newJob.id), newJob).catch((err) => {
+  console.error("Job save error:", err);
+});
       showToast("নতুন কাজের পোস্ট প্রকাশিত হয়েছে।");
     }
 
