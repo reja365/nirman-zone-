@@ -1046,7 +1046,8 @@ export default function App() {
   const [filterUpazila, setFilterUpazila] = useState("");
   const [filterSubCategory, setFilterSubCategory] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
-
+  const [showRules, setShowRules] = useState(false);
+                                               
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
@@ -1334,19 +1335,27 @@ export default function App() {
               </div>
             </div>
 
-            {/* রুলস / নিয়মাবলী */}
-            <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
-              <h3 className="text-sm font-black text-emerald-900 flex items-center gap-1.5">
-                📜 নির্মাণ-জোন ব্যবহারের নিয়মাবলী (Rules)
-              </h3>
-              <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed">
-                {APP_RULES.map((rule, idx) => (
-                  <li key={idx} className="bg-slate-50 p-2 rounded-xl border border-slate-100">
-                    {rule}
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  {/* রুলস / নিয়মাবলী */}
+      <div className="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-2">
+        <button
+          type="button"
+          onClick={() => setShowRules((prev) => !prev)}
+          className="w-full text-sm font-bold text-emerald-900 flex items-center justify-between gap-1.5 text-left"
+        >
+          <span>নির্মাণ-জোন ব্যবহারের নিয়মাবলী (দেখতে ক্লিক করুন)</span>
+          <span className="text-xs text-slate-500">{showRules ? "▲" : "▼"}</span>
+        </button>
+
+        {showRules && (
+          <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed pt-1">
+            {APP_RULES.map((rule, idx) => (
+              <li key={idx} className="bg-slate-50 p-2 rounded-xl border border-slate-100">
+                {rule}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
 
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
