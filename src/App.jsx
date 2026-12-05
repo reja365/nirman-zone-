@@ -1369,6 +1369,24 @@ export default function App() {
             </div>
           </div>
         )}
+                    <div className="flex items-center justify-center gap-2 pt-1 pb-2">
+              <button
+                type="button"
+                onClick={() => setPolicyModal("privacy")}
+                className="text-xs font-bold text-slate-700 underline px-2 py-1"
+              >
+                গোপনীয়তা নীতি
+              </button>
+              <span className="text-slate-400">•</span>
+              <button
+                type="button"
+                onClick={() => setPolicyModal("terms")}
+                className="text-xs font-bold text-slate-700 underline px-2 py-1"
+              >
+                শর্তাবলি ও নিয়মাবলি
+              </button>
+            </div>
+        
                 {/* ========================================== */}
         {/* ১৪. মিস্ত্রি, দোকান ও অন্যান্য সার্ভিস প্রোভাইডার */}
         {/* ========================================== */}
