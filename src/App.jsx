@@ -920,6 +920,38 @@ function getExpiryReminderForToday(user) {
 // ========================================== 
 const INITIAL_USERS = [];
 const INITIAL_JOBS = [];
+const SPONSORED_SHOPS = [
+  {
+    id: "sp-1",
+    badge: "স্পনসর্ড প্রতিষ্ঠান",
+    shopName: "মেসার্স নিউ ইঞ্জিনিয়ারিং ওয়ার্কশপ",
+    category: "গ্লাস, ইলেকট্রিক্যাল, স্যানিটারি ও মেটাল কাজ",
+    offerText: "সব ইঞ্জিনিয়ারিং সলিউশন এক জায়গায় • নির্ভরযোগ্য সেবা",
+    area: "আপনার এলাকার নাম",
+    phone: "01XXXXXXXXX",
+    bgClass: "from-emerald-800 via-teal-800 to-slate-900",
+  },
+  {
+    id: "sp-2",
+    badge: "ফিচার্ড দোকান",
+    shopName: "ভাই ভাই হার্ডওয়্যার অ্যান্ড স্যানিটারি",
+    category: "রড, সিমেন্ট, পাইপ ও ফিটিংস",
+    offerText: "নির্মাণ সামগ্রীর পাইকারি ও খুচরা বিক্রেতা",
+    area: "আপনার এলাকার নাম",
+    phone: "01XXXXXXXXX",
+    bgClass: "from-amber-800 via-orange-800 to-slate-900",
+  },
+  {
+    id: "sp-ad-slot",
+    badge: "বিজ্ঞাপন স্লট খালি আছে",
+    shopName: "এখানে আপনার দোকানের ব্যানার দিন",
+    category: "হার্ডওয়্যার • ওয়ার্কশপ • ডেকোরেশন • স্যানিটারি",
+    offerText: "স্বল্প খরচে ৩০ দিনের জন্য আপনার দোকানকে সবার সামনে রাখুন",
+    area: "যোগাযোগ করুন এডমিনের সাথে",
+    phone: "01XXXXXXXXX",
+    bgClass: "from-indigo-800 via-purple-800 to-slate-900",
+  },
+];
 
 // ==========================================
 // ১১. মূল অ্যাপ কম্পোনেন্ট ও স্টেটসমূহ
