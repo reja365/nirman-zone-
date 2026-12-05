@@ -3678,7 +3678,18 @@ if (targetUser) {
       {/* সর্টেড সার্ভিস প্রোভাইডার তালিকা (অ্যাপ্রুভাল বাটন, ব্লক ও ডিলিট — কোনো মেয়াদ চালু/বন্ধ টগল নেই) */}
       {adminView === "providers" && (
         <div className="space-y-3">
-          {sortedProviders.map(({ user, status }) => (
+                        {sortedProviders
+                .filter(({ user }) => {
+                  const q = adminSearch.trim().toLowerCase();
+                  if (!q) return true;
+                  return (
+                    (user.name && user.name.toLowerCase().includes(q)) ||
+                    (user.shopName && user.shopName.toLowerCase().includes(q)) ||
+                    (user.phone && user.phone.toLowerCase().includes(q)) ||
+                    (user.lastTrxId && user.lastTrxId.toLowerCase().includes(q))
+                  );
+                })
+                .map(({ user, status }) => (
             <div
               key={user.id}
               className={`bg-white rounded-2xl p-4 shadow-sm border space-y-2.5 ${
