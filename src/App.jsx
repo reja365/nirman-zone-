@@ -3284,7 +3284,76 @@ function AdminSection({
   const [phoneInput, setPhoneInput] = useState("");
   const [pinInput, setPinInput] = useState("");
   const [adminView, setAdminView] = useState("providers"); // providers | owners | jobs
+  const [adminSearch, setAdminSearch] = useState("");
+  const [showPaymentHistory, setShowPaymentHistory] = useState(false);
 
+  const nowTs = Date.now();
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
+  const todayStartTs = todayStart.getTime();
+
+  const monthStart = new Date();
+  monthStart.setDate(1);
+  monthStart.setHours(0, 0, 0, 0);
+  const monthStartTs = monthStart.getTime();
+
+  const allApprovedPayments = users.flatMap((u) => {
+    if (Array.isArray(u.paymentHistory) && u.paymentHistory.length > 0) {
+      return u.paymentHistory.filter((p) => p.status === "approved");
+    }
+    if (u.isApproved && u.accountType !== "owner" && u.paymentStatus === "paid") {
+      return [
+        {
+          id: "legacy_" + u.id,
+          userId: u.id,
+          userName: u.name || "",
+          shopName: u.shopName || "",
+          profession: u.profession || "",
+          phone: u.phone || "",
+          senderPhone: u.senderPhone || "",
+          paymentMethod: u.paymentMethod || "বিকাশ/নগদ",
+          trxId: u.lastTrxId || "",
+          amount: Number(u.lastApprovedAmount || APP_CONFIG.feeAmount) || 50,
+          status: "approved",
+          approvedAt: Number(u.lastApprovedAt || u.paidUntil || nowTs),
+        },
+      ];
+    }
+    return [];
+  });
+
+  const totalApprovedIncome = allApprovedPayments.reduce(
+    (sum, item) => sum + (Number(item.amount) || 0),
+    0
+  );
+
+  const todayApprovedIncome = allApprovedPayments
+    .filter((item) => Number(item.approvedAt || 0) >= todayStartTs)
+    .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+
+  const monthApprovedIncome = allApprovedPayments
+    .filter((item) => Number(item.approvedAt || 0) >= monthStartTs)
+    .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+
+  const pendingUsersList = users.filter(
+    (u) => u.accountType !== "owner" && u.paymentStatus === "pending_approval"
+  );
+
+  const totalPendingAmount = pendingUsersList.reduce(
+    (sum, u) => sum + (Number(u.pendingAmount || APP_CONFIG.feeAmount) || 50),
+    0
+  );
+
+  const providerOnlyUsers = users.filter((u) => u.accountType !== "owner");
+  const activePaidCount = providerOnlyUsers.filter((u) => {
+    const st = getProviderStatusInfo(u);
+    return st.code === "active_paid";
+  }).length;
+  const expiredCount = providerOnlyUsers.filter((u) => {
+    const st = getProviderStatusInfo(u);
+    return st.code === "expired";
+  }).length;
+                                      
   const handleAdminAuth = (e) => {
     e.preventDefault();
     if (
