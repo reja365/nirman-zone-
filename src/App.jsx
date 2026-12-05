@@ -3299,8 +3299,35 @@ function AdminSection({
   };
 
   // সেন্ড মানি করা ইউজারকে ৯০ দিনের জন্য অ্যাপ্রুভাল দেওয়া
+    // সেন্ড মানি করা ইউজারকে মেয়াদসহ অ্যাপ্রুভাল দেওয়া ও পেমেন্ট হিস্ট্রিতে যোগ করা
   const handleApproveUser = (userId) => {
     const newPaidUntil = Date.now() + APP_CONFIG.validityDays * DAY_MS;
+    const approvedAt = Date.now();
+    const targetUser = users.find((u) => u.id === userId);
+    const earnedAmount = Number(targetUser?.pendingAmount || APP_CONFIG.feeAmount) || 50;
+
+    const historyEntry = {
+      id: "pay_" + approvedAt + "_" + userId,
+      userId: userId,
+      userName: targetUser?.name || "",
+      shopName: targetUser?.shopName || "",
+      profession: targetUser?.profession || "",
+      accountType: targetUser?.accountType || "",
+      phone: targetUser?.phone || "",
+      senderPhone: targetUser?.senderPhone || "",
+      paymentMethod: targetUser?.paymentMethod || "বিকাশ",
+      trxId: targetUser?.lastTrxId || "",
+      amount: earnedAmount,
+      status: "approved",
+      approvedAt: approvedAt,
+      paidUntil: newPaidUntil,
+    };
+
+    const updatedHistory = [
+      ...(Array.isArray(targetUser?.paymentHistory) ? targetUser.paymentHistory : []),
+      historyEntry,
+    ];
+
     setUsers((prev) =>
       prev.map((u) =>
         u.id === userId
@@ -3310,19 +3337,60 @@ function AdminSection({
               isBlocked: false,
               paymentStatus: "paid",
               paidUntil: newPaidUntil,
+              lastApprovedAmount: earnedAmount,
+              lastApprovedAt: approvedAt,
+              pendingAmount: 0,
+              paymentRejectReason: "",
+              paymentHistory: updatedHistory,
             }
           : u
       )
     );
+
     updateDoc(doc(db, "users", userId), {
-  isApproved: true,
-  isBlocked: false,
-  paymentStatus: "paid",
-  paidUntil: newPaidUntil,
-}).catch((err) => {
-  console.error("Approve user error:", err);
-});
-    showToast("অ্যাপ্রুভাল দেওয়া হয়েছে এবং ৯০ দিনের মেয়াদ সক্রিয় করা হয়েছে।");
+      isApproved: true,
+      isBlocked: false,
+      paymentStatus: "paid",
+      paidUntil: newPaidUntil,
+      lastApprovedAmount: earnedAmount,
+      lastApprovedAt: approvedAt,
+      pendingAmount: 0,
+      paymentRejectReason: "",
+      paymentHistory: updatedHistory,
+    }).catch((err) => {
+      console.error("Approve user error:", err);
+    });
+
+    showToast(
+      `অ্যাপ্রুভাল দেওয়া হয়েছে (${earnedAmount} টাকা যুক্ত হয়েছে) এবং ${APP_CONFIG.validityDays} দিনের মেয়াদ সক্রিয় করা হয়েছে।`
+    );
+  };
+
+  // ভুল বা অসম্পূর্ণ পেমেন্ট রিকোয়েস্ট রিজেক্ট করা
+  const handleRejectUser = (userId) => {
+    const reason = "সঠিক ট্রানজেকশন ID বা পেমেন্ট তথ্য পাওয়া যায়নি।";
+    setUsers((prev) =>
+      prev.map((u) =>
+        u.id === userId
+          ? {
+              ...u,
+              paymentStatus: "rejected",
+              paymentRejectReason: reason,
+              pendingAmount: 0,
+            }
+          : u
+      )
+    );
+
+    updateDoc(doc(db, "users", userId), {
+      paymentStatus: "rejected",
+      paymentRejectReason: reason,
+      pendingAmount: 0,
+    }).catch((err) => {
+      console.error("Reject user error:", err);
+    });
+
+    showToast("পেমেন্ট রিকোয়েস্ট রিজেক্ট করা হয়েছে।");
   };
 
   // ইউজার ব্লক / আনব্লক করা
