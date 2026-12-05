@@ -3545,6 +3545,98 @@ if (targetUser) {
           লক করুন
         </button>
       </div>
+                    {/* আয় ও সামারি ড্যাশবোর্ড */}
+              <div className="grid grid-cols-2 gap-2">
+                <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-3">
+                  <p className="text-[11px] font-bold text-emerald-800">মোট আয় (Approved)</p>
+                  <p className="text-lg font-black text-emerald-950">{totalApprovedIncome} টাকা</p>
+                </div>
+                <div className="bg-amber-50 border border-amber-200 rounded-2xl p-3">
+                  <p className="text-[11px] font-bold text-amber-800">অপেক্ষমাণ (Pending)</p>
+                  <p className="text-lg font-black text-amber-950">{totalPendingAmount} টাকা</p>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl p-2.5">
+                  <p className="text-[11px] font-bold text-slate-600">আজকের আয়</p>
+                  <p className="text-sm font-black text-slate-900">{todayApprovedIncome} টাকা</p>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-2xl p-2.5">
+                  <p className="text-[11px] font-bold text-slate-600">এই মাসের আয়</p>
+                  <p className="text-sm font-black text-slate-900">{monthApprovedIncome} টাকা</p>
+                </div>
+              </div>
+
+              {/* কুইক স্ট্যাটাস সামারি */}
+              <div className="grid grid-cols-4 gap-1.5 text-center">
+                <div className="bg-white border border-slate-200 rounded-xl p-2">
+                  <p className="text-xs font-black text-slate-900">{providerOnlyUsers.length}</p>
+                  <p className="text-[10px] text-slate-500 font-bold">মোট প্রোভাইডার</p>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-xl p-2">
+                  <p className="text-xs font-black text-emerald-700">{activePaidCount}</p>
+                  <p className="text-[10px] text-slate-500 font-bold">সক্রিয়</p>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-xl p-2">
+                  <p className="text-xs font-black text-amber-700">{pendingUsersList.length}</p>
+                  <p className="text-[10px] text-slate-500 font-bold">অপেক্ষমাণ</p>
+                </div>
+                <div className="bg-white border border-slate-200 rounded-xl p-2">
+                  <p className="text-xs font-black text-rose-700">{expiredCount}</p>
+                  <p className="text-[10px] text-slate-500 font-bold">মেয়াদ শেষ</p>
+                </div>
+              </div>
+
+              {/* সার্চ ও পেমেন্ট হিস্ট্রি টগল */}
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={adminSearch}
+                  onChange={(e) => setAdminSearch(e.target.value)}
+                  placeholder="নাম, দোকান বা ফোন নম্বর দিয়ে খুঁজুন..."
+                  className="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPaymentHistory((prev) => !prev)}
+                  className="bg-slate-900 text-white text-xs font-black px-3 py-2 rounded-xl shrink-0"
+                >
+                  {showPaymentHistory ? "লিস্ট দেখুন" : `হিস্ট্রি (${allApprovedPayments.length})`}
+                </button>
+              </div>
+
+              {/* পেমেন্ট হিস্ট্রি / লেনদেনের তালিকা */}
+              {showPaymentHistory && (
+                <div className="bg-white border border-slate-200 rounded-2xl p-3 space-y-2">
+                  <p className="text-xs font-black text-slate-900">
+                    অনুমোদিত লেনদেনের ইতিহাস (মোট: {totalApprovedIncome} টাকা)
+                  </p>
+                  {allApprovedPayments.length === 0 ? (
+                    <p className="text-xs text-slate-500">এখনো কোনো অনুমোদিত পেমেন্ট নেই।</p>
+                  ) : (
+                    allApprovedPayments
+                      .slice()
+                      .reverse()
+                      .map((pay) => (
+                        <div
+                          key={pay.id}
+                          className="border-t border-slate-100 pt-2 text-xs flex items-center justify-between gap-2"
+                        >
+                          <div>
+                            <p className="font-black text-slate-900">
+                              {pay.shopName || pay.userName || "প্রোভাইডার"} ({pay.amount} টাকা)
+                            </p>
+                            <p className="text-[11px] text-slate-600">
+                              {pay.paymentMethod} • প্রেরক: {pay.senderPhone || "-"} • TrxID: {pay.trxId || "-"}
+                            </p>
+                          </div>
+                          <span className="text-[11px] font-bold text-slate-500 shrink-0">
+                            {new Date(Number(pay.approvedAt || nowTs)).toLocaleDateString("bn-BD")}
+                          </span>
+                        </div>
+                      ))
+                  )}
+                </div>
+              )}
+                            
 
       {/* এডমিন সাব-ট্যাব */}
       <div className="grid grid-cols-3 gap-2">
