@@ -3576,6 +3576,15 @@ if (targetUser) {
                     ✅ অ্যাপ্রুভাল দিন (৯০ দিন)
                   </button>
                 )}
+                                    {user.paymentStatus === "pending_approval" && (
+                      <button
+                        type="button"
+                        onClick={() => handleRejectUser(user.id)}
+                        className="bg-amber-600 hover:bg-amber-700 text-white text-xs font-black px-3 py-1.5 rounded-xl"
+                      >
+                        ✕ রিজেক্ট
+                      </button>
+                    )}
 
                 <button
                   type="button"
