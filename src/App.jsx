@@ -2606,13 +2606,32 @@ function AccountSection({
     showToast("প্রোফাইল তথ্য আপডেট করা হয়েছে।");
   };
 
-  const handleSubmitSendMoney = (e) => {
+    const handleSubmitSendMoney = (e) => {
     e.preventDefault();
     if (!currentUser) return;
-    if (!senderPhone.trim() || !trxId.trim()) {
+    const cleanPhone = senderPhone.trim();
+    const cleanTrx = trxId.trim().toUpperCase();
+
+    if (!cleanPhone || !cleanTrx) {
       showToast("যে নম্বর থেকে টাকা পাঠিয়েছেন এবং ট্রানজেকশন ID (TrxID) লিখুন।");
       return;
     }
+
+    // ডুপ্লিকেট ট্রানজেকশন ID চেক
+    const isDuplicateTrx = users.some(
+      (u) =>
+        (u.lastTrxId && u.lastTrxId.trim().toUpperCase() === cleanTrx) ||
+        (Array.isArray(u.paymentHistory) &&
+          u.paymentHistory.some((p) => p.trxId && p.trxId.trim().toUpperCase() === cleanTrx))
+    );
+
+    if (isDuplicateTrx) {
+      showToast("⚠️ এই ট্রানজেকশন ID (TrxID) ইতিপূর্বে ব্যবহৃত হয়েছে! সঠিক নতুন TrxID দিন।");
+      return;
+    }
+
+    const paidAmount = Number(APP_CONFIG.feeAmount) || 50;
+    const submittedAt = Date.now();
 
     setUsers((prev) =>
       prev.map((u) =>
@@ -2620,21 +2639,27 @@ function AccountSection({
           ? {
               ...u,
               paymentMethod: selectedMethod,
-              senderPhone: senderPhone.trim(),
-              lastTrxId: trxId.trim(),
+              senderPhone: cleanPhone,
+              lastTrxId: cleanTrx,
+              pendingAmount: paidAmount,
+              paymentSubmittedAt: submittedAt,
+              paymentRejectReason: "",
               paymentStatus: "pending_approval",
             }
           : u
       )
     );
     updateDoc(doc(db, "users", currentUser.id), {
-  paymentMethod: selectedMethod,
-  senderPhone: senderPhone.trim(),
-  lastTrxId: trxId.trim(),
-  paymentStatus: "pending_approval",
-}).catch((err) => {
-  console.error("Payment update error:", err);
-});
+      paymentMethod: selectedMethod,
+      senderPhone: cleanPhone,
+      lastTrxId: cleanTrx,
+      pendingAmount: paidAmount,
+      paymentSubmittedAt: submittedAt,
+      paymentRejectReason: "",
+      paymentStatus: "pending_approval",
+    }).catch((err) => {
+      console.error("Payment update error:", err);
+    });
     setSenderPhone("");
     setTrxId("");
     showToast(
