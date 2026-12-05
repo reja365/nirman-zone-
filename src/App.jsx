@@ -1815,6 +1815,85 @@ export default function App() {
           </button>
         </div>
       </nav>
+            {policyModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full max-h-[82vh] flex flex-col overflow-hidden shadow-xl">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-slate-200">
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPolicyModal("privacy")}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black ${
+                    policyModal === "privacy"
+                      ? "bg-emerald-700 text-white"
+                      : "bg-slate-100 text-slate-700"
+                  }`}
+                >
+                  গোপনীয়তা নীতি
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPolicyModal("terms")}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-black ${
+                    policyModal === "terms"
+                      ? "bg-emerald-700 text-white"
+                      : "bg-slate-100 text-slate-700"
+                  }`}
+                >
+                  শর্তাবলি ও নিয়মাবলি
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPolicyModal(null)}
+                className="text-xs font-black text-rose-600 px-2 py-1"
+              >
+                ✕ বন্ধ
+              </button>
+            </div>
+
+            <div className="p-4 overflow-y-auto text-xs text-slate-700 space-y-2.5 leading-relaxed">
+              {policyModal === "privacy" ? (
+                <>
+                  <h3 className="text-sm font-black text-slate-900">
+                    গোপনীয়তা নীতি (Privacy Policy) — নির্মাণ-জোন
+                  </h3>
+                  <p>
+                    <strong>১. সংগৃহীত তথ্য:</strong> অ্যাকাউন্ট ও প্রোফাইল তৈরির সময় নাম, ফোন নম্বর, দোকানের বা প্রতিষ্ঠানের নাম, পেশা, ঠিকানা এবং কাজের পোস্ট সংক্রান্ত তথ্য সংরক্ষণ করা হয়।
+                  </p>
+                  <p>
+                    <strong>২. পেমেন্ট তথ্য:</strong> সাবস্ক্রিপশন বা তালিকাভুক্তির পেমেন্ট যাচাইয়ের জন্য পেমেন্ট মাধ্যম, প্রেরক নম্বর, ট্রানজেকশন ID (TrxID), পরিমাণ এবং অনুমোদন/মেয়াদের তথ্য রাখা হয়। আপনার কোনো পিন বা পাসওয়ার্ড সংরক্ষণ করা হয় না।
+                  </p>
+                  <p>
+                    <strong>৩. তথ্যের ব্যবহার:</strong> কাস্টমার, কাজের মালিক ও সার্ভিস প্রোভাইডার/দোকানদারদের মধ্যে সংযোগ স্থাপন, পেমেন্ট যাচাই, ডুপ্লিকেট TrxID প্রতিরোধ এবং সেবা মানোন্নয়নে তথ্য ব্যবহার করা হয়।
+                  </p>
+                  <p>
+                    <strong>৪. তথ্য সুরক্ষা:</strong> ডেটা সংরক্ষণে নিরাপদ ক্লাউড ডেটাবেজ ব্যবস্থা ব্যবহার করা হয় এবং প্রোভাইডারদের যোগাযোগের তথ্য গ্রাহকদের দেখানো হতে পারে।
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h3 className="text-sm font-black text-slate-900">
+                    শর্তাবলি ও নিয়মাবলি (Terms & Conditions) — নির্মাণ-জোন
+                  </h3>
+                  <p>
+                    <strong>১. প্ল্যাটফর্মের ভূমিকা:</strong> নির্মাণ-জোন একটি ডিজিটাল সংযোগ ও তথ্যভিত্তিক প্ল্যাটফর্ম। কাজের মান, দরদাম, সময়সূচি বা লেনদেনের চূড়ান্ত দায়ভার সংশ্লিষ্ট ব্যবহারকারী ও প্রোভাইডারের নিজস্ব।
+                  </p>
+                  <p>
+                    <strong>২. সঠিক তথ্য ও আচরণ:</strong> সঠিক নাম, ফোন নম্বর ও ঠিকানা দিতে হবে। ভুয়া অ্যাকাউন্ট, বিভ্রান্তিকর তথ্য বা বেআইনি কনটেন্ট দেওয়া সম্পূর্ণ নিষিদ্ধ।
+                  </p>
+                  <p>
+                    <strong>৩. পেমেন্ট ও TrxID নিয়ম:</strong> নির্ধারিত ফি ও মেয়াদ প্রযোজ্য। ভুল বা ইতিপূর্বে ব্যবহৃত TrxID দিলে আবেদন বাতিল বা আটকে যেতে পারে এবং অনুমোদিত ফি সাধারণত অফেরতযোগ্য।
+                  </p>
+                  <p>
+                    <strong>৪. অ্যাকাউন্ট ব্যবস্থা:</strong> শর্ত লঙ্ঘন বা প্রতারণার চেষ্টা করলে এডমিন অ্যাকাউন্ট ব্লক বা ডিলিট করার অধিকার সংরক্ষণ করে।
+                  </p>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
             }
