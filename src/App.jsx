@@ -1275,6 +1275,53 @@ export default function App() {
                 ঘরে বসেই খুঁজুন বিশ্বস্ত মিস্ত্রি, কাজের পোস্ট ও নির্মাণ সামগ্রীর দোকান
               </h2>
             </div>
+          {/* স্পনসর্ড ও ফিচার্ড প্রতিষ্ঠান ব্যানার */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between px-1">
+              <h3 className="text-xs font-extrabold text-slate-800">
+                ⭐ স্পনসর্ড ও বিশ্বস্ত প্রতিষ্ঠান
+              </h3>
+              <span className="text-[11px] font-bold text-emerald-700">
+                ডানে স্ক্রল করুন →
+              </span>
+            </div>
+
+            <div className="flex gap-3 overflow-x-auto pb-1 snap-x">
+              {SPONSORED_SHOPS.map((sp) => (
+                <div
+                  key={sp.id}
+                  className={`min-w-[270px] sm:min-w-[300px] snap-start bg-gradient-to-br ${sp.bgClass} text-white rounded-2xl p-3.5 shadow-sm flex flex-col justify-between space-y-2.5`}
+                >
+                  <div className="space-y-1">
+                    <span className="inline-block bg-amber-400 text-slate-950 text-[10px] font-black px-2 py-0.5 rounded-full">
+                      {sp.badge}
+                    </span>
+                    <h4 className="text-sm font-black leading-snug pt-0.5">
+                      {sp.shopName}
+                    </h4>
+                    <p className="text-[11px] text-emerald-200 font-semibold">
+                      {sp.category}
+                    </p>
+                    <p className="text-[11px] text-slate-200 leading-relaxed">
+                      {sp.offerText}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-2 border-t border-white/15">
+                    <span className="text-[11px] text-slate-200">
+                      📍 {sp.area}
+                    </span>
+                    <a
+                      href={`tel:${sp.phone}`}
+                      className="bg-white text-slate-900 text-[11px] font-black px-2.5 py-1 rounded-xl shadow-sm"
+                    >
+                      📞 কল করুন
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
             {/* হোম পেজের ৫টি প্রধান অপশন কার্ড */}
             <div>
