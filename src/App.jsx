@@ -943,7 +943,8 @@ export default function App() {
     }
   });
   const [adminPinFromDb, setAdminPinFromDb] = useState("");
-
+  const [policyModal, setPolicyModal] = useState(null);
+  
   useEffect(() => {
     const loadFromFirestore = async () => {
       try {
