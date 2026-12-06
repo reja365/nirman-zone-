@@ -1347,12 +1347,12 @@ export default function App() {
             </button>
 
                 {/* ২. কাজের পোস্ট */}
-                            <button
+                                        <button
               onClick={() => {
                 resetLocationFilters();
                 setActiveTab("jobs");
               }}
-              className="bg-gradient-to-br from-amber-50 to-orange-100 hover:from-amber-100 hover:to-orange-200 border border-amber-300 rounded-2xl p-3 text-left shadow-sm transition"
+              className="bg-gradient-to-br from-amber-50 to-orange-100 hover:from-amber-100 hover:to-orange-200 border border-amber-300 rounded-2xl p-3 text-right shadow-sm transition flex flex-col items-end"
             >
               <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
                 📋
@@ -1381,17 +1381,17 @@ export default function App() {
             </button>
 
                 {/* ৪. অন্যান্য সার্ভিস প্রোভাইডার */}
-                            <button
+                                        <button
               onClick={() => {
                 resetLocationFilters();
                 setActiveTab("providers");
               }}
-              className="bg-gradient-to-br from-purple-50 to-fuchsia-100 hover:from-purple-100 hover:to-fuchsia-200 border border-purple-300 rounded-2xl p-3 text-left shadow-sm transition"
+              className="bg-gradient-to-br from-purple-50 to-fuchsia-100 hover:from-purple-100 hover:to-fuchsia-200 border border-purple-300 rounded-2xl p-3 text-right shadow-sm transition flex flex-col items-end"
             >
               <div className="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center text-lg shadow-sm">
                 🛠️
               </div>
-              <p className="font-black text-purple-950 text-xs mt-2 leading-tight">অন্যান্য সেবা</p>
+              <p className="font-black text-purple-950 text-xs mt-2 leading-tight">অন্যান্য সার্ভিস প্রোভাইডার</p>
               <p className="text-[10px] font-semibold text-purple-700 mt-0.5 leading-tight">
                 অন্যান্য ({activeOtherProviders.length})
               </p>
