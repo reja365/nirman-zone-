@@ -1328,7 +1328,7 @@ export default function App() {
               <h3 className="text-sm font-extrabold text-slate-800 mb-2.5 px-1">
                 প্রয়োজনীয় সেবা নির্বাচন করুন
               </h3>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div className="relative grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {/* ১. মিস্ত্রি */}
                 <button
                   onClick={() => {
@@ -1399,19 +1399,21 @@ export default function App() {
                   </p>
                 </button>
 
-                {/* ৫. একাউন্ট */}
-                <button
-                  onClick={() => setActiveTab("account")}
-                  className="bg-white hover:bg-rose-50 border border-slate-200 hover:border-rose-400 rounded-2xl p-4 text-left shadow-sm transition group col-span-2 sm:col-span-2"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-rose-100 text-rose-800 flex items-center justify-center text-2xl mb-2.5 group-hover:scale-105 transition">
-                    👤
-                  </div>
-                  <p className="font-black text-slate-900 text-sm">একাউন্ট</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
-                    মালিক (ফ্রি) ও মিস্ত্রি/দোকানদার রেজিস্ট্রেশন, প্রোফাইল ও পেমেন্ট
-                  </p>
-                </button>
+                            {/* ৫. একাউন্ট (মাঝখানে হাইলাইটেড বাটন) */}
+            <button
+              type="button"
+              onClick={() => setActiveTab("account")}
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 flex flex-col items-center justify-center w-24 h-24 rounded-full bg-gradient-to-br from-rose-600 via-pink-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white shadow-xl ring-4 ring-white border-2 border-rose-200 transition active:scale-95"
+            >
+              <span className="text-xl leading-none">👤</span>
+              <span className="text-xs font-black mt-1 tracking-tight">
+                একাউন্ট
+              </span>
+              <span className="text-[9px] font-semibold text-rose-100 leading-tight mt-0.5">
+                প্রোফাইল ও পেমেন্ট
+              </span>
+            </button>
+
               </div>
             </div>
 
