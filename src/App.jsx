@@ -1330,74 +1330,72 @@ export default function App() {
               </h3>
               <div className="relative grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {/* ১. মিস্ত্রি */}
-                <button
-                  onClick={() => {
-                    resetLocationFilters();
-                    setActiveTab("mistri");
-                  }}
-                  className="bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 rounded-2xl p-4 text-left shadow-sm transition group"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl mb-2.5 group-hover:scale-105 transition">
-                    👷
-                  </div>
-                  <p className="font-black text-slate-900 text-sm">মিস্ত্রি</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
-                    সকল দক্ষ মিস্ত্রি ({activeMistris.length} জন)
-                  </p>
-                </button>
+                            <button
+              onClick={() => {
+                resetLocationFilters();
+                setActiveTab("mistri");
+              }}
+              className="bg-gradient-to-br from-emerald-50 to-teal-100 hover:from-emerald-100 hover:to-teal-200 border border-emerald-300 rounded-2xl p-3 text-left shadow-sm transition"
+            >
+              <div className="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shadow-sm">
+                👷
+              </div>
+              <p className="font-black text-emerald-950 text-xs mt-2 leading-tight">মিস্ত্রি</p>
+              <p className="text-[10px] font-semibold text-emerald-700 mt-0.5 leading-tight">
+                দক্ষ মিস্ত্রি ({activeMistris.length})
+              </p>
+            </button>
 
                 {/* ২. কাজের পোস্ট */}
-                <button
-                  onClick={() => {
-                    resetLocationFilters();
-                    setActiveTab("jobs");
-                  }}
-                  className="bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-400 rounded-2xl p-4 text-left shadow-sm transition group"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mb-2.5 group-hover:scale-105 transition">
-                    📋
-                  </div>
-                  <p className="font-black text-slate-900 text-sm">কাজের পোস্ট</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
-                    মালিক/মহাজনের কাজ ({jobs.length} টি)
-                  </p>
-                </button>
+                            <button
+              onClick={() => {
+                resetLocationFilters();
+                setActiveTab("jobs");
+              }}
+              className="bg-gradient-to-br from-amber-50 to-orange-100 hover:from-amber-100 hover:to-orange-200 border border-amber-300 rounded-2xl p-3 text-left shadow-sm transition"
+            >
+              <div className="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm">
+                📋
+              </div>
+              <p className="font-black text-amber-950 text-xs mt-2 leading-tight">কাজের পোস্ট</p>
+              <p className="text-[10px] font-semibold text-amber-800 mt-0.5 leading-tight">
+                কাজ ({jobs.length} টি)
+              </p>
+            </button>
 
                 {/* ৩. দোকান */}
-                <button
-                  onClick={() => {
-                    resetLocationFilters();
-                    setActiveTab("shops");
-                  }}
-                  className="bg-white hover:bg-sky-50 border border-slate-200 hover:border-sky-400 rounded-2xl p-4 text-left shadow-sm transition group"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center text-2xl mb-2.5 group-hover:scale-105 transition">
-                    🏪
-                  </div>
-                  <p className="font-black text-slate-900 text-sm">দোকান</p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
-                    নির্মাণ সামগ্রী বিক্রেতা ({activeShops.length} টি)
-                  </p>
-                </button>
+                            <button
+              onClick={() => {
+                resetLocationFilters();
+                setActiveTab("shops");
+              }}
+              className="bg-gradient-to-br from-sky-50 to-cyan-100 hover:from-sky-100 hover:to-cyan-200 border border-sky-300 rounded-2xl p-3 text-left shadow-sm transition"
+            >
+              <div className="w-9 h-9 rounded-xl bg-sky-500 text-white flex items-center justify-center text-lg shadow-sm">
+                🏪
+              </div>
+              <p className="font-black text-sky-950 text-xs mt-2 leading-tight">দোকান</p>
+              <p className="text-[10px] font-semibold text-sky-700 mt-0.5 leading-tight">
+                বিক্রেতা ({activeShops.length})
+              </p>
+            </button>
 
                 {/* ৪. অন্যান্য সার্ভিস প্রোভাইডার */}
-                <button
-                  onClick={() => {
-                    resetLocationFilters();
-                    setActiveTab("providers");
-                  }}
-                  className="bg-white hover:bg-purple-50 border border-slate-200 hover:border-purple-400 rounded-2xl p-4 text-left shadow-sm transition group"
-                >
-                  <div className="w-11 h-11 rounded-2xl bg-purple-100 text-purple-800 flex items-center justify-center text-2xl mb-2.5 group-hover:scale-105 transition">
-                    🛠️
-                  </div>
-                  <p className="font-black text-slate-900 text-sm">
-                    অন্যান্য সার্ভিস প্রোভাইডার
-                  </p>
-                  <p className="text-[11px] text-slate-500 mt-0.5">
-                    ইঞ্জিনিয়ার, ঠিকাদার ও অন্যান্য ({activeOtherProviders.length} জন)
-                  </p>
-                </button>
+                            <button
+              onClick={() => {
+                resetLocationFilters();
+                setActiveTab("providers");
+              }}
+              className="bg-gradient-to-br from-purple-50 to-fuchsia-100 hover:from-purple-100 hover:to-fuchsia-200 border border-purple-300 rounded-2xl p-3 text-left shadow-sm transition"
+            >
+              <div className="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center text-lg shadow-sm">
+                🛠️
+              </div>
+              <p className="font-black text-purple-950 text-xs mt-2 leading-tight">অন্যান্য সেবা</p>
+              <p className="text-[10px] font-semibold text-purple-700 mt-0.5 leading-tight">
+                অন্যান্য ({activeOtherProviders.length})
+              </p>
+            </button>
 
                             {/* ৫. একাউন্ট (মাঝখানে হাইলাইটেড বাটন) */}
             <button
