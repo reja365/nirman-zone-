@@ -2407,7 +2407,21 @@ function JobBoardSection({
           </select>
         </div>
       </div>
-
+          <select
+            value={filterSubCategory}
+            onChange={(e) => setFilterSubCategory(e.target.value)}
+            className="w-full rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700"
+          >
+            <option value="">সকল পেশা</option>
+            <option value="রাজমিস্ত্রি (Mason)">রাজমিস্ত্রি (Mason)</option>
+            <option value="ইলেকট্রিশিয়ান">ইলেকট্রিশিয়ান</option>
+            <option value="প্লাম্বার / পাইপ ফিটিং">প্লাম্বার / পাইপ ফিটিং</option>
+            <option value="থাই অ্যালুমিনিয়াম ও গ্লাস">থাই অ্যালুমিনিয়াম ও গ্লাস</option>
+            <option value="ওয়েল্ডিং / গ্রিল / ওয়ার্কশপ">ওয়েল্ডিং / গ্রিল / ওয়ার্কশপ</option>
+            <option value="রং মিস্ত্রি / ডেকোরেশন">রং মিস্ত্রি / ডেকোরেশন</option>
+            <option value="টাইলস মিস্ত্রি">টাইলস মিস্ত্রি</option>
+          </select>
+      
       {/* কাজের পোস্ট কার্ডসমূহ */}
       <div className="space-y-3">
         {jobs.length === 0 ? (
