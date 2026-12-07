@@ -14,7 +14,21 @@ const APP_CONFIG = {
   nagadNumber: "01920098340", // আপনার নগদ পার্সোনাল নম্বর বসান
   adminPhone: "01920098340",  // আপনার এডমিন মোবাইল নম্বর বসান
 };
+const FREE_FOREVER_NUMBERS = ["01944121530"]; // আপনার নিজের ফ্রি নম্বর এখানে দিন
 
+const normalizePhone = (phone = "") => String(phone).replace(/\D/g, "");
+
+const isFreeForeverPhone = (phone = "") => {
+  const cleanTarget = normalizePhone(phone);
+  if (!cleanTarget) return false;
+  return FREE_FOREVER_NUMBERS.some(
+    (num) => normalizePhone(num) === cleanTarget
+  );
+};
+
+const getEffectiveFeeAmount = (phone = "") => {
+  return isFreeForeverPhone(phone) ? 0 : Number(APP_CONFIG.feeAmount) || 50;
+};
 // ==========================================
 // ২. সমস্ত মিস্ত্রির তালিকা (MISTRI_LIST)
 // ==========================================
