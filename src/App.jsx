@@ -2821,9 +2821,8 @@ function AccountSection({
       return;
     }
 
-    const paidAmount = Number(APP_CONFIG.feeAmount) || 50;
     const submittedAt = Date.now();
-
+const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
     setUsers((prev) =>
       prev.map((u) =>
         u.id === currentUser.id
