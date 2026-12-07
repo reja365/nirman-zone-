@@ -2867,10 +2867,13 @@ function AccountSection({
       navigator.clipboard.writeText(targetNumber).catch(() => {});
     }
 
+        const activeFee = getEffectiveFeeAmount(
+      currentUser?.phone || senderPhone
+    );
     const appUrl =
       method === "বিকাশ"
-        ? `bkash://sendmoney?phone=${encodeURIComponent(targetNumber)}&amount=${APP_CONFIG.feeAmount}`
-        : `nagad://sendmoney?phone=${encodeURIComponent(targetNumber)}&amount=${APP_CONFIG.feeAmount}`;
+        ? `bkash://sendmoney?phone=${encodeURIComponent(targetNumber)}&amount=${activeFee}`
+        : `nagad://sendmoney?phone=${encodeURIComponent(targetNumber)}&amount=${activeFee}`;
 
     showToast(
       `${method} নম্বর (${targetNumber}) কপি করা হয়েছে এবং ${method} অ্যাপ ওপেন করা হচ্ছে...`
