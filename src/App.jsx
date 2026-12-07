@@ -3561,11 +3561,13 @@ function AdminSection({
   // সেন্ড মানি করা ইউজারকে ৯০ দিনের জন্য অ্যাপ্রুভাল দেওয়া
     // সেন্ড মানি করা ইউজারকে মেয়াদসহ অ্যাপ্রুভাল দেওয়া ও পেমেন্ট হিস্ট্রিতে যোগ করা
   const handleApproveUser = (userId) => {
-    const newPaidUntil = Date.now() + APP_CONFIG.validityDays * DAY_MS;
+    const newPaidUntil = isTargetFree
+  ? Date.now() + 36500 * DAY_MS
+  : Date.now() + APP_CONFIG.validityDays * DAY_MS;
     const approvedAt = Date.now();
     const targetUser = users.find((u) => u.id === userId);
-    const earnedAmount = Number(targetUser?.pendingAmount || APP_CONFIG.feeAmount) || 50;
-
+    const isTargetFree = isFreeForeverPhone(targetUser?.phone || targetUser?.senderPhone);
+    const earnedAmount = isTargetFree ? 0 : Number(targetUser?.pendingAmount || APP_CONFIG.feeAmount) || 50;
     const historyEntry = {
       id: "pay_" + approvedAt + "_" + userId,
       userId: userId,
