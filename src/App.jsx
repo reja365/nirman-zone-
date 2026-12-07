@@ -3504,7 +3504,7 @@ function AdminSection({
           senderPhone: u.senderPhone || "",
           paymentMethod: u.paymentMethod || "বিকাশ/নগদ",
           trxId: u.lastTrxId || "",
-          amount: Number(u.lastApprovedAmount || APP_CONFIG.feeAmount) || 50,
+          amount: isFreeForeverPhone(u.phone || u.senderPhone) ? 0 : Number(u.lastApprovedAmount ?? getEffectiveFeeAmount(u.phone || u.senderPhone)),
           status: "approved",
           approvedAt: Number(u.lastApprovedAt || u.paidUntil || nowTs),
         },
@@ -3531,7 +3531,7 @@ function AdminSection({
   );
 
   const totalPendingAmount = pendingUsersList.reduce(
-    (sum, u) => sum + (Number(u.pendingAmount || APP_CONFIG.feeAmount) || 50),
+    (sum, u) => sum + (isFreeForeverPhone(u.phone || u.senderPhone) ? 0 : Number(u.pendingAmount ?? getEffectiveFeeAmount(u.phone || u.senderPhone))),
     0
   );
 
