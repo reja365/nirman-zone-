@@ -3161,7 +3161,8 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
     );
     const appUrl =
       method === "বিকাশ"
-        ? `bkash://sendmoney?phone=${encodeURIComponent(targetNumber)}&amount=${activeFee}`
+           ? `intent://#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.bKash.customerapp;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.bKash.customerapp;end`
+
         : `nagad://sendmoney?phone=${encodeURIComponent(targetNumber)}&amount=${activeFee}`;
 
     showToast(
