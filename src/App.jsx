@@ -3169,7 +3169,10 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
       `${method} নম্বর (${targetNumber}) কপি করা হয়েছে এবং ${method} অ্যাপ ওপেন করা হচ্ছে...`
     );
 
-    window.location.href = appUrl;
+        setTimeout(() => {
+      window.location.href = appUrl;
+    }, 2500);
+
   };
 
   if (currentUser) {
