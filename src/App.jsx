@@ -1520,7 +1520,7 @@ export default function App() {
     <div className="min-h-screen bg-slate-100 text-slate-900 pb-24 font-sans">
       {/* টোস্ট নোটিফিকেশন */}
       {toastMsg && (
-<div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-white text-yellow-600 px-4 py-2.5 rounded-full shadow-xl text-xs font-bold border border-yellow-400">
+<div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-blue-700 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-bold border border-blue-400">
           {toastMsg}
         </div>
       )}
