@@ -1512,7 +1512,7 @@ export default function App() {
   const ownerUsersList = useMemo(() => {
     return users.filter((u) => u.accountType === "owner");
   }, [users]);
-
+const [showLogoPopup, setShowLogoPopup] = useState(false);
   // ==========================================
   // ১৩. মূল রেন্ডার শুরু: হেডার ও হোম পেজ
   // ==========================================
@@ -1522,6 +1522,30 @@ export default function App() {
       {toastMsg && (
 <div className="fixed top-4 left-1/2 -translate-x-1/2 z-50 bg-blue-700 text-white px-4 py-2.5 rounded-full shadow-xl text-xs font-bold border border-blue-400">
           {toastMsg}
+        </div>
+      )}
+      {/* লোগো পপআপ */}
+      {showLogoPopup && (
+        <div
+          onClick={() => setShowLogoPopup(false)}
+          className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-md w-full bg-white rounded-2xl p-2 shadow-2xl"
+          >
+            <button
+              onClick={() => setShowLogoPopup(false)}
+              className="absolute -top-3 -right-3 bg-red-600 text-white w-8 h-8 rounded-full font-bold shadow-lg"
+            >
+              ✕
+            </button>
+            <img
+              src="/info-logo.jpg"
+              alt="Info Logo"
+              className="w-full h-auto rounded-xl"
+            />
+          </div>
         </div>
       )}
 
@@ -1536,9 +1560,16 @@ export default function App() {
             className="cursor-pointer"
           >
             <h1 className="text-xl font-black tracking-tight flex items-center gap-2">
-              <span className="bg-amber-400 text-slate-950 px-2 py-0.5 rounded-lg text-sm font-black">
-                🏗️
-              </span>
+                            <img
+                src="/logo.jpg"
+                alt="Logo"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setShowLogoPopup(true);
+                }}
+                className="w-9 h-9 rounded-lg object-cover border-2 border-amber-400 shadow cursor-pointer"
+              />
+
               {APP_CONFIG.appName}
             </h1>
             <p className="text-[11px] text-emerald-100 mt-0.5">
