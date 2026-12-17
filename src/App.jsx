@@ -3339,6 +3339,30 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
               >
                 বের হন
               </button>
+                                    <button
+                        type="button"
+                        onClick={async () => {
+                          const ok = window.confirm(
+                            "আপনি কি নিশ্চিত যে আপনার একাউন্ট ডিলিট করার অনুরোধ পাঠাতে চান? এডমিন যাচাই করে আপনার একাউন্ট ডিলিট করে দেবেন।"
+                          );
+                          if (!ok) return;
+                          try {
+                            await addDoc(collection(db, "delete_requests"), {
+                              userId: currentUserId || "",
+                              name: currentUser?.name || "",
+                              phone: currentUser?.phone || "",
+                              requestedAt: new Date().toISOString(),
+                              status: "pending",
+                            });
+                            showToast("একাউন্ট ডিলিটের অনুরোধ পাঠানো হয়েছে!");
+                          } catch (err) {
+                            showToast("অনুরোধ পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+                          }
+                        }}
+                        className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg"
+                      >
+                        🗑️ ডিলিট রিকোয়েস্ট
+                      </button>
             </div>
           </div>
 
