@@ -3359,7 +3359,7 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
                             showToast("অনুরোধ পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
                           }
                         }}
-                        className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg"
+                        className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2 py-1.5 rounded-lg"
                       >
                         🗑️ ডিলিট রিকোয়েস্ট
                       </button>
