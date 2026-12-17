@@ -4404,7 +4404,41 @@ if (targetUser) {
           ))}
         </div>
       )}
-
+            {/* একাউন্ট ডিলিট রিকোয়েস্ট তালিকা */}
+            <div className="bg-white rounded-2xl p-4 border border-rose-200 shadow-sm mt-6 space-y-3">
+              <h3 className="text-sm font-extrabold text-rose-700">
+                🗑️ একাউন্ট ডিলিট রিকোয়েস্ট ({deleteRequests.length})
+              </h3>
+              {deleteRequests.length === 0 ? (
+                <p className="text-xs text-slate-500">কোনো ডিলিট রিকোয়েস্ট নেই।</p>
+              ) : (
+                <div className="space-y-2">
+                  {deleteRequests.map((req) => (
+                    <div
+                      key={req.id}
+                      className="flex items-center justify-between gap-2 bg-rose-50 border border-rose-100 rounded-xl p-2.5"
+                    >
+                      <div className="text-xs text-slate-800 space-y-0.5">
+                        <p className="font-bold">{req.name || "নাম নেই"}</p>
+                        <p className="text-[11px] text-slate-600">
+                          মোবাইল: {req.phone || "নেই"}
+                        </p>
+                        <p className="text-[10px] text-slate-400">
+                          {req.requestedAt ? new Date(req.requestedAt).toLocaleString("bn-BD") : ""}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveDeleteRequest(req.id)}
+                        className="bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-bold px-2.5 py-1.5 rounded-lg"
+                      >
+                        সম্পন্ন / মুছুন
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
       {/* মালিক / মহাজন তালিকা */}
       {adminView === "owners" && (
         <div className="space-y-2.5">
