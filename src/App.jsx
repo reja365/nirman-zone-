@@ -3356,7 +3356,7 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
                             });
                             showToast("একাউন্ট ডিলিটের অনুরোধ পাঠানো হয়েছে!");
                           } catch (err) {
-                            showToast("অনুরোধ পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+                            alert("Error: " + err.message);
                           }
                         }}
                         className="bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg"
