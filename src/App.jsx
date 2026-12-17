@@ -2042,12 +2042,38 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
                             </p>
                           )}
                         </div>
-                        <a
-                          href={`tel:${prov.phone}`}
-                          className="bg-purple-700 hover:bg-purple-800 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow shrink-0"
-                        >
-                          📞 কল করুন
-                        </a>
+                                        <div className="flex flex-col items-end gap-1.5 shrink-0">
+                  <a
+                    href={`tel:${prov.phone}`}
+                    className="bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow"
+                  >
+                    📞 কল করুন
+                  </a>
+                  <div className="flex items-center gap-1.5">
+                    <a
+                      href={`https://wa.me/88${(prov.phone || "").replace(/\D/g, "").replace(/^88/, "")}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="bg-green-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow"
+                    >
+                      💬 WA
+                    </a>
+                    <button
+                      onClick={() => {
+                        const text = `সার্ভিস প্রোভাইডার: ${prov.name}\nএলাকা: ${prov.upazila}, ${prov.district}\nফোন: ${prov.phone}\nনির্মাণ-জোন: ${window.location.href}`;
+                        if (navigator.share) {
+                          navigator.share({ title: "নির্মাণ-জোন", text });
+                        } else {
+                          navigator.clipboard?.writeText(text);
+                          alert("তথ্য কপি হয়েছে!");
+                        }
+                      }}
+                      className="bg-slate-200 text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-lg"
+                    >
+                      🔗 শেয়ার
+                    </button>
+                  </div>
+                </div>
                       </div>
                       <p className="text-xs text-slate-600 bg-slate-50 p-2 rounded-xl">
                         📍 {prov.villageOrMoholla ? `${prov.villageOrMoholla}, ` : ""}
