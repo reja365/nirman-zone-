@@ -1978,12 +1978,38 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
                             স্বত্বাধিকারী: {shop.name} • 📞 {shop.phone}
                           </p>
                         </div>
-                        <a
-                          href={`tel:${shop.phone}`}
-                          className="bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl shadow shrink-0"
-                        >
-                          📞 কল করুন
-                        </a>
+                                        <div className="flex flex-col items-end gap-1.5 shrink-0">
+                  <a
+                    href={`tel:${shop.phone}`}
+                    className="bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg shadow"
+                  >
+                    📞 কল করুন
+                  </a>
+                  <div className="flex items-center gap-1.5">
+                    <a
+                      href={`https://wa.me/88${(shop.phone || "").replace(/\D/g, "").replace(/^88/, "")}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="bg-green-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg shadow"
+                    >
+                      💬 WA
+                    </a>
+                    <button
+                      onClick={() => {
+                        const text = `দোকান: ${shop.shopName} (স্বত্বাধিকারী: ${shop.name})\nফোন: ${shop.phone}\nনির্মাণ-জোন: ${window.location.href}`;
+                        if (navigator.share) {
+                          navigator.share({ title: "নির্মাণ-জোন", text });
+                        } else {
+                          navigator.clipboard?.writeText(text);
+                          alert("তথ্য কপি হয়েছে!");
+                        }
+                      }}
+                      className="bg-slate-200 text-slate-700 text-[11px] font-bold px-2.5 py-1 rounded-lg"
+                    >
+                      🔗 শেয়ার
+                    </button>
+                  </div>
+                </div>
                       </div>
 
                       {/* দোকানে যা যা পণ্য পাওয়া যায় */}
