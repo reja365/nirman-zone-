@@ -4111,7 +4111,32 @@ if (targetUser) {
    
     showToast("অ্যাকাউন্ট ডিলিট করা হয়েছে।");
   };
+  // ডিলিট রিকোয়েস্ট লিস্ট লোড করা
+  const [deleteRequests, setDeleteRequests] = useState([]);
 
+  useEffect(() => {
+    const loadDeleteRequests = async () => {
+      try {
+        const snap = await getDocs(collection(db, "delete_requests"));
+        const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        list.sort((a, b) => (b.requestedAt || "").localeCompare(a.requestedAt || ""));
+        setDeleteRequests(list);
+      } catch (err) {
+        console.error("Load delete requests error:", err);
+      }
+    };
+    loadDeleteRequests();
+  }, []);
+
+  const handleRemoveDeleteRequest = async (reqId) => {
+    try {
+      await deleteDoc(doc(db, "delete_requests", reqId));
+      setDeleteRequests((prev) => prev.filter((r) => r.id !== reqId));
+      showToast("রিকোয়েস্ট মুছে ফেলা হয়েছে।");
+    } catch (err) {
+      showToast("রিকোয়েস্ট মুছতে সমস্যা হয়েছে।");
+    }
+  };
   if (!isUnlocked) {
     return (
       <form
