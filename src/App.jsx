@@ -1952,6 +1952,13 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
+                          {m.photoURL && (
+  <img
+    src={m.photoURL}
+    alt={m.name}
+    className="w-12 h-12 rounded-full object-cover border border-emerald-500 mb-2"
+  />
+)}
                           <span className="inline-block bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
                             {m.profession}
                           </span>
