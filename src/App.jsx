@@ -2952,6 +2952,9 @@ function AccountSection({
   setCurrentUserId,
   showToast,
   setActiveTab,
+    photoURL,
+  uploadingPhoto,
+  handleProfilePhotoUpload,
 }) {
   const [authMode, setAuthMode] = useState("register"); // register | login
   const [loginPhone, setLoginPhone] = useState("");
