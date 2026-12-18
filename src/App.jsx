@@ -2118,6 +2118,13 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
                           <span className="inline-block bg-purple-100 text-purple-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
                             {prov.profession}
                           </span>
+                          {prov.photoURL && (
+  <img
+    src={prov.photoURL}
+    alt={prov.name}
+    className="w-12 h-12 rounded-full object-cover border border-purple-500 mb-2"
+  />
+)}
                           <h3 className="text-base font-black text-slate-900 mt-1">
                             {prov.name}
                           </h3>
