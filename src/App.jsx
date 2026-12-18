@@ -3798,6 +3798,27 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
               </p>
             </button>
           </div>
+{/* প্রোফাইল ছবি আপলোড অংশ */}
+<div className="flex flex-col items-center gap-2 my-3">
+  <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-blue-500 bg-slate-100 flex items-center justify-center">
+    {photoURL ? (
+      <img src={photoURL} alt="Profile" className="w-full h-full object-cover" />
+    ) : (
+      <span className="text-[11px] font-bold text-slate-500">ছবি নেই</span>
+    )}
+  </div>
+
+  <label className="cursor-pointer bg-blue-600 text-white text-xs font-bold px-4 py-1.5 rounded-lg">
+    {uploadingPhoto ? "আপলোড হচ্ছে..." : "প্রোফাইল ছবি দিন"}
+    <input
+      type="file"
+      accept="image/*"
+      onChange={handleProfilePhotoUpload}
+      className="hidden"
+      disabled={uploadingPhoto}
+    />
+  </label>
+</div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <input
