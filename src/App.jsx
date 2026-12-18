@@ -2211,6 +2211,9 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             setCurrentUserId={setCurrentUserId}
             showToast={showToast}
             setActiveTab={setActiveTab}
+            photoURL={photoURL}
+uploadingPhoto={uploadingPhoto}
+handleProfilePhotoUpload={handleProfilePhotoUpload}
           />
         )}
 
