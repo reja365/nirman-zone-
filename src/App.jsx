@@ -3332,6 +3332,13 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
         <div className="bg-white rounded-3xl p-5 shadow-sm border border-slate-200 space-y-3">
           <div className="flex items-start justify-between gap-2">
             <div>
+              {currentUser.photoURL && (
+  <img
+    src={currentUser.photoURL}
+    alt={currentUser.name}
+    className="w-16 h-16 rounded-full object-cover border-2 border-emerald-500 mb-2"
+  />
+)}
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg font-black text-slate-900">
                   {currentUser.name}
