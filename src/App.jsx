@@ -2027,6 +2027,13 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
+                          {shop.photoURL && (
+  <img
+    src={shop.photoURL}
+    alt={shop.shopName || shop.name}
+    className="w-12 h-12 rounded-full object-cover border border-sky-500 mb-2"
+  />
+)}
                           <span className="inline-block bg-sky-100 text-sky-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">
                             নির্মাণ সামগ্রী বিক্রেতা
                           </span>
