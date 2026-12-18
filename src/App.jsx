@@ -3130,6 +3130,7 @@ function AccountSection({
       paymentStatus: accountType === "owner" ? "free" : "unpaid",
       paidUntil: null,
       createdAt: Date.now(),
+            photoURL: photoURL || "",
     };
 
     setUsers((prev) => [newUser, ...prev]);
