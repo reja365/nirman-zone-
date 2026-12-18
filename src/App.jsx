@@ -1255,7 +1255,40 @@ export default function App() {
       return INITIAL_USERS;
     }
   });
+  // প্রোফাইল ছবি আপলোডের স্টেট ও ফাংশন (Cloudinary)
+  const [photoURL, setPhotoURL] = useState("");
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
 
+  const handleProfilePhotoUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploadingPhoto(true);
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("upload_preset", "nirman_zone");
+
+    try {
+      const res = await fetch(
+        "https://api.cloudinary.com/v1_1/sjrhlypr/image/upload",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+      const data = await res.json();
+      if (data.secure_url) {
+        setPhotoURL(data.secure_url);
+      } else {
+        alert("ছবি আপলোড করা যায়নি, আবার চেষ্টা করুন।");
+      }
+    } catch (err) {
+      console.error("Upload Error:", err);
+      alert("নেটওয়ার্ক সমস্যা হয়েছে, আবার চেষ্টা করুন।");
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
   const [jobs, setJobs] = useState(() => {
     try {
       const saved = localStorage.getItem("nirman_zone_jobs_v1");
