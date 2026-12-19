@@ -2981,7 +2981,7 @@ function AccountSection({
   const [loginPhone, setLoginPhone] = useState("");
 
   // রেজিস্ট্রেশন স্টেট
-  const [accountType, setAccountType] = useState("owner"); // owner | provider
+  const [accountType, setAccountType] = useState("provider"); // owner | provider
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [profession, setProfession] = useState("");
