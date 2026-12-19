@@ -3054,6 +3054,7 @@ function AccountSection({
   const handleExperienceChange = (val) => {
     setExperience(val);
     if (val.trim().length > 0 || profession.trim().length > 0) {
+    setAccountType("provider");
       setShopName("");
       setShopCategories([]);
     }
