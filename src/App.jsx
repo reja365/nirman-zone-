@@ -3798,6 +3798,20 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
           <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
+              onClick={() => setAccountType("provider")}
+              className={`p-3 rounded-2xl border text-left transition ${
+                accountType === "provider"
+                  ? "bg-amber-50 border-amber-600 text-amber-950"
+                  : "bg-slate-50 border-slate-200 text-slate-700"
+              }`}
+            >
+              <p className="text-xs font-black">সার্ভিস প্রোভাইডার</p>
+              <p className="text-[11px] font-bold text-amber-800 mt-0.5">
+                মিস্ত্রি / দোকানদার / অন্যান্য (৫০ টাকা / ৯০ দিন)
+              </p>
+            </button>
+            <button
+              type="button"
               onClick={() => {
                 setAccountType("owner");
                 setProfession("");
@@ -3814,21 +3828,6 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
               <p className="text-xs font-black">মালিক / মহাজন</p>
               <p className="text-[11px] font-bold text-emerald-700 mt-0.5">
                 সম্পূর্ণ ফ্রি অ্যাকাউন্ট
-              </p>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setAccountType("provider")}
-              className={`p-3 rounded-2xl border text-left transition ${
-                accountType === "provider"
-                  ? "bg-amber-50 border-amber-600 text-amber-950"
-                  : "bg-slate-50 border-slate-200 text-slate-700"
-              }`}
-            >
-              <p className="text-xs font-black">সার্ভিস প্রোভাইডার</p>
-              <p className="text-[11px] font-bold text-amber-800 mt-0.5">
-                মিস্ত্রি / দোকানদার / অন্যান্য (৫০ টাকা / ৯০ দিন)
               </p>
             </button>
           </div>
