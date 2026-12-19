@@ -3028,7 +3028,6 @@ function AccountSection({
         ? prev.filter((item) => item !== cat)
         : [...prev, cat];
       if (next.length > 0 || shopName.trim().length > 0) {
-       setAccountType("provider");
         setProfession("");
         setExperience("");
       }
@@ -3039,7 +3038,6 @@ function AccountSection({
   const handleShopNameChange = (val) => {
     setShopName(val);
     if (val.trim().length > 0 || shopCategories.length > 0) {
-    setAccountType("provider");
       setProfession("");
       setExperience("");
     }
@@ -3048,7 +3046,6 @@ function AccountSection({
   const handleProfessionChange = (val) => {
     setProfession(val);
     if (val.trim().length > 0 || experience.trim().length > 0) {
-    setAccountType("provider");
       setShopName("");
       setShopCategories([]);
     }
