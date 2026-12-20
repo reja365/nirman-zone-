@@ -3476,7 +3476,7 @@ const expectedDays = Number(selectedPlanDays) || APP_CONFIG.validityDays;
 
           {currentUser.accountType === "provider" && !statusInfo.isConnected && (
             <div className="bg-amber-50 border border-amber-300 text-amber-950 p-3 rounded-2xl text-xs font-bold leading-relaxed">
-              ⚠️ আপনার প্রোফাইল বর্তমানে <b>ডিসকানেক্ট</b> অবস্থায় আছে (তথ্য প্রোফাইলে সেভ রয়েছে)। ৯০ দিনের জন্য ৫০ টাকা বিকাশ বা নগদে সেন্ড মানি করে তথ্য পাঠান; এডমিন অ্যাপ্রুভাল দিলে এটি <b>কানেক্ট</b> হয়ে যাবে।
+              ⚠️ আপনার প্রোফাইল বর্তমানে <b>ডিসকানেক্ট</b> অবস্থায় আছে (তথ্য প্রোফাইলে সেভ রয়েছে)। পছন্দমতো প্যাকেজ বেছে নিয়ে বিকাশ বা নগদে সেন্ড মানি করে তথ্য পাঠান; এডমিন অ্যাপ্রুভাল দিলে এটি <b>কানেক্ট</b> হয়ে যাবে।
             </div>
           )}
         </div>
