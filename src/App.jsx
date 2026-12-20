@@ -3286,7 +3286,8 @@ function AccountSection({
     }
 
     const submittedAt = Date.now();
-const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
+const paidAmount = Number(selectedPlanAmount) || getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
+const expectedDays = Number(selectedPlanDays) || APP_CONFIG.validityDays;
     setUsers((prev) =>
       prev.map((u) =>
         u.id === currentUser.id
