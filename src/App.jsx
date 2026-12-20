@@ -4192,6 +4192,7 @@ if (targetUser) {
 
   // ইউজার স্থায়ীভাবে ডিলিট করা
   const handleDeleteUser = (userId) => {
+    if (!window.confirm("আপনি কি নিশ্চিত যে এই অ্যাকাউন্টটি স্থায়ীভাবে ডিলিট করতে চান?")) return;
     setUsers((prev) => prev.filter((u) => u.id !== userId));
     deleteDoc(doc(db, "users", userId)).catch((err) => {
   console.error("Delete user error:", err);
