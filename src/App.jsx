@@ -3665,6 +3665,44 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
             </div>
 
             <form onSubmit={handleSubmitSendMoney} className="space-y-2.5 pt-1">
+              {/* প্যাকেজ সিলেকশন বাটন */}
+<div className="space-y-1.5">
+  <p className="text-xs font-extrabold text-slate-700">প্যাকেজ নির্বাচন করুন:</p>
+  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+    {[
+      { label: "৩ মাস", days: 90, amount: 50, tag: "" },
+      { label: "১ বছর", days: 365, amount: 150, tag: "জনপ্রিয়" },
+      { label: "২ বছর", days: 730, amount: 250, tag: "" },
+      { label: "৩ বছর", days: 1095, amount: 350, tag: "" },
+      { label: "৫ বছর", days: 1825, amount: 500, tag: "সেরা অফার" },
+    ].map((pkg) => {
+      const isActive = (selectedPlanDays || 90) === pkg.days;
+      return (
+        <button
+          key={pkg.days}
+          type="button"
+          onClick={() => {
+            setSelectedPlanDays(pkg.days);
+            setSelectedPlanAmount(pkg.amount);
+          }}
+          className={`relative p-2 rounded-xl border text-left transition ${
+            isActive
+              ? "bg-emerald-50 border-emerald-600 text-emerald-950 ring-1 ring-emerald-500"
+              : "bg-slate-50 border-slate-200 text-slate-700"
+          }`}
+        >
+          {pkg.tag && (
+            <span className="absolute -top-2 right-1 bg-amber-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">
+              {pkg.tag}
+            </span>
+          )}
+          <div className="text-xs font-black">{pkg.label}</div>
+          <div className="text-[11px] font-bold text-emerald-700">{pkg.amount} টাকা</div>
+        </button>
+      );
+    })}
+  </div>
+</div>
               <div className="flex gap-2">
                 <button
                   type="button"
