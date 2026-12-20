@@ -3003,6 +3003,8 @@ function AccountSection({
 
   // প্রোফাইলে পেমেন্ট জমা দেওয়ার স্টেট
   const [selectedMethod, setSelectedMethod] = useState("বিকাশ");
+  const [selectedPlanDays, setSelectedPlanDays] = useState(90);
+const [selectedPlanAmount, setSelectedPlanAmount] = useState(50);
   const [senderPhone, setSenderPhone] = useState("");
   const [trxId, setTrxId] = useState("");
 
