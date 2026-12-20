@@ -3634,7 +3634,7 @@ const expectedDays = Number(selectedPlanDays) || APP_CONFIG.validityDays;
           <div className="bg-white rounded-3xl p-4 shadow-sm border border-slate-200 space-y-3">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-black text-slate-900">
-                💳 বিকাশ বা নগদ পেমেন্ট করুন (৫০ টাকা / ৯০ দিন)
+                💳 বিকাশ বা নগদ পেমেন্ট করুন 
               </h3>
               <span className="text-[11px] font-extrabold bg-amber-100 text-amber-900 px-2.5 py-0.5 rounded-full">
                 স্ট্যাটাস: {statusInfo.badgeText}
