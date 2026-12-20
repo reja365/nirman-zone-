@@ -4087,7 +4087,7 @@ function AdminSection({
     const isTargetFree = isFreeForeverPhone(targetUser?.phone || targetUser?.senderPhone);
     const newPaidUntil = isTargetFree
       ? Date.now() + 36500 * DAY_MS
-      : Date.now() + APP_CONFIG.validityDays * DAY_MS;
+    : Date.now() + (Number(targetUser?.pendingDays) || APP_CONFIG.validityDays) * DAY_MS;
     const earnedAmount = isTargetFree ? 0 : Number(targetUser?.pendingAmount || APP_CONFIG.feeAmount) || 50;
     const historyEntry = {
       id: "pay_" + approvedAt + "_" + userId,
