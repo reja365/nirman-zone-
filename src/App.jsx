@@ -3811,7 +3811,7 @@ const paidAmount = getEffectiveFeeAmount(currentUser?.phone || cleanPhone);
             >
               <p className="text-xs font-black">সার্ভিস প্রোভাইডার</p>
               <p className="text-[11px] font-bold text-amber-800 mt-0.5">
-                মিস্ত্রি / দোকানদার / অন্যান্য (৫০ টাকা / ৯০ দিন)
+                মিস্ত্রি / দোকানদার / অন্যান্য 
               </p>
             </button>
             <button
