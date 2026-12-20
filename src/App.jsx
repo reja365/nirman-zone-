@@ -2624,6 +2624,7 @@ function JobBoardSection({
   };
 
   const handleDeleteJob = (jobId) => {
+    if (!window.confirm("আপনি কি নিশ্চিত যে এই কাজের পোস্টটি ডিলিট করতে চান?")) return;
     setJobs((prev) => prev.filter((item) => item.id !== jobId));
     showToast("কাজের পোস্ট ডিলিট করা হয়েছে।");
   };
