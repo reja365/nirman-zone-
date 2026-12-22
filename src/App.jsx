@@ -4314,7 +4314,8 @@ if (targetUser) {
 
   return (
     <div className="space-y-4">
-      <div className="bg-slate-900 text-white rounded-3xl p-4 shadow-md flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-gradient-to-r from-emerald-700 to-teal-600
+ text-white rounded-3xl p-4 shadow-md flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-black">🛡️ এডমিন কন্ট্রোল প্যানেল</h2>
         </div>
