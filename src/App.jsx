@@ -4317,9 +4317,6 @@ if (targetUser) {
       <div className="bg-slate-900 text-white rounded-3xl p-4 shadow-md flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2 className="text-base font-black">🛡️ এডমিন কন্ট্রোল প্যানেল</h2>
-          <p className="text-[11px] text-slate-300 mt-0.5">
-            অ্যাপ্রুভাল চাওয়া ইউজার সবার আগে • এরপর পেমেন্টকৃত • মেয়াদ শেষ • নতুন
-          </p>
         </div>
         <button
           type="button"
