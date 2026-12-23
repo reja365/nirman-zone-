@@ -1420,6 +1420,10 @@ export default function App() {
   const [tileSize, setTileSize] = useState("24x24");
   const [tileLen, setTileLen] = useState("");
   const [tileWidth, setTileWidth] = useState("");
+    const [showPaintCalc, setShowPaintCalc] = useState(false);
+  const [paintType, setPaintType] = useState("plastic");
+  const [paintArea, setPaintArea] = useState("");
+  const [paintCoat, setPaintCoat] = useState("2");
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
