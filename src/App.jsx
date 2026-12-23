@@ -4613,6 +4613,18 @@ if (targetUser) {
                   📞 {ow.phone} • 📍 {ow.upazila}, {ow.district}
                 </p>
               </div>
+              <div className="flex items-center gap-2">
+  <button
+    type="button"
+    onClick={() => handleToggleBlockUser(ow.id)}
+    className={`text-xs font-bold px-3 py-1.5 rounded-xl border transition ${
+      ow.isBlocked
+        ? "bg-emerald-100 text-emerald-800 border-emerald-200 hover:bg-emerald-200"
+        : "bg-amber-100 text-amber-800 border-amber-200 hover:bg-amber-200"
+    }`}
+  >
+    {ow.isBlocked ? "আনব্লক" : "ব্লক"}
+  </button>
               <button
                 type="button"
                 onClick={() => handleDeleteUser(ow.id)}
@@ -4620,6 +4632,7 @@ if (targetUser) {
               >
                 🗑️ ডিলিট
               </button>
+              </div>
             </div>
           ))}
         </div>
