@@ -1848,20 +1848,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
         >
           ছাদ/ঢালাই
         </button>
-                <button
-          type="button"
-          onClick={() => {
-            setCalcTab("iron");
-            if (!ironThick) setIronThick("1.25");
-          }}
-          className={`flex-1 py-1.5 rounded-xl font-bold text-[11px] ${
-            calcTab === "iron"
-              ? "bg-emerald-600 text-white"
-              : "bg-slate-100 text-slate-700"
-          }`}
-        >
-          লোহা/ওয়ার্কশপ
-        </button>
       </div>
       <div className="grid grid-cols-2 gap-2">
         <div>
