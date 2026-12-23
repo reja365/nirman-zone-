@@ -1845,7 +1845,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           ছাদ/ঢালাই
         </button>
       </div>
-
+      {calcTab !== "iron" && (
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label className="block font-bold text-slate-600 mb-1">দৈর্ঘ্য (ফুট)</label>
