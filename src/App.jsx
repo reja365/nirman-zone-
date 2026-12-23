@@ -1975,26 +1975,36 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
               <label className="block font-bold text-slate-600 mb-1">
                 লোহার ধরন নির্বাচন করুন
               </label>
-              <select
-                value={ironType}
-                onChange={(e) => {
-                  const nextType = e.target.value;
-                  setIronType(nextType);
-                  if (nextType === "gi_sheet") {
-                    setIronThick("1.25");
-                  } else {
-                    setIronThick("");
-                  }
-                }}
-                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-emerald-500"
-              >
-                <option value="sheet">MS শিট / প্লেট</option>
-                <option value="gi_sheet">জিআই শিট (গেজ অনুযায়ী)</option>
-                <option value="flat">ফ্ল্যাট বার / পাতি</option>
-                <option value="square">স্কয়ার বার</option>
-                <option value="round">গোল রড / শ্যাফট</option>
-                <option value="angle">MS এঙ্গেল (সমান সাইজ)</option>
-              </select>
+                            <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { id: "sheet", label: "MS শিট" },
+                  { id: "gi_sheet", label: "জিআই শিট" },
+                  { id: "flat", label: "ফ্ল্যাট বার" },
+                  { id: "square", label: "স্কয়ার বার" },
+                  { id: "round", label: "গোল রড" },
+                  { id: "angle", label: "MS এঙ্গেল" },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => {
+                      setIronType(item.id);
+                      if (item.id === "gi_sheet") {
+                        setIronThick("1.25");
+                      } else {
+                        setIronThick("");
+                      }
+                    }}
+                    className={`py-2 px-1 rounded-xl font-bold text-[11px] transition-colors ${
+                      ironType === item.id
+                        ? "bg-emerald-600 text-white"
+                        : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2">
