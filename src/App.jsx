@@ -2126,6 +2126,182 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
     </div>
   )}
 </div>
+                  {/* ইঞ্জিনিয়ারিং ওয়ার্কশপের ক্যালকুলেটর (আলাদা বক্স) */}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
+        <button
+          type="button"
+          onClick={() => {
+            setShowIronCalc((prev) => !prev);
+            if (!ironThick) setIronThick("1.25");
+          }}
+          className="w-full px-4 py-3 flex items-center justify-between text-left"
+        >
+          <span className="font-black text-emerald-900 text-sm">
+            🛠️ ইঞ্জিনিয়ারিং ওয়ার্কশপের ক্যালকুলেটর (লোহা, শিট, এঙ্গেল)
+          </span>
+          <span className="text-slate-500 text-xs">
+            {showIronCalc ? "▲" : "▼"}
+          </span>
+        </button>
+
+        {showIronCalc && (
+          <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">
+                লোহার ধরন নির্বাচন করুন
+              </label>
+              <select
+                value={ironType}
+                onChange={(e) => {
+                  const nextType = e.target.value;
+                  setIronType(nextType);
+                  if (nextType === "gi_sheet") {
+                    setIronThick("1.25");
+                  } else {
+                    setIronThick("");
+                  }
+                }}
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-emerald-500"
+              >
+                <option value="sheet">MS শিট / প্লেট</option>
+                <option value="gi_sheet">জিআই শিট (গেজ অনুযায়ী)</option>
+                <option value="flat">ফ্ল্যাট বার / পাতি</option>
+                <option value="square">স্কয়ার বার</option>
+                <option value="round">গোল রড / শ্যাফট</option>
+                <option value="angle">MS এঙ্গেল (সমান সাইজ)</option>
+              </select>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  দৈর্ঘ্য (ফুট)
+                </label>
+                <input
+                  type="number"
+                  value={ironLen}
+                  onChange={(e) => setIronLen(e.target.value)}
+                  placeholder="যেমন: 20"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+
+              {(ironType === "sheet" ||
+                ironType === "gi_sheet" ||
+                ironType === "flat" ||
+                ironType === "angle") && (
+                <div>
+                  <label className="block font-bold text-slate-600 mb-1">
+                    {ironType === "sheet" || ironType === "gi_sheet"
+                      ? "প্রস্থ (ফুট)"
+                      : ironType === "flat"
+                      ? "চওড়া (ইঞ্চি)"
+                      : "সাইজ (ইঞ্চি)"}
+                  </label>
+                  <input
+                    type="number"
+                    value={ironWidth}
+                    onChange={(e) => setIronWidth(e.target.value)}
+                    placeholder={
+                      ironType === "sheet" || ironType === "gi_sheet"
+                        ? "যেমন: 4"
+                        : "যেমন: 2"
+                    }
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+              )}
+
+              {(ironType === "square" || ironType === "round") && (
+                <div>
+                  <label className="block font-bold text-slate-600 mb-1">
+                    সাইজ (মিলিমিটার)
+                  </label>
+                  <input
+                    type="number"
+                    value={ironThick}
+                    onChange={(e) => setIronThick(e.target.value)}
+                    placeholder="যেমন: 10 বা 12"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                  />
+                </div>
+              )}
+            </div>
+
+            {ironType === "gi_sheet" && (
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  জিআই শিটের গেজ (Gauge)
+                </label>
+                <select
+                  value={ironThick}
+                  onChange={(e) => setIronThick(e.target.value)}
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-emerald-500"
+                >
+                  <option value="2.00">14 Gauge (~2.00 মিমি)</option>
+                  <option value="1.60">16 Gauge (~1.60 মিমি)</option>
+                  <option value="1.25">18 Gauge (~1.25 মিমি)</option>
+                  <option value="0.90">20 Gauge (~0.90 মিমি)</option>
+                  <option value="0.70">22 Gauge (~0.70 মিমি)</option>
+                  <option value="0.55">24 Gauge (~0.55 মিমি)</option>
+                  <option value="0.45">26 Gauge (~0.45 মিমি)</option>
+                  <option value="0.35">28 Gauge (~0.35 মিমি)</option>
+                  <option value="0.30">30 Gauge (~0.30 মিমি)</option>
+                </select>
+              </div>
+            )}
+
+            {(ironType === "sheet" ||
+              ironType === "flat" ||
+              ironType === "angle") && (
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  পুরুত্ব (মিলিমিটার)
+                </label>
+                <input
+                  type="number"
+                  value={ironThick}
+                  onChange={(e) => setIronThick(e.target.value)}
+                  placeholder="যেমন: 5"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+            )}
+
+            {(() => {
+              const L = Number(ironLen) || 0;
+              const W = Number(ironWidth) || 0;
+              const T = Number(ironThick) || 0;
+              let weight = 0;
+
+              if (ironType === "sheet" && L > 0 && W > 0 && T > 0) {
+                weight = L * W * T * 0.729;
+              } else if (ironType === "gi_sheet" && L > 0 && W > 0 && T > 0) {
+                weight = L * W * T * 0.735;
+              } else if (ironType === "flat" && L > 0 && W > 0 && T > 0) {
+                weight = L * W * T * 0.0608;
+              } else if (ironType === "square" && L > 0 && T > 0) {
+                weight = T * T * L * 0.00239;
+              } else if (ironType === "round" && L > 0 && T > 0) {
+                weight = ((T * T) / 533) * L;
+              } else if (ironType === "angle" && L > 0 && W > 0 && T > 0) {
+                const wMm = W * 25.4;
+                weight = (2 * wMm - T) * T * 0.00239 * L;
+              }
+
+              if (weight <= 0) return null;
+              return (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+                  <p className="font-black text-emerald-900">আনুমানিক ওজন:</p>
+                  <p className="text-lg font-black text-emerald-700">
+                    {weight.toFixed(2)} কেজি
+                  </p>
+                </div>
+              );
+            })()}
+          </div>
+        )}
+      </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
               <button
