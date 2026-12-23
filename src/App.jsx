@@ -1793,7 +1793,156 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           </ul>
         )}
       </div>
+{/* মেটেরিয়াল ক্যালকুলেটর */}
+<div className="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 mt-3">
+  <button
+    type="button"
+    onClick={() => setShowCalc((prev) => !prev)}
+    className="w-full text-sm font-black text-emerald-800 flex items-center justify-between"
+  >
+    <span>🧮 নির্মাণ সামগ্রী ক্যালকুলেটর (ইট, সিমেন্ট, বালু)</span>
+    <span className="text-xs text-slate-500">{showCalc ? "▲" : "▼"}</span>
+  </button>
 
+  {showCalc && (
+    <div className="mt-3 pt-3 border-t border-slate-100 space-y-3 text-xs">
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => setCalcTab("brick")}
+          className={`flex-1 py-1.5 rounded-xl font-bold ${
+            calcTab === "brick"
+              ? "bg-emerald-600 text-white"
+              : "bg-slate-100 text-slate-700"
+          }`}
+        >
+          ইটের দেয়াল
+        </button>
+        <button
+          type="button"
+          onClick={() => setCalcTab("plaster")}
+          className={`flex-1 py-1.5 rounded-xl font-bold ${
+            calcTab === "plaster"
+              ? "bg-emerald-600 text-white"
+              : "bg-slate-100 text-slate-700"
+          }`}
+        >
+          প্লাস্টার
+        </button>
+        <button
+          type="button"
+          onClick={() => setCalcTab("slab")}
+          className={`flex-1 py-1.5 rounded-xl font-bold ${
+            calcTab === "slab"
+              ? "bg-emerald-600 text-white"
+              : "bg-slate-100 text-slate-700"
+          }`}
+        >
+          ছাদ/ঢালাই
+        </button>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        <div>
+          <label className="block font-bold text-slate-600 mb-1">দৈর্ঘ্য (ফুট)</label>
+          <input
+            type="number"
+            value={calcLen}
+            onChange={(e) => setCalcLen(e.target.value)}
+            placeholder="যেমন: 10"
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+        <div>
+          <label className="block font-bold text-slate-600 mb-1">
+            {calcTab === "slab" ? "প্রস্থ (ফুট)" : "উচ্চতা (ফুট)"}
+          </label>
+          <input
+            type="number"
+            value={calcHeight}
+            onChange={(e) => setCalcHeight(e.target.value)}
+            placeholder="যেমন: 10"
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+      </div>
+
+      {calcTab === "brick" && (
+        <div>
+          <label className="block font-bold text-slate-600 mb-1">দেয়ালের পুরুত্ব</label>
+          <select
+            value={calcThick}
+            onChange={(e) => setCalcThick(e.target.value)}
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-emerald-500"
+          >
+            <option value="5">৫ ইঞ্চি দেয়াল</option>
+            <option value="10">১০ ইঞ্চি দেয়াল</option>
+          </select>
+        </div>
+      )}
+
+      {calcTab === "slab" && (
+        <div>
+          <label className="block font-bold text-slate-600 mb-1">ঢালাইয়ের পুরুত্ব (ইঞ্চি)</label>
+          <input
+            type="number"
+            value={calcThick}
+            onChange={(e) => setCalcThick(e.target.value)}
+            placeholder="যেমন: 5"
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+          />
+        </div>
+      )}
+
+      {Number(calcLen) > 0 && Number(calcHeight) > 0 && (() => {
+        const area = Number(calcLen) * Number(calcHeight);
+        if (calcTab === "brick") {
+          const isTen = Number(calcThick) === 10;
+          const bricks = Math.ceil(area * (isTen ? 10 : 5));
+          const cement = Math.ceil(area * (isTen ? 0.14 : 0.07));
+          const sand = Math.ceil(area * (isTen ? 0.7 : 0.35));
+          return (
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+              <p className="font-black text-emerald-900">আনুমানিক হিসাব ({area} বর্গফুট):</p>
+              <p className="text-emerald-800">• ইট: <b>{bricks} টি</b></p>
+              <p className="text-emerald-800">• সিমেন্ট: <b>{cement} বস্তা</b></p>
+              <p className="text-emerald-800">• বালু: <b>{sand} সিএফটি (CFT)</b></p>
+            </div>
+          );
+        }
+        if (calcTab === "plaster") {
+          const cement = Math.ceil(area * 0.035);
+          const sand = Math.ceil(area * 0.22);
+          return (
+            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+              <p className="font-black text-emerald-900">আনুমানিক হিসাব ({area} বর্গফুট):</p>
+              <p className="text-emerald-800">• সিমেন্ট: <b>{cement} বস্তা</b></p>
+              <p className="text-emerald-800">• বালু: <b>{sand} সিএফটি (CFT)</b></p>
+            </div>
+          );
+        }
+        const thickFt = (Number(calcThick) || 5) / 12;
+        const cft = area * thickFt;
+        const cement = Math.ceil(cft * 0.22);
+        const sand = Math.ceil(cft * 0.45);
+        const stone = Math.ceil(cft * 0.9);
+        const rodKg = Math.ceil(cft * 2.5);
+        return (
+          <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+            <p className="font-black text-emerald-900">আনুমানিক হিসাব ({area} বর্গফুট):</p>
+            <p className="text-emerald-800">• সিমেন্ট: <b>{cement} বস্তা</b></p>
+            <p className="text-emerald-800">• বালু: <b>{sand} সিএফটি (CFT)</b></p>
+            <p className="text-emerald-800">• খোয়া/পাথর: <b>{stone} সিএফটি (CFT)</b></p>
+            <p className="text-emerald-800">• রড (আনুমানিক): <b>{rodKg} কেজি</b></p>
+          </div>
+        );
+      })()}
+      <p className="text-[10px] text-slate-500">
+        * এটি আনুমানিক হিসাব। কাজের ধরন ও মিক্সিং অনুপাত অনুযায়ী পরিমাণ কিছুটা কম-বেশি হতে পারে।
+      </p>
+    </div>
+  )}
+</div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
               <button
