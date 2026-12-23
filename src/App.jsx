@@ -2260,6 +2260,125 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           </div>
         )}
       </div>
+                  {/* রং মিস্ত্রির ক্যালকুলেটর (আলাদা বক্স) */}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
+        <button
+          type="button"
+          onClick={() => setShowPaintCalc((prev) => !prev)}
+          className="w-full px-4 py-3 flex items-center justify-between text-left"
+        >
+          <span className="font-black text-emerald-900 text-sm">
+            🎨 রং মিস্ত্রির ক্যালকুলেটর (প্রাইমার, পুটি ও পেইন্ট)
+          </span>
+          <span className="text-slate-500 text-xs">
+            {showPaintCalc ? "▲" : "▼"}
+          </span>
+        </button>
+
+        {showPaintCalc && (
+          <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">
+                রঙের ধরন নির্বাচন করুন
+              </label>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { id: "plastic", label: "প্লাস্টিক পেইন্ট" },
+                  { id: "distemper", label: "ডিস্টেম্পার" },
+                  { id: "weather", label: "ওয়েদার কোট" },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setPaintType(item.id)}
+                    className={`py-2 px-1 rounded-xl font-bold text-[11px] transition-colors ${
+                      paintType === item.id
+                        ? "bg-emerald-600 text-white"
+                        : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  দেয়ালের মোট ক্ষেত্রফল (বর্গফুট)
+                </label>
+                <input
+                  type="number"
+                  value={paintArea}
+                  onChange={(e) => setPaintArea(e.target.value)}
+                  placeholder="যেমন: 500"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  কোট সংখ্যা
+                </label>
+                <div className="flex gap-1.5">
+                  {["1", "2"].map((c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setPaintCoat(c)}
+                      className={`flex-1 py-2 rounded-xl font-bold text-xs transition-colors ${
+                        paintCoat === c
+                          ? "bg-emerald-600 text-white"
+                          : "bg-slate-100 text-slate-700"
+                      }`}
+                    >
+                      {c === "1" ? "১ কোট" : "২ কোট"}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {(() => {
+              const A = Number(paintArea) || 0;
+              if (A <= 0) return null;
+
+              const coatFactor = paintCoat === "2" ? 1 : 0.6;
+              const primerL = A / 120; // সিলার/প্রাইমার (~১২০ বর্গফুট/লিটার)
+              const puttyKg = A / 20; // পুটি (~২০ বর্গফুট/কেজি)
+              const paintL =
+                paintType === "distemper"
+                  ? (A / 75) * coatFactor
+                  : (A / 110) * coatFactor;
+
+              return (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+                  <p className="font-black text-emerald-900">
+                    আনুমানিক রঙের হিসাব:
+                  </p>
+                  <p className="text-emerald-800 text-xs font-bold">
+                    • প্রাইমার / সিলার: ~{primerL.toFixed(1)} লিটার
+                  </p>
+                  <p className="text-emerald-800 text-xs font-bold">
+                    • ওয়াল পুটি: ~{puttyKg.toFixed(1)} কেজি
+                  </p>
+                  <p className="text-lg font-black text-emerald-700 pt-1">
+                    {paintType === "plastic"
+                      ? "প্লাস্টিক পেইন্ট"
+                      : paintType === "distemper"
+                      ? "ডিস্টেম্পার"
+                      : "ওয়েদার কোট"}
+                    : ~{paintL.toFixed(1)} লিটার
+                  </p>
+                </div>
+              );
+            })()}
+            <p className="text-[10px] text-slate-500">
+              * এটি আনুমানিক হিসাব। দেয়ালের অবস্থা ও রঙের ব্র্যান্ড অনুযায়ী পরিমাণ কম-বেশি হতে পারে।
+            </p>
+          </div>
+        )}
+      </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
               <button
