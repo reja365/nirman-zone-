@@ -2137,6 +2137,121 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           </div>
         )}
       </div>
+                  {/* টাইলস মিস্ত্রির ক্যালকুলেটর (আলাদা বক্স) */}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
+        <button
+          type="button"
+          onClick={() => setShowTilesCalc((prev) => !prev)}
+          className="w-full px-4 py-3 flex items-center justify-between text-left"
+        >
+          <span className="font-black text-emerald-900 text-sm">
+            🧱 টাইলস মিস্ত্রির ক্যালকুলেটর (ফ্লোর ও ওয়াল টাইলস)
+          </span>
+          <span className="text-slate-500 text-xs">
+            {showTilesCalc ? "▲" : "▼"}
+          </span>
+        </button>
+
+        {showTilesCalc && (
+          <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">
+                টাইলসের সাইজ নির্বাচন করুন (ইঞ্চি)
+              </label>
+              <div className="grid grid-cols-3 gap-1.5">
+                {[
+                  { id: "12x12", label: "১২×১২" },
+                  { id: "16x16", label: "১৬×১৬" },
+                  { id: "24x24", label: "২৪×২৪" },
+                  { id: "10x16", label: "১০×১৬" },
+                  { id: "12x24", label: "১২×২৪" },
+                  { id: "32x32", label: "৩২×৩২" },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setTileSize(item.id)}
+                    className={`py-2 px-1 rounded-xl font-bold text-[11px] transition-colors ${
+                      tileSize === item.id
+                        ? "bg-emerald-600 text-white"
+                        : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {item.label} ইঞ্চি
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  দৈর্ঘ্য (ফুট)
+                </label>
+                <input
+                  type="number"
+                  value={tileLen}
+                  onChange={(e) => setTileLen(e.target.value)}
+                  placeholder="যেমন: 12"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  প্রস্থ / উচ্চতা (ফুট)
+                </label>
+                <input
+                  type="number"
+                  value={tileWidth}
+                  onChange={(e) => setTileWidth(e.target.value)}
+                  placeholder="যেমন: 10"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+            </div>
+
+            {(() => {
+              const L = Number(tileLen) || 0;
+              const W = Number(tileWidth) || 0;
+              if (L <= 0 || W <= 0) return null;
+
+              const areaSqFt = L * W;
+              const totalSqFtWithWaste = areaSqFt * 1.05; // ৫% ওয়েস্টেজসহ
+
+              const sizeMap = {
+                "12x12": 1.0,
+                "16x16": 1.778,
+                "24x24": 4.0,
+                "10x16": 1.111,
+                "12x24": 2.0,
+                "32x32": 7.111,
+              };
+              const oneTileSqFt = sizeMap[tileSize] || 1;
+              const totalPieces = Math.ceil(totalSqFtWithWaste / oneTileSqFt);
+
+              return (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+                  <p className="font-black text-emerald-900">
+                    আনুমানিক টাইলসের হিসাব (৫% অপচয়সহ):
+                  </p>
+                  <p className="text-emerald-800 text-xs font-bold">
+                    • মোট ক্ষেত্রফল: {areaSqFt.toFixed(1)} বর্গফুট
+                  </p>
+                  <p className="text-emerald-800 text-xs font-bold">
+                    • ৫% ওয়েস্টেজসহ: {totalSqFtWithWaste.toFixed(1)} বর্গফুট
+                  </p>
+                  <p className="text-lg font-black text-emerald-700 pt-1">
+                    প্রয়োজন: ~{totalPieces} পিস টাইলস
+                  </p>
+                </div>
+              );
+            })()}
+            <p className="text-[10px] text-slate-500">
+              * এটি আনুমানিক হিসাব। কাটিং ও ডিজাইনের ধরন অনুযায়ী টাইলস কিছুটা কম-বেশি লাগতে পারে।
+            </p>
+          </div>
+        )}
+      </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
               <button
