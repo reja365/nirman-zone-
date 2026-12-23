@@ -1411,6 +1411,7 @@ export default function App() {
   const [calcLen, setCalcLen] = useState("");
   const [calcHeight, setCalcHeight] = useState("");
   const [calcThick, setCalcThick] = useState("5");  
+    const [showIronCalc, setShowIronCalc] = useState(false);
     const [ironType, setIronType] = useState("sheet");
   const [ironLen, setIronLen] = useState("");
   const [ironWidth, setIronWidth] = useState("");
