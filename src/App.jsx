@@ -1410,7 +1410,11 @@ export default function App() {
   const [calcTab, setCalcTab] = useState("brick");
   const [calcLen, setCalcLen] = useState("");
   const [calcHeight, setCalcHeight] = useState("");
-  const [calcThick, setCalcThick] = useState("5");                                   
+  const [calcThick, setCalcThick] = useState("5");  
+    const [ironType, setIronType] = useState("sheet");
+  const [ironLen, setIronLen] = useState("");
+  const [ironWidth, setIronWidth] = useState("");
+  const [ironThick, setIronThick] = useState("");
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
