@@ -1416,6 +1416,10 @@ export default function App() {
   const [ironLen, setIronLen] = useState("");
   const [ironWidth, setIronWidth] = useState("");
   const [ironThick, setIronThick] = useState("");
+    const [showTilesCalc, setShowTilesCalc] = useState(false);
+  const [tileSize, setTileSize] = useState("24x24");
+  const [tileLen, setTileLen] = useState("");
+  const [tileWidth, setTileWidth] = useState("");
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
