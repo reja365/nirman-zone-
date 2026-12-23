@@ -1963,6 +1963,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             )}
 
       {calcTab === "iron" && (
+  <>
         <div className="space-y-2.5">
           <div>
             <label className="block font-bold text-slate-600 mb-1">
