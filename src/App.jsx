@@ -1959,6 +1959,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           </div>
         );
       })()}
+       </>
             )}
 
       {calcTab === "iron" && (
