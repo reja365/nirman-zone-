@@ -1406,6 +1406,11 @@ export default function App() {
   const [filterSubCategory, setFilterSubCategory] = useState("");
   const [searchQuery, setSearchQuery] = useState("");
   const [showRules, setShowRules] = useState(false);
+  const [showCalc, setShowCalc] = useState(false);
+  const [calcTab, setCalcTab] = useState("brick");
+  const [calcLen, setCalcLen] = useState("");
+  const [calcHeight, setCalcHeight] = useState("");
+  const [calcThick, setCalcThick] = useState("5");
                                                
   const resetLocationFilters = () => {
     setFilterDivision("");
