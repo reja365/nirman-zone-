@@ -1988,7 +1988,10 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       </div>
 {/* মেটেরিয়াল ক্যালকুলেটর */}
 <div className="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 mt-3">
-  
+        {showCalc && (
+        <div className="mt-3 pt-3 border-t border-slate-100 space-y-3">
+          <div className="flex gap-2">
+            <button
           type="button"
           onClick={() => setCalcTab("brick")}
           className={`flex-1 py-1.5 rounded-xl font-bold ${
