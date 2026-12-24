@@ -2301,19 +2301,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       </div>
                   {/* টাইলস মিস্ত্রির ক্যালকুলেটর (আলাদা বক্স) */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
-        <button
-          type="button"
-          onClick={() => setShowTilesCalc((prev) => !prev)}
-          className="w-full px-4 py-3 flex items-center justify-between text-left"
-        >
-          <span className="font-black text-emerald-900 text-sm">
-            🧱 টাইলস মিস্ত্রির ক্যালকুলেটর (ফ্লোর ও ওয়াল টাইলস)
-          </span>
-          <span className="text-slate-500 text-xs">
-            {showTilesCalc ? "▲" : "▼"}
-          </span>
-        </button>
-
+    
         {showTilesCalc && (
           <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
             <div>
