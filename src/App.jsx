@@ -2115,21 +2115,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
 </div>
                   {/* ইঞ্জিনিয়ারিং ওয়ার্কশপের ক্যালকুলেটর (আলাদা বক্স) */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
-        <button
-          type="button"
-          onClick={() => {
-            setShowIronCalc((prev) => !prev);
-            if (!ironThick) setIronThick("1.25");
-          }}
-          className="w-full px-4 py-3 flex items-center justify-between text-left"
-        >
-          <span className="font-black text-emerald-900 text-sm">
-            🛠️ ইঞ্জিনিয়ারিং ওয়ার্কশপের ক্যালকুলেটর (লোহা, শিট, এঙ্গেল)
-          </span>
-          <span className="text-slate-500 text-xs">
-            {showIronCalc ? "▲" : "▼"}
-          </span>
-        </button>
 
         {showIronCalc && (
           <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
