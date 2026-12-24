@@ -2799,7 +2799,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             </p>
           </div>
         )}
-      </div>
                   {/* মাটি কাটা ও বালি ভরাট ক্যালকুলেটর (আলাদা বক্স) */}
         {showEarthCalc && (
           <div className="bg-white rounded-2xl shadow-sm p-4 mt-2 space-y-2">
