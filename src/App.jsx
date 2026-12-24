@@ -1966,19 +1966,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       </div>
 {/* মেটেরিয়াল ক্যালকুলেটর */}
 <div className="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 mt-3">
-  <button
-    type="button"
-    onClick={() => setShowCalc((prev) => !prev)}
-    className="w-full text-sm font-black text-emerald-800 flex items-center justify-between"
-  >
-    <span>🧮 নির্মাণ সামগ্রী ক্যালকুলেটর (ইট, সিমেন্ট, বালু)</span>
-    <span className="text-xs text-slate-500">{showCalc ? "▲" : "▼"}</span>
-  </button>
-
-  {showCalc && (
-    <div className="mt-3 pt-3 border-t border-slate-100 space-y-3 text-xs">
-      <div className="flex gap-2">
-        <button
+  
           type="button"
           onClick={() => setCalcTab("brick")}
           className={`flex-1 py-1.5 rounded-xl font-bold ${
