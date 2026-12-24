@@ -2684,7 +2684,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
 
         {showThaiCalc && (
-          <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+          <div className="bg-white rounded-2xl shadow-sm p-4 mt-2 space-y-2">
             <div>
               <label className="block font-bold text-slate-600 mb-1">
                 কাজের ধরন নির্বাচন করুন
