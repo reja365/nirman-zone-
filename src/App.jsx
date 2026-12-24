@@ -1967,7 +1967,14 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             }`}
           >
             <div className="w-11 h-11 rounded-full bg-orange-500/15 flex items-center justify-center text-2xl">
-              🪟
+              <svg viewBox="0 0 64 64" className="w-8 h-8" fill="none">
+  <rect x="8" y="10" width="48" height="44" rx="4" fill="#ea580c" stroke="#9a3412" strokeWidth="3" />
+  <rect x="13" y="15" width="17" height="34" rx="1.5" fill="#bae6fd" stroke="#0284c7" strokeWidth="1.5" />
+  <rect x="34" y="15" width="17" height="34" rx="1.5" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.5" />
+  <path d="M16 20 L25 32 M18 28 L27 40" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
+  <path d="M37 20 L46 32" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
+  <rect x="30" y="29" width="2" height="6" rx="1" fill="#7c2d12" />
+</svg>
             </div>
             <span className="font-black text-orange-900 text-[11px] leading-tight">
               থাই অ্যালুমিনিয়াম
