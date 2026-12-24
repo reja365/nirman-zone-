@@ -2424,7 +2424,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             </p>
           </div>
         )}
-      </div>
                   {/* রং মিস্ত্রির ক্যালকুলেটর (আলাদা বক্স) */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
 
