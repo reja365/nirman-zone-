@@ -2692,6 +2692,142 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           </div>
         )}
       </div>
+                  {/* মাটি কাটা ও বালি ভরাট ক্যালকুলেটর (আলাদা বক্স) */}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
+        <button
+          type="button"
+          onClick={() => setShowEarthCalc((prev) => !prev)}
+          className="w-full px-4 py-3 flex items-center justify-between text-left"
+        >
+          <span className="font-black text-emerald-900 text-sm">
+            🚚 মাটি কাটা ও বালি ভরাট ক্যালকুলেটর (CFT ও ট্রাক)
+          </span>
+          <span className="text-slate-500 text-xs">
+            {showEarthCalc ? "▲" : "▼"}
+          </span>
+        </button>
+
+        {showEarthCalc && (
+          <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">
+                কাজের ধরন নির্বাচন করুন
+              </label>
+              <div className="grid grid-cols-2 gap-1.5">
+                {[
+                  { id: "sand", label: "বালি ভরাট" },
+                  { id: "soil", label: "মাটি কাটা" },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setEarthType(item.id)}
+                    className={`py-2 px-1 rounded-xl font-bold text-xs transition-colors ${
+                      earthType === item.id
+                        ? "bg-emerald-600 text-white"
+                        : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2">
+              <div>
+                <label className="block font-bold text-slate-600 mb-1 text-[11px]">
+                  দৈর্ঘ্য (ফুট)
+                </label>
+                <input
+                  type="number"
+                  value={earthLen}
+                  onChange={(e) => setEarthLen(e.target.value)}
+                  placeholder="যেমন: 30"
+                  className="w-full px-2.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-600 mb-1 text-[11px]">
+                  প্রস্থ (ফুট)
+                </label>
+                <input
+                  type="number"
+                  value={earthWidth}
+                  onChange={(e) => setEarthWidth(e.target.value)}
+                  placeholder="যেমন: 20"
+                  className="w-full px-2.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-600 mb-1 text-[11px]">
+                  {earthType === "sand" ? "উচ্চতা (ফুট)" : "গভীরতা (ফুট)"}
+                </label>
+                <input
+                  type="number"
+                  value={earthDepth}
+                  onChange={(e) => setEarthDepth(e.target.value)}
+                  placeholder="যেমন: 3"
+                  className="w-full px-2.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">
+                {earthType === "sand"
+                  ? "প্রতি সিএফটি বালুর দর (টাকা - ঐচ্ছিক)"
+                  : "প্রতি সিএফটি মাটি কাটার দর (টাকা - ঐচ্ছিক)"}
+              </label>
+              <input
+                type="number"
+                value={earthRate}
+                onChange={(e) => setEarthRate(e.target.value)}
+                placeholder={earthType === "sand" ? "যেমন: 18" : "যেমন: 12"}
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+
+            {(() => {
+              const L = Number(earthLen) || 0;
+              const W = Number(earthWidth) || 0;
+              const D = Number(earthDepth) || 0;
+              const rate = Number(earthRate) || 0;
+              if (L <= 0 || W <= 0 || D <= 0) return null;
+
+              const totalCft = L * W * D;
+              const miniTruck = totalCft / 100; // ছোট ট্রাক (~১০০ সিএফটি)
+              const bigTruck = totalCft / 500; // বড় ট্রাক (~৫০০ সিএফটি)
+              const totalCost = rate > 0 ? totalCft * rate : 0;
+
+              return (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+                  <p className="font-black text-emerald-900">
+                    আনুমানিক {earthType === "sand" ? "বালু ভরাটের" : "মাটি কাটার"} হিসাব:
+                  </p>
+                  <p className="text-lg font-black text-emerald-700">
+                    মোট: {totalCft.toFixed(1)} সিএফটি (CFT)
+                  </p>
+                  <p className="text-emerald-800 text-xs font-bold">
+                    • ছোট ট্রাক (১০০ সিএফটি): ~{miniTruck.toFixed(1)} ট্রাক
+                  </p>
+                  <p className="text-emerald-800 text-xs font-bold">
+                    • বড় ট্রাক (৫০০ সিএফটি): ~{bigTruck.toFixed(1)} ট্রাক
+                  </p>
+                  {rate > 0 && (
+                    <p className="text-emerald-900 font-black pt-1">
+                      আনুমানিক খরচ: ~৳{Math.round(totalCost).toLocaleString()} টাকা
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
+            <p className="text-[10px] text-slate-500">
+              * এটি আনুমানিক হিসাব। মাটি/বালু কম্প্যাকশন (বসে যাওয়া) অনুযায়ী ১০%–১৫% বেশি লাগতে পারে।
+            </p>
+          </div>
+        )}
+      </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
               <button
