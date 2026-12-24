@@ -1437,6 +1437,12 @@ export default function App() {
   const [thaiHeight, setThaiHeight] = useState("");
   const [thaiQty, setThaiQty] = useState("1");
   const [thaiRate, setThaiRate] = useState("");
+    const [showEarthCalc, setShowEarthCalc] = useState(false);
+  const [earthType, setEarthType] = useState("sand");
+  const [earthLen, setEarthLen] = useState("");
+  const [earthWidth, setEarthWidth] = useState("");
+  const [earthDepth, setEarthDepth] = useState("");
+  const [earthRate, setEarthRate] = useState("");
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
