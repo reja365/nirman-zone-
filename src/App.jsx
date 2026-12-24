@@ -1974,7 +1974,13 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           }`}
         >
           <div className="w-10 h-10 rounded-full bg-amber-500/15 flex items-center justify-center text-2xl">
-            🚚
+            <svg viewBox="0 0 64 64" className="w-8 h-8" fill="none">
+  <path d="M8 46 L26 22 L42 46 Z" fill="#b45309" />
+  <path d="M26 46 L42 26 L56 46 Z" fill="#f59e0b" />
+  <path d="M26 22 L34 46 L26 46 Z" fill="#d97706" opacity="0.6" />
+  <path d="M42 26 L49 46 L42 46 Z" fill="#fbbf24" opacity="0.7" />
+  <rect x="4" y="46" width="56" height="5" rx="2.5" fill="#78350f" />
+</svg>
           </div>
           <div className="text-left">
             <span className="block font-black text-amber-900 text-xs leading-tight">
