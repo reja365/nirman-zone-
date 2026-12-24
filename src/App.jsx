@@ -2679,9 +2679,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             </p>
           </div>
         )}
-      </div>
                   {/* থাই গ্লাস ও অ্যালুমিনিয়াম ক্যালকুলেটর (আলাদা বক্স) */}
-      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
 
         {showThaiCalc && (
           <div className="bg-white rounded-2xl shadow-sm p-4 mt-2 space-y-2">
