@@ -2379,6 +2379,168 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           </div>
         )}
       </div>
+                  {/* ইলেকট্রিক ও এসি ক্যালকুলেটর (আলাদা বক্স) */}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
+        <button
+          type="button"
+          onClick={() => setShowElecCalc((prev) => !prev)}
+          className="w-full px-4 py-3 flex items-center justify-between text-left"
+        >
+          <span className="font-black text-emerald-900 text-sm">
+            ⚡ ইলেকট্রিক ও এসি ক্যালকুলেটর (এসি টন ও আইপিএস)
+          </span>
+          <span className="text-slate-500 text-xs">
+            {showElecCalc ? "▲" : "▼"}
+          </span>
+        </button>
+
+        {showElecCalc && (
+          <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+            <div className="grid grid-cols-2 gap-1.5">
+              {[
+                { id: "ac", label: "এসি টন হিসাব" },
+                { id: "ips", label: "আইপিএস লোড" },
+              ].map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setElecTab(item.id)}
+                  className={`py-2 px-1 rounded-xl font-bold text-xs transition-colors ${
+                    elecTab === item.id
+                      ? "bg-emerald-600 text-white"
+                      : "bg-slate-100 text-slate-700"
+                  }`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            {elecTab === "ac" && (
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block font-bold text-slate-600 mb-1">
+                      রুমের দৈর্ঘ্য (ফুট)
+                    </label>
+                    <input
+                      type="number"
+                      value={acLen}
+                      onChange={(e) => setAcLen(e.target.value)}
+                      placeholder="যেমন: 12"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-slate-600 mb-1">
+                      রুমের প্রস্থ (ফুট)
+                    </label>
+                    <input
+                      type="number"
+                      value={acWidth}
+                      onChange={(e) => setAcWidth(e.target.value)}
+                      placeholder="যেমন: 10"
+                      className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                </div>
+
+                {(() => {
+                  const L = Number(acLen) || 0;
+                  const W = Number(acWidth) || 0;
+                  if (L <= 0 || W <= 0) return null;
+
+                  const area = L * W;
+                  let acTon = "1.0 টন";
+                  if (area > 120 && area <= 180) acTon = "1.5 টন";
+                  else if (area > 180 && area <= 260) acTon = "2.0 টন";
+                  else if (area > 260) acTon = "2.5 বা 3.0 টন";
+
+                  return (
+                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+                      <p className="font-black text-emerald-900">
+                        রুমের সাইজ: {area.toFixed(0)} বর্গফুট
+                      </p>
+                      <p className="text-lg font-black text-emerald-700 pt-1">
+                        প্রস্তাবিত এসি: ~{acTon}
+                      </p>
+                    </div>
+                  );
+                })()}
+              </>
+            )}
+
+            {elecTab === "ips" && (
+              <>
+                <div className="grid grid-cols-3 gap-2">
+                  <div>
+                    <label className="block font-bold text-slate-600 mb-1 text-[11px]">
+                      লাইট (সংখ্যা)
+                    </label>
+                    <input
+                      type="number"
+                      value={ipsLights}
+                      onChange={(e) => setIpsLights(e.target.value)}
+                      placeholder="যেমন: 4"
+                      className="w-full px-2.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-slate-600 mb-1 text-[11px]">
+                      ফ্যান (সংখ্যা)
+                    </label>
+                    <input
+                      type="number"
+                      value={ipsFans}
+                      onChange={(e) => setIpsFans(e.target.value)}
+                      placeholder="যেমন: 2"
+                      className="w-full px-2.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                  <div>
+                    <label className="block font-bold text-slate-600 mb-1 text-[11px]">
+                      টিভি (সংখ্যা)
+                    </label>
+                    <input
+                      type="number"
+                      value={ipsTvs}
+                      onChange={(e) => setIpsTvs(e.target.value)}
+                      placeholder="যেমন: 1"
+                      className="w-full px-2.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                </div>
+
+                {(() => {
+                  const lights = Number(ipsLights) || 0;
+                  const fans = Number(ipsFans) || 0;
+                  const tvs = Number(ipsTvs) || 0;
+                  if (lights <= 0 && fans <= 0 && tvs <= 0) return null;
+
+                  // সাধারণ হিসাব: এলইডি লাইট ২০ ওয়াট, ফ্যান ৭৫ ওয়াট, টিভি ৮০ ওয়াট
+                  const totalWatt = lights * 20 + fans * 75 + tvs * 80;
+                  const approxVA = Math.ceil(totalWatt / 0.7 / 100) * 100;
+
+                  return (
+                    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+                      <p className="text-emerald-800 text-xs font-bold">
+                        • মোট আনুমানিক লোড: ~{totalWatt} ওয়াট
+                      </p>
+                      <p className="text-lg font-black text-emerald-700 pt-1">
+                        প্রয়োজনীয় আইপিএস: ~{approxVA} VA বা তার বেশি
+                      </p>
+                    </div>
+                  );
+                })()}
+              </>
+            )}
+
+            <p className="text-[10px] text-slate-500">
+              * এটি আনুমানিক হিসাব। টপ ফ্লোর, রোদ বা যন্ত্রের ওয়াট অনুযায়ী কিছুটা কম-বেশি হতে পারে।
+            </p>
+          </div>
+        )}
+      </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
               <button
