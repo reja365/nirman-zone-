@@ -2697,18 +2697,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       </div>
                   {/* থাই গ্লাস ও অ্যালুমিনিয়াম ক্যালকুলেটর (আলাদা বক্স) */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
-        <button
-          type="button"
-          onClick={() => setShowThaiCalc((prev) => !prev)}
-          className="w-full px-4 py-3 flex items-center justify-between text-left"
-        >
-          <span className="font-black text-emerald-900 text-sm">
-            🪟 থাই গ্লাস ও অ্যালুমিনিয়াম ক্যালকুলেটর
-          </span>
-          <span className="text-slate-500 text-xs">
-            {showThaiCalc ? "▲" : "▼"}
-          </span>
-        </button>
 
         {showThaiCalc && (
           <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
