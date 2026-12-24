@@ -1939,7 +1939,14 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             }`}
           >
             <div className="w-11 h-11 rounded-full bg-cyan-500/15 flex items-center justify-center text-2xl">
-              ⚡
+              <svg viewBox="0 0 64 64" className="w-8 h-8" fill="none">
+  <rect x="12" y="10" width="40" height="34" rx="6" fill="#f8fafc" stroke="#0ea5e9" strokeWidth="3" />
+  <circle cx="24" cy="24" r="3.5" fill="#0f172a" />
+  <circle cx="40" cy="24" r="3.5" fill="#0f172a" />
+  <rect x="29" y="31" width="6" height="8" rx="2" fill="#0f172a" />
+  <path d="M32 44 C32 54, 48 50, 48 60" stroke="#ef4444" strokeWidth="3.5" strokeLinecap="round" />
+  <path d="M24 44 C24 52, 14 50, 14 60" stroke="#2563eb" strokeWidth="3.5" strokeLinecap="round" />
+</svg>
             </div>
             <span className="font-black text-cyan-900 text-[11px] leading-tight">
               ইলেকট্রিক ও এসি
