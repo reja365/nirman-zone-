@@ -1424,6 +1424,13 @@ export default function App() {
   const [paintType, setPaintType] = useState("plastic");
   const [paintArea, setPaintArea] = useState("");
   const [paintCoat, setPaintCoat] = useState("2");
+    const [showElecCalc, setShowElecCalc] = useState(false);
+  const [elecTab, setElecTab] = useState("ac");
+  const [acLen, setAcLen] = useState("");
+  const [acWidth, setAcWidth] = useState("");
+  const [ipsLights, setIpsLights] = useState("");
+  const [ipsFans, setIpsFans] = useState("");
+  const [ipsTvs, setIpsTvs] = useState("");
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
