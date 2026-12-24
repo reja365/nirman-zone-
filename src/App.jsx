@@ -2776,18 +2776,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       </div>
                   {/* মাটি কাটা ও বালি ভরাট ক্যালকুলেটর (আলাদা বক্স) */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
-        <button
-          type="button"
-          onClick={() => setShowEarthCalc((prev) => !prev)}
-          className="w-full px-4 py-3 flex items-center justify-between text-left"
-        >
-          <span className="font-black text-emerald-900 text-sm">
-            🚚 মাটি কাটা ও বালি ভরাট ক্যালকুলেটর (CFT ও ট্রাক)
-          </span>
-          <span className="text-slate-500 text-xs">
-            {showEarthCalc ? "▲" : "▼"}
-          </span>
-        </button>
 
         {showEarthCalc && (
           <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
