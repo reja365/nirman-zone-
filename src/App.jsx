@@ -1963,6 +1963,28 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             </span>
           </button>
         </div>
+                {/* ৭. মাটি কাটা ও বালি ভরাট (পুরো চওড়া কার্ড) */}
+        <button
+          type="button"
+          onClick={() => setShowEarthCalc((prev) => !prev)}
+          className={`w-full mt-2 rounded-2xl p-3 border transition-all flex items-center justify-center gap-3 shadow-sm ${
+            showEarthCalc
+              ? "bg-amber-100 border-amber-500 ring-2 ring-amber-200"
+              : "bg-amber-50/80 border-amber-200"
+          }`}
+        >
+          <div className="w-10 h-10 rounded-full bg-amber-500/15 flex items-center justify-center text-2xl">
+            🚚
+          </div>
+          <div className="text-left">
+            <span className="block font-black text-amber-900 text-xs leading-tight">
+              মাটি কাটা ও বালি ভরাট
+            </span>
+            <span className="block text-[10px] text-amber-700 leading-tight mt-0.5">
+              CFT, ট্রাক ও খরচের হিসাব
+            </span>
+          </div>
+        </button>
       </div>
 {/* মেটেরিয়াল ক্যালকুলেটর */}
 <div className="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 mt-3">
