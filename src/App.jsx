@@ -1890,7 +1890,14 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             }`}
           >
             <div className="w-11 h-11 rounded-full bg-sky-500/15 flex items-center justify-center text-2xl">
-              🧩
+              <svg viewBox="0 0 64 64" className="w-8 h-8" fill="none">
+  <rect x="8" y="8" width="22" height="22" rx="3" fill="#06b6d4" stroke="#0e7490" strokeWidth="2" />
+  <rect x="34" y="8" width="22" height="22" rx="3" fill="#e0f2fe" stroke="#0e7490" strokeWidth="2" />
+  <rect x="8" y="34" width="22" height="22" rx="3" fill="#e0f2fe" stroke="#0e7490" strokeWidth="2" />
+  <rect x="34" y="34" width="22" height="22" rx="3" fill="#06b6d4" stroke="#0e7490" strokeWidth="2" />
+  <path d="M12 12 L26 26" stroke="#ffffff" strokeWidth="2" opacity="0.6" strokeLinecap="round" />
+  <path d="M38 38 L52 52" stroke="#ffffff" strokeWidth="2" opacity="0.6" strokeLinecap="round" />
+</svg>
             </div>
             <span className="font-black text-sky-900 text-[11px] leading-tight">
               টাইলস মিস্ত্রি
