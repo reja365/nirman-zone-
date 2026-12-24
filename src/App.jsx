@@ -2535,19 +2535,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       </div>
                   {/* ইলেকট্রিক ও এসি ক্যালকুলেটর (আলাদা বক্স) */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
-        <button
-          type="button"
-          onClick={() => setShowElecCalc((prev) => !prev)}
-          className="w-full px-4 py-3 flex items-center justify-between text-left"
-        >
-          <span className="font-black text-emerald-900 text-sm">
-            ⚡ ইলেকট্রিক ও এসি ক্যালকুলেটর (এসি টন ও আইপিএস)
-          </span>
-          <span className="text-slate-500 text-xs">
-            {showElecCalc ? "▲" : "▼"}
-          </span>
-        </button>
-
+        
         {showElecCalc && (
           <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
             <div className="grid grid-cols-2 gap-1.5">
