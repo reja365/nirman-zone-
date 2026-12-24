@@ -2323,7 +2323,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             })()}
           </div>
         )}
-      </div>
                   {/* টাইলস মিস্ত্রির ক্যালকুলেটর (আলাদা বক্স) */}
         {showTilesCalc && (
             <div className="bg-white rounded-2xl shadow-sm p-4 mt-2 space-y-2">
