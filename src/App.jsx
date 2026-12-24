@@ -2326,7 +2326,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       </div>
                   {/* টাইলস মিস্ত্রির ক্যালকুলেটর (আলাদা বক্স) */}
       <div>
-    
         {showTilesCalc && (
           <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
             <div>
