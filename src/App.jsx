@@ -2548,6 +2548,138 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           </div>
         )}
       </div>
+                  {/* থাই গ্লাস ও অ্যালুমিনিয়াম ক্যালকুলেটর (আলাদা বক্স) */}
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
+        <button
+          type="button"
+          onClick={() => setShowThaiCalc((prev) => !prev)}
+          className="w-full px-4 py-3 flex items-center justify-between text-left"
+        >
+          <span className="font-black text-emerald-900 text-sm">
+            🪟 থাই গ্লাস ও অ্যালুমিনিয়াম ক্যালকুলেটর
+          </span>
+          <span className="text-slate-500 text-xs">
+            {showThaiCalc ? "▲" : "▼"}
+          </span>
+        </button>
+
+        {showThaiCalc && (
+          <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+            <div>
+              <label className="block font-bold text-slate-600 mb-1">
+                কাজের ধরন নির্বাচন করুন
+              </label>
+              <div className="grid grid-cols-2 gap-1.5">
+                {[
+                  { id: "window", label: "স্লাইডিং জানালা" },
+                  { id: "door", label: "থাই দরজা / পার্টিশন" },
+                ].map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setThaiType(item.id)}
+                    className={`py-2 px-1 rounded-xl font-bold text-xs transition-colors ${
+                      thaiType === item.id
+                        ? "bg-emerald-600 text-white"
+                        : "bg-slate-100 text-slate-700"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  প্রস্থ / চওড়া (ফুট)
+                </label>
+                <input
+                  type="number"
+                  value={thaiWidth}
+                  onChange={(e) => setThaiWidth(e.target.value)}
+                  placeholder="যেমন: 4"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  উচ্চতা (ফুট)
+                </label>
+                <input
+                  type="number"
+                  value={thaiHeight}
+                  onChange={(e) => setThaiHeight(e.target.value)}
+                  placeholder="যেমন: 4.5"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2">
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  জানালা/দরজার সংখ্যা (টি)
+                </label>
+                <input
+                  type="number"
+                  value={thaiQty}
+                  onChange={(e) => setThaiQty(e.target.value)}
+                  placeholder="যেমন: 1"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+              <div>
+                <label className="block font-bold text-slate-600 mb-1">
+                  প্রতি বর্গফুট দর (টাকা)
+                </label>
+                <input
+                  type="number"
+                  value={thaiRate}
+                  onChange={(e) => setThaiRate(e.target.value)}
+                  placeholder="যেমন: 420"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500"
+                />
+              </div>
+            </div>
+
+            {(() => {
+              const W = Number(thaiWidth) || 0;
+              const H = Number(thaiHeight) || 0;
+              const qty = Number(thaiQty) || 1;
+              const rate = Number(thaiRate) || 0;
+              if (W <= 0 || H <= 0) return null;
+
+              const singleSqFt = W * H;
+              const totalSqFt = singleSqFt * qty;
+              const totalCost = rate > 0 ? totalSqFt * rate : 0;
+
+              return (
+                <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+                  <p className="font-black text-emerald-900">
+                    আনুমানিক থাই অ্যালুমিনিয়ামের হিসাব:
+                  </p>
+                  <p className="text-emerald-800 text-xs font-bold">
+                    • ১টির ক্ষেত্রফল: {singleSqFt.toFixed(2)} বর্গফুট
+                  </p>
+                  <p className="text-emerald-800 text-xs font-bold">
+                    • মোট ({qty} টি): {totalSqFt.toFixed(2)} বর্গফুট
+                  </p>
+                  {rate > 0 && (
+                    <p className="text-lg font-black text-emerald-700 pt-1">
+                      আনুমানিক খরচ: ~৳{Math.round(totalCost).toLocaleString()} টাকা
+                    </p>
+                  )}
+                </div>
+              );
+            })()}
+            <p className="text-[10px] text-slate-500">
+              * এটি আনুমানিক হিসাব। গ্লাসের পুরুত্ব (৫ মিমি/৬ মিমি) ও অ্যালুমিনিয়ামের ব্র্যান্ড অনুযায়ী দর কম-বেশি হতে পারে।
+            </p>
+          </div>
+        )}
+      </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
               <button
