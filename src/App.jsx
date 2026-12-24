@@ -2416,18 +2416,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       </div>
                   {/* রং মিস্ত্রির ক্যালকুলেটর (আলাদা বক্স) */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
-        <button
-          type="button"
-          onClick={() => setShowPaintCalc((prev) => !prev)}
-          className="w-full px-4 py-3 flex items-center justify-between text-left"
-        >
-          <span className="font-black text-emerald-900 text-sm">
-            🎨 রং মিস্ত্রির ক্যালকুলেটর (প্রাইমার, পুটি ও পেইন্ট)
-          </span>
-          <span className="text-slate-500 text-xs">
-            {showPaintCalc ? "▲" : "▼"}
-          </span>
-        </button>
 
         {showPaintCalc && (
           <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
