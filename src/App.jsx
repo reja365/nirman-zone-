@@ -2534,7 +2534,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
         
         {showElecCalc && (
-          <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+          <div className="bg-white rounded-2xl shadow-sm p-4 mt-2 space-y-2">
             <div className="grid grid-cols-2 gap-1.5">
               {[
                 { id: "ac", label: "এসি টন হিসাব" },
