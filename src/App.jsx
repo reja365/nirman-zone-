@@ -1431,6 +1431,12 @@ export default function App() {
   const [ipsLights, setIpsLights] = useState("");
   const [ipsFans, setIpsFans] = useState("");
   const [ipsTvs, setIpsTvs] = useState("");
+    const [showThaiCalc, setShowThaiCalc] = useState(false);
+  const [thaiType, setThaiType] = useState("window");
+  const [thaiWidth, setThaiWidth] = useState("");
+  const [thaiHeight, setThaiHeight] = useState("");
+  const [thaiQty, setThaiQty] = useState("1");
+  const [thaiRate, setThaiRate] = useState("");
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
