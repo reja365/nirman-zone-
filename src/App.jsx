@@ -1829,6 +1829,141 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           </ul>
         )}
       </div>
+                  {/* ক্যালকুলেটরসমূহ (৩×২ সুন্দর কার্ড গ্রিড) */}
+      <div className="pt-2 pb-1">
+        <div className="mb-2.5 px-1">
+          <h3 className="font-black text-slate-800 text-base">ক্যালকুলেটরসমূহ</h3>
+          <p className="text-xs text-slate-500">প্রয়োজনীয় ক্যালকুলেটর নির্বাচন করুন</p>
+        </div>
+
+        <div className="grid grid-cols-3 gap-2">
+          {/* ১. নির্মাণ সামগ্রী */}
+          <button
+            type="button"
+            onClick={() => setShowCalc((prev) => !prev)}
+            className={`rounded-2xl p-2.5 text-center border transition-all flex flex-col items-center justify-center gap-1.5 shadow-sm ${
+              showCalc
+                ? "bg-emerald-100 border-emerald-500 ring-2 ring-emerald-200"
+                : "bg-emerald-50/80 border-emerald-200"
+            }`}
+          >
+            <div className="w-11 h-11 rounded-full bg-emerald-500/15 flex items-center justify-center text-2xl">
+              🧱
+            </div>
+            <span className="font-black text-emerald-900 text-[11px] leading-tight">
+              নির্মাণ সামগ্রী
+            </span>
+            <span className="text-[9px] text-emerald-700 leading-tight">
+              ইট, সিমেন্ট, বালু
+            </span>
+          </button>
+
+          {/* ২. ইঞ্জিনিয়ারিং ওয়ার্কশপ */}
+          <button
+            type="button"
+            onClick={() => setShowIronCalc((prev) => !prev)}
+            className={`rounded-2xl p-2.5 text-center border transition-all flex flex-col items-center justify-center gap-1.5 shadow-sm ${
+              showIronCalc
+                ? "bg-amber-100 border-amber-500 ring-2 ring-amber-200"
+                : "bg-amber-50/80 border-amber-200"
+            }`}
+          >
+            <div className="w-11 h-11 rounded-full bg-amber-500/15 flex items-center justify-center text-2xl">
+              🛠️
+            </div>
+            <span className="font-black text-amber-900 text-[11px] leading-tight">
+              ইঞ্জিনিয়ারিং ওয়ার্কশপ
+            </span>
+            <span className="text-[9px] text-amber-700 leading-tight">
+              লোহা, শিট, এঙ্গেল
+            </span>
+          </button>
+
+          {/* ৩. টাইলস মিস্ত্রি */}
+          <button
+            type="button"
+            onClick={() => setShowTilesCalc((prev) => !prev)}
+            className={`rounded-2xl p-2.5 text-center border transition-all flex flex-col items-center justify-center gap-1.5 shadow-sm ${
+              showTilesCalc
+                ? "bg-sky-100 border-sky-500 ring-2 ring-sky-200"
+                : "bg-sky-50/80 border-sky-200"
+            }`}
+          >
+            <div className="w-11 h-11 rounded-full bg-sky-500/15 flex items-center justify-center text-2xl">
+              🧩
+            </div>
+            <span className="font-black text-sky-900 text-[11px] leading-tight">
+              টাইলস মিস্ত্রি
+            </span>
+            <span className="text-[9px] text-sky-700 leading-tight">
+              ফ্লোর ও ওয়াল টাইলস
+            </span>
+          </button>
+
+          {/* ৪. রং মিস্ত্রি */}
+          <button
+            type="button"
+            onClick={() => setShowPaintCalc((prev) => !prev)}
+            className={`rounded-2xl p-2.5 text-center border transition-all flex flex-col items-center justify-center gap-1.5 shadow-sm ${
+              showPaintCalc
+                ? "bg-purple-100 border-purple-500 ring-2 ring-purple-200"
+                : "bg-purple-50/80 border-purple-200"
+            }`}
+          >
+            <div className="w-11 h-11 rounded-full bg-purple-500/15 flex items-center justify-center text-2xl">
+              🎨
+            </div>
+            <span className="font-black text-purple-900 text-[11px] leading-tight">
+              রং মিস্ত্রি
+            </span>
+            <span className="text-[9px] text-purple-700 leading-tight">
+              প্রাইমার, পুটি, পেইন্ট
+            </span>
+          </button>
+
+          {/* ৫. ইলেকট্রিক ও এসি */}
+          <button
+            type="button"
+            onClick={() => setShowElecCalc((prev) => !prev)}
+            className={`rounded-2xl p-2.5 text-center border transition-all flex flex-col items-center justify-center gap-1.5 shadow-sm ${
+              showElecCalc
+                ? "bg-cyan-100 border-cyan-500 ring-2 ring-cyan-200"
+                : "bg-cyan-50/80 border-cyan-200"
+            }`}
+          >
+            <div className="w-11 h-11 rounded-full bg-cyan-500/15 flex items-center justify-center text-2xl">
+              ⚡
+            </div>
+            <span className="font-black text-cyan-900 text-[11px] leading-tight">
+              ইলেকট্রিক ও এসি
+            </span>
+            <span className="text-[9px] text-cyan-700 leading-tight">
+              এসি টন ও আইপিএস
+            </span>
+          </button>
+
+          {/* ৬. থাই গ্লাস ও অ্যালুমিনিয়াম */}
+          <button
+            type="button"
+            onClick={() => setShowThaiCalc((prev) => !prev)}
+            className={`rounded-2xl p-2.5 text-center border transition-all flex flex-col items-center justify-center gap-1.5 shadow-sm ${
+              showThaiCalc
+                ? "bg-orange-100 border-orange-500 ring-2 ring-orange-200"
+                : "bg-orange-50/80 border-orange-200"
+            }`}
+          >
+            <div className="w-11 h-11 rounded-full bg-orange-500/15 flex items-center justify-center text-2xl">
+              🪟
+            </div>
+            <span className="font-black text-orange-900 text-[11px] leading-tight">
+              থাই অ্যালুমিনিয়াম
+            </span>
+            <span className="text-[9px] text-orange-700 leading-tight">
+              জানালা ও পার্টিশন
+            </span>
+          </button>
+        </div>
+      </div>
 {/* মেটেরিয়াল ক্যালকুলেটর */}
 <div className="bg-white rounded-2xl p-4 shadow-sm border border-emerald-100 mt-3">
   <button
