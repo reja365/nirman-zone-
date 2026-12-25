@@ -2919,6 +2919,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           </div>
         )}
         </div>
+        </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
               <button
@@ -2929,7 +2930,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
               </button>
             </div>
         </div> 
-        </div>
         )}
                     <div className="flex items-center justify-center gap-2 pt-1 pb-2">
               <button
