@@ -2999,6 +2999,128 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       <span className="text-lg">✅</span>
       <span className="text-xs font-bold text-slate-800">কাজের চেকলিস্ট ও গাইড</span>
     </button>
+    {/* বাড়ির বাজেট প্ল্যানার বাটন */}
+<button
+  onClick={() => setActiveTool(activeTool === "budget" ? null : "budget")}
+  className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border transition-all shadow-sm ${
+    activeTool === "budget"
+      ? "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-200"
+      : "bg-white border-slate-100 hover:border-emerald-300"
+  }`}
+>
+  <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
+    💰
+  </div>
+  <div className="text-left">
+    <h4 className="font-bold text-slate-800 text-sm">বাড়ির বাজেট প্ল্যানার</h4>
+    <p className="text-[11px] text-slate-500">মোট বাজেটকে ধাপে ধাপে ভাগ করুন</p>
+  </div>
+</button>
+
+{/* বাড়ির বাজেট প্ল্যানার প্যানেল */}
+{activeTool === "budget" && (
+  <div className="mt-3 p-4 bg-white rounded-2xl border border-emerald-200 shadow-sm space-y-4">
+    <h3 className="font-bold text-emerald-800 text-base flex items-center gap-2">
+      <span>💰</span> বাড়ির বাজেট প্ল্যানার
+    </h3>
+
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+        <label className="block text-xs font-semibold text-slate-600 mb-1">
+          আপনার মোট বাজেট (টাকা)
+        </label>
+        <input
+          type="number"
+          value={budgetTotal}
+          onChange={(e) => setBudgetTotal(e.target.value)}
+          placeholder="যেমন: 2000000"
+          className="w-full p-2.5 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none"
+        />
+      </div>
+
+      <div>
+        <label className="block text-xs font-semibold text-slate-600 mb-1">
+          ফিনিশিংয়ের ধরন
+        </label>
+        <select
+          value={budgetLevel}
+          onChange={(e) => setBudgetLevel(e.target.value)}
+          className="w-full p-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:ring-2 focus:ring-emerald-500 outline-none"
+        >
+          <option value="standard">সাধারণ (Standard)</option>
+          <option value="medium">মাঝারি (Medium)</option>
+          <option value="premium">আধুনিক / প্রিমিয়াম</option>
+        </select>
+      </div>
+    </div>
+
+    {Number(budgetTotal) > 0 && (() => {
+      const total = Number(budgetTotal);
+      const phases =
+        budgetLevel === "premium"
+          ? [
+              { name: "ডিজাইন ও অনুমোদন", pct: 5, color: "bg-slate-500", note: "ড্রয়িং, প্ল্যান, মাটি পরীক্ষা" },
+              { name: "ফাউন্ডেশন ও বেইজ", pct: 13, color: "bg-amber-500", note: "মাটি কাটা, পিলার, গ্রেড বিম" },
+              { name: "স্ট্রাকচার (কলাম ও ছাদ)", pct: 22, color: "bg-orange-500", note: "রড, সিমেন্ট, বালু, খোয়া" },
+              { name: "গাঁথুনি ও প্লাস্টার", pct: 12, color: "bg-yellow-500", note: "ইট, বালু, সিমেন্ট, মিস্ত্রি বিল" },
+              { name: "ইলেকট্রিক ও প্লাম্বিং", pct: 11, color: "bg-sky-500", note: "তার, পাইপ, উন্নত ফিটিংস" },
+              { name: "দরজা ও জানালা", pct: 12, color: "bg-indigo-500", note: "ভালো কাঠ / থাই অ্যালুমিনিয়াম" },
+              { name: "টাইলস, রং ও ফিনিশিং", pct: 20, color: "bg-emerald-500", note: "প্রিমিয়াম টাইলস, ডেকোরেশন, পেইন্ট" },
+              { name: "জরুরি রিজার্ভ (বাফার)", pct: 5, color: "bg-rose-500", note: "অতিরিক্ত খরচ বা দাম বাড়া" },
+            ]
+          : budgetLevel === "medium"
+          ? [
+              { name: "ডিজাইন ও অনুমোদন", pct: 5, color: "bg-slate-500", note: "ড্রয়িং, প্ল্যান, মাটি পরীক্ষা" },
+              { name: "ফাউন্ডেশন ও বেইজ", pct: 14, color: "bg-amber-500", note: "মাটি কাটা, পিলার, গ্রেড বিম" },
+              { name: "স্ট্রাকচার (কলাম ও ছাদ)", pct: 24, color: "bg-orange-500", note: "রড, সিমেন্ট, বালু, খোয়া" },
+              { name: "গাঁথুনি ও প্লাস্টার", pct: 14, color: "bg-yellow-500", note: "ইট, বালু, সিমেন্ট, মিস্ত্রি বিল" },
+              { name: "ইলেকট্রিক ও প্লাম্বিং", pct: 10, color: "bg-sky-500", note: "তার, পাইপ, বাথরুম ফিটিংস" },
+              { name: "দরজা ও জানালা", pct: 11, color: "bg-indigo-500", note: "কাঠ / থাই অ্যালুমিনিয়াম, গ্রিল" },
+              { name: "টাইলস, রং ও ফিনিশিং", pct: 17, color: "bg-emerald-500", note: "ফ্লোর/ওয়াল টাইলস, পুটি, পেইন্ট" },
+              { name: "জরুরি রিজার্ভ (বাফার)", pct: 5, color: "bg-rose-500", note: "অতিরিক্ত খরচ বা দাম বাড়া" },
+            ]
+          : [
+              { name: "ডিজাইন ও অনুমোদন", pct: 5, color: "bg-slate-500", note: "ড্রয়িং, প্ল্যান, মাটি পরীক্ষা" },
+              { name: "ফাউন্ডেশন ও বেইজ", pct: 15, color: "bg-amber-500", note: "মাটি কাটা, পিলার, গ্রেড বিম" },
+              { name: "স্ট্রাকচার (কলাম ও ছাদ)", pct: 25, color: "bg-orange-500", note: "রড, সিমেন্ট, বালু, খোয়া" },
+              { name: "গাঁথুনি ও প্লাস্টার", pct: 15, color: "bg-yellow-500", note: "ইট, বালু, সিমেন্ট, মিস্ত্রি বিল" },
+              { name: "ইলেকট্রিক ও প্লাম্বিং", pct: 10, color: "bg-sky-500", note: "তার, পাইপ, সাধারণ ফিটিংস" },
+              { name: "দরজা ও জানালা", pct: 10, color: "bg-indigo-500", note: "কাঠ / স্টিল ফ্রেম, গ্রিল" },
+              { name: "টাইলস, রং ও ফিনিশিং", pct: 15, color: "bg-emerald-500", note: "বেসিক টাইলস, পুটি, পেইন্ট" },
+              { name: "জরুরি রিজার্ভ (বাফার)", pct: 5, color: "bg-rose-500", note: "অতিরিক্ত খরচ বা দাম বাড়া" },
+            ];
+
+      return (
+        <div className="space-y-3 pt-2">
+          <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-xs text-emerald-800">
+            <strong>পরামর্শ:</strong> মোট বাজেটের আনুমানিক <strong>৩৫%–৪০%</strong> সাধারণত ফাউন্ডেশন ও ছাদেই খরচ হয়। ফিনিশিংয়ের জন্য আলাদা রিজার্ভ রাখা জরুরি।
+          </div>
+
+          <div className="space-y-2.5">
+            {phases.map((item, idx) => {
+              const amount = Math.round((total * item.pct) / 100);
+              return (
+                <div key={idx} className="p-2.5 bg-slate-50 rounded-xl border border-slate-100">
+                  <div className="flex justify-between items-center text-xs font-bold text-slate-800 mb-1">
+                    <span>{idx + 1}. {item.name} (~{item.pct}%)</span>
+                    <span className="text-emerald-700">{amount.toLocaleString("en-IN")} ৳</span>
+                  </div>
+                  <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden mb-1">
+                    <div
+                      className={`h-full ${item.color} rounded-full`}
+                      style={{ width: `${item.pct * 2.5}%`, maxWidth: "100%" }}
+                    />
+                  </div>
+                  <p className="text-[11px] text-slate-500">{item.note}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      );
+    })()}
+  </div>
+)}
   </div>
 
   {/* জমি ও পিলার মাপার ক্যালকুলেটর কার্ড */}
