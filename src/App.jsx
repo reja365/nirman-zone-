@@ -3199,6 +3199,90 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       })()}
     </div>
   )}
+    {/* খরচের খাতা কার্ড */}
+  {showExpenseCalc && (
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 space-y-3">
+      <div className="flex items-center justify-between">
+        <h4 className="text-xs font-black text-emerald-900">
+          📒 দৈনিক খরচের খাতা
+        </h4>
+        <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">
+          মোট: ৳{expenses.reduce((sum, item) => sum + Number(item.amount || 0), 0).toLocaleString()}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        <input
+          type="text"
+          value={expTitle}
+          onChange={(e) => setExpTitle(e.target.value)}
+          placeholder="কীসের খরচ? (যেমন: ১০ বস্তা সিমেন্ট)"
+          className="col-span-2 w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+        />
+        <input
+          type="number"
+          value={expAmount}
+          onChange={(e) => setExpAmount(e.target.value)}
+          placeholder="টাকার পরিমাণ (৳)"
+          className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+        />
+        <button
+          type="button"
+          onClick={() => {
+            if (!expTitle.trim() || !Number(expAmount)) return;
+            const newItem = {
+              id: Date.now(),
+              title: expTitle.trim(),
+              amount: Number(expAmount),
+              date: new Date().toLocaleDateString("bn-BD"),
+            };
+            const updated = [newItem, ...expenses];
+            setExpenses(updated);
+            localStorage.setItem("nz_expenses", JSON.stringify(updated));
+            setExpTitle("");
+            setExpAmount("");
+          }}
+          className="w-full bg-emerald-600 text-white rounded-xl py-2 text-xs font-bold"
+        >
+          + যোগ করুন
+        </button>
+      </div>
+
+      {expenses.length > 0 ? (
+        <div className="space-y-1.5 max-h-48 overflow-y-auto pt-1">
+          {expenses.map((item) => (
+            <div
+              key={item.id}
+              className="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs"
+            >
+              <div>
+                <p className="font-bold text-slate-800">{item.title}</p>
+                <p className="text-[10px] text-slate-500">{item.date}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="font-black text-emerald-700">৳{item.amount}</span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const updated = expenses.filter((e) => e.id !== item.id);
+                    setExpenses(updated);
+                    localStorage.setItem("nz_expenses", JSON.stringify(updated));
+                  }}
+                  className="text-red-500 font-bold px-1"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="text-center text-[11px] text-slate-400 py-2">
+          এখনো কোনো খরচ যোগ করা হয়নি।
+        </p>
+      )}
+    </div>
+  )}
 </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
