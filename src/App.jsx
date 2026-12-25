@@ -3003,11 +3003,12 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       <span className="text-lg">✅</span>
       <span className="text-xs font-bold text-slate-800">কাজের চেকলিস্ট ও গাইড</span>
     </button>
-    {/* বাড়ির বাজেট প্ল্যানার বাটন */}
+{/* বাড়ির বাজেট প্ল্যানার বাটন */}
 <button
-  onClick={() => setActiveTool(activeTool === "budget" ? null : "budget")}
-  className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border transition-all shadow-sm ${
-    activeTool === "budget"
+  type="button"
+  onClick={() => setShowBudgetCalc(!showBudgetCalc)}
+  className={`col-span-2 w-full flex items-center gap-3 p-3.5 rounded-2xl border transition-all shadow-sm ${
+    showBudgetCalc
       ? "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-200"
       : "bg-white border-slate-100 hover:border-emerald-300"
   }`}
@@ -3022,8 +3023,8 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
 </button>
 
 {/* বাড়ির বাজেট প্ল্যানার প্যানেল */}
-{activeTool === "budget" && (
-  <div className="mt-3 p-4 bg-white rounded-2xl border border-emerald-200 shadow-sm space-y-4">
+{showBudgetCalc && (
+  <div className="col-span-2 mt-3 p-4 bg-white rounded-2xl border border-emerald-200 shadow-sm space-y-4">
     <h3 className="font-bold text-emerald-800 text-base flex items-center gap-2">
       <span>💰</span> বাড়ির বাজেট প্ল্যানার
     </h3>
