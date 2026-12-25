@@ -1471,6 +1471,10 @@ export default function App() {
   const [checkedItems, setCheckedItems] = useState(() => {
     try { return JSON.parse(localStorage.getItem("nz_checklist") || "[]"); } catch { return []; }
   });
+const [showBudgetCalc, setShowBudgetCalc] = useState(false);
+const [budgetTotal, setBudgetTotal] = useState("2000000");
+const [budgetLevel, setBudgetLevel] = useState("standard");
+
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
