@@ -1454,6 +1454,12 @@ export default function App() {
     const [showUnitCalc, setShowUnitCalc] = useState(false);
   const [unitType, setUnitType] = useState("shotok");
   const [unitVal, setUnitVal] = useState("");
+    const [showExpenseCalc, setShowExpenseCalc] = useState(false);
+  const [expTitle, setExpTitle] = useState("");
+  const [expAmount, setExpAmount] = useState("");
+  const [expenses, setExpenses] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("nz_expenses") || "[]"); } catch { return []; }
+  });
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
