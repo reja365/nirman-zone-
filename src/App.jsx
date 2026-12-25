@@ -2142,6 +2142,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             <p className="font-black text-emerald-900">আনুমানিক হিসাব ({area} বর্গফুট):</p>
             <p className="text-emerald-800">• সিমেন্ট: <b>{cement} বস্তা</b></p>
             <p className="text-emerald-800">• বালু: <b>{sand} সিএফটি (CFT)</b></p>
+<p className="text-xs text-emerald-700 ml-3">(সিলেট স্যান্ড ৬০%: {Math.ceil(sand * 0.6)} CFT + লোকাল বালি ৪০%: {Math.floor(sand * 0.4)} CFT)</p>
             <p className="text-emerald-800">• খোয়া/পাথর: <b>{stone} সিএফটি (CFT)</b></p>
             <p className="text-emerald-800">• রড (আনুমানিক): <b>{rodKg} কেজি</b></p>
           </div>
