@@ -3406,6 +3406,65 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       )}
     </div>
   )}
+    {/* কাজের চেকলিস্ট ও গাইড কার্ড */}
+  {showCheckCalc && (
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 space-y-3">
+      <div className="flex items-center justify-between">
+        <h4 className="text-xs font-black text-teal-900">
+          ✅ নির্মাণ কাজের চেকলিস্ট ও গাইড
+        </h4>
+        <span className="text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-lg">
+          সম্পন্ন: {checkedItems.length}/৭
+        </span>
+      </div>
+
+      <div className="space-y-2">
+        {[
+          { id: 1, title: "ইট যাচাই", desc: "দুটি ইট ঠুকলে ধাতব শব্দ হবে ও ২৪ ঘণ্টা পানিতে ভেজালে ২০% এর বেশি পানি টানবে না।" },
+          { id: 2, title: "সিমেন্ট যাচাই", desc: "বস্তার ভেতর হাত দিলে ঠান্ডা লাগবে এবং কোনো দানা বা জমাট বাঁধা থাকবে না।" },
+          { id: 3, title: "বালির কাদা টেস্ট", desc: "বোতলে বালি ও পানি দিয়ে ঝাঁকালে কাদার স্তর ৫%-এর কম হতে হবে।" },
+          { id: 4, title: "ছাদ ঢালাইয়ের আগে শাটারিং", desc: "খুঁটি বা প্রপস শক্ত ও সোজা আছে কি না এবং ফাঁকা জায়গায় টেপ/পলিথিন দেওয়া হয়েছে কি না দেখুন।" },
+          { id: 5, title: "রডের বাইন্ডিং ও কভারিং", desc: "ছাদের রডের নিচে ৩/৪ ইঞ্চি ক্লিয়ার কভারিং ব্লক এবং সব জয়েন্টে জিআই তার দিয়ে বাঁধাই নিশ্চিত করুন।" },
+          { id: 6, title: "প্লাস্টারের আগে দেয়াল ভেজানো", desc: "প্লাস্টার শুরু করার অন্তত ২৪ ঘণ্টা আগে ইটের দেয়াল ভালোভাবে পানি দিয়ে ভিজিয়ে নিন।" },
+          { id: 7, title: "ঢালাইয়ের পর কিউরিং", desc: "ছাদ ঢালাইয়ের পরদিন থেকেই টানা ১৪ থেকে ২১ দিন পানি জমিয়ে রাখুন।" },
+        ].map((item) => {
+          const isDone = checkedItems.includes(item.id);
+          return (
+            <div
+              key={item.id}
+              onClick={() => {
+                const updated = isDone
+                  ? checkedItems.filter((i) => i !== item.id)
+                  : [...checkedItems, item.id];
+                setCheckedItems(updated);
+                localStorage.setItem("nz_checklist", JSON.stringify(updated));
+              }}
+              className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-all ${
+                isDone
+                  ? "bg-teal-50 border-teal-200"
+                  : "bg-slate-50 border-slate-100"
+              }`}
+            >
+              <input
+                type="checkbox"
+                checked={isDone}
+                onChange={() => {}}
+                className="mt-0.5 accent-teal-600 w-4 h-4"
+              />
+              <div>
+                <p className={`text-xs font-bold ${isDone ? "line-through text-teal-800" : "text-slate-800"}`}>
+                  {item.title}
+                </p>
+                <p className="text-[11px] text-slate-600 leading-snug mt-0.5">
+                  {item.desc}
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  )}
 </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
