@@ -3731,6 +3731,12 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
                           </span>
                           <h3 className="text-base font-black text-slate-900 mt-1">
                             🏪 {shop.shopName}
+                            <span
+  title="ভেরিফাইড ও সক্রিয়"
+  className="inline-flex items-center justify-center w-4 h-4 ml-1 rounded-full bg-blue-500 text-white text-[10px] font-black align-middle"
+>
+  ✓
+</span>
                           </h3>
                           <p className="text-xs text-slate-600 font-semibold">
                             স্বত্বাধিকারী: {shop.name} • 📞 {shop.phone}
