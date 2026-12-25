@@ -1467,6 +1467,10 @@ export default function App() {
   const [attendances, setAttendances] = useState(() => {
     try { return JSON.parse(localStorage.getItem("nz_attendances") || "[]"); } catch { return []; }
   });
+    const [showCheckCalc, setShowCheckCalc] = useState(false);
+  const [checkedItems, setCheckedItems] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("nz_checklist") || "[]"); } catch { return []; }
+  });
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
