@@ -3292,6 +3292,104 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       )}
     </div>
   )}
+    {/* মিস্ত্রির হাজিরা ও পেমেন্ট হিসাব কার্ড */}
+  {showAttendCalc && (
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 space-y-3">
+      <div className="flex items-center justify-between">
+        <h4 className="text-xs font-black text-purple-900">
+          👷 মিস্ত্রির হাজিরা ও পেমেন্ট
+        </h4>
+        <span className="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">
+          মোট দেওয়া: ৳{attendances.reduce((sum, item) => sum + Number(item.pay || 0), 0).toLocaleString()}
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2">
+        <input
+          type="text"
+          value={attName}
+          onChange={(e) => setAttName(e.target.value)}
+          placeholder="মিস্ত্রি/জোগালির নাম"
+          className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+        />
+        <select
+          value={attStatus}
+          onChange={(e) => setAttStatus(e.target.value)}
+          className="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs bg-white"
+        >
+          <option value="পূর্ণ হাজিরা">পূর্ণ হাজিরা</option>
+          <option value="অর্ধেক হাজিরা">অর্ধেক হাজিরা</option>
+          <option value="অগ্রিম/পেমেন্ট">অগ্রিম/পেমেন্ট</option>
+        </select>
+        <input
+          type="number"
+          value={attPay}
+          onChange={(e) => setAttPay(e.target.value)}
+          placeholder="টাকা / মজুরি (৳)"
+          className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+        />
+        <button
+          type="button"
+          onClick={() => {
+            if (!attName.trim()) return;
+            const newItem = {
+              id: Date.now(),
+              name: attName.trim(),
+              status: attStatus,
+              pay: Number(attPay) || 0,
+              date: new Date().toLocaleDateString("bn-BD"),
+            };
+            const updated = [newItem, ...attendances];
+            setAttendances(updated);
+            localStorage.setItem("nz_attendances", JSON.stringify(updated));
+            setAttName("");
+            setAttPay("");
+          }}
+          className="w-full bg-purple-600 text-white rounded-xl py-2 text-xs font-bold"
+        >
+          + সংরক্ষণ করুন
+        </button>
+      </div>
+
+      {attendances.length > 0 ? (
+        <div className="space-y-1.5 max-h-48 overflow-y-auto pt-1">
+          {attendances.map((item) => (
+            <div
+              key={item.id}
+              className="flex items-center justify-between bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 text-xs"
+            >
+              <div>
+                <p className="font-bold text-slate-800">
+                  {item.name} <span className="text-[10px] font-semibold text-purple-600">({item.status})</span>
+                </p>
+                <p className="text-[10px] text-slate-500">{item.date}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                {item.pay > 0 && (
+                  <span className="font-black text-purple-700">৳{item.pay}</span>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const updated = attendances.filter((a) => a.id !== item.id);
+                    setAttendances(updated);
+                    localStorage.setItem("nz_attendances", JSON.stringify(updated));
+                  }}
+                  className="text-red-500 font-bold px-1"
+                >
+                  ✕
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p className="text-center text-[11px] text-slate-400 py-2">
+          এখনো কোনো হাজিরা বা পেমেন্ট যোগ করা হয়নি।
+        </p>
+      )}
+    </div>
+  )}
 </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
