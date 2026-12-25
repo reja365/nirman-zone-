@@ -3113,6 +3113,77 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       )}
     </div>
   )}
+    {/* একক রূপান্তর ক্যালকুলেটর কার্ড */}
+  {showUnitCalc && (
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 space-y-3">
+      <h4 className="text-xs font-black text-orange-800">
+        সহজ একক রূপান্তর (Unit Converter)
+      </h4>
+      <div className="grid grid-cols-2 gap-2">
+        <div>
+          <label className="block text-[11px] font-bold text-slate-600 mb-1">
+            মান লিখুন
+          </label>
+          <input
+            type="number"
+            value={unitVal}
+            onChange={(e) => setUnitVal(e.target.value)}
+            placeholder="যেমন: 10"
+            className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+          />
+        </div>
+        <div>
+          <label className="block text-[11px] font-bold text-slate-600 mb-1">
+            কোন একক?
+          </label>
+          <select
+            value={unitType}
+            onChange={(e) => setUnitType(e.target.value)}
+            className="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs bg-white"
+          >
+            <option value="shotok">শতাংশ → বর্গফুট/কাঠা</option>
+            <option value="katha">কাঠা → বর্গফুট/শতাংশ</option>
+            <option value="meter">মিটার → ফুট/ইঞ্চি</option>
+            <option value="inch">ইঞ্চি → মিলিমিটার/ফুট</option>
+          </select>
+        </div>
+      </div>
+
+      {Number(unitVal) > 0 && (() => {
+        const v = Number(unitVal);
+        if (unitType === "shotok") {
+          return (
+            <div className="bg-orange-50 border border-orange-200 rounded-xl p-3 space-y-1 text-xs text-orange-900">
+              <p>• বর্গফুট: <b>{(v * 435.6).toFixed(2)} বর্গফুট</b></p>
+              <p>• কাঠা: <b>{((v * 435.6) / 720).toFixed(2)} কাঠা</b></p>
+            </div>
+          );
+        }
+        if (unitType === "katha") {
+          return (
+            <div className="bg-orange-50 border border-orange-200 rounded-xl p-3 space-y-1 text-xs text-orange-900">
+              <p>• বর্গফুট: <b>{(v * 720).toFixed(2)} বর্গফুট</b></p>
+              <p>• শতাংশ: <b>{((v * 720) / 435.6).toFixed(2)} শতাংশ</b></p>
+            </div>
+          );
+        }
+        if (unitType === "meter") {
+          return (
+            <div className="bg-orange-50 border border-orange-200 rounded-xl p-3 space-y-1 text-xs text-orange-900">
+              <p>• ফুট: <b>{(v * 3.28084).toFixed(2)} ফুট</b></p>
+              <p>• ইঞ্চি: <b>{(v * 39.3701).toFixed(2)} ইঞ্চি</b></p>
+            </div>
+          );
+        }
+        return (
+          <div className="bg-orange-50 border border-orange-200 rounded-xl p-3 space-y-1 text-xs text-orange-900">
+            <p>• মিলিমিটার: <b>{(v * 25.4).toFixed(2)} মিমি</b></p>
+            <p>• ফুট: <b>{(v / 12).toFixed(2)} ফুট</b></p>
+          </div>
+        );
+      })()}
+    </div>
+  )}
 </div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
