@@ -2928,7 +2928,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
                 🔐 এডমিন প্যানেল প্রবেশ
               </button>
             </div>
-          </div>
         )}
                     <div className="flex items-center justify-center gap-2 pt-1 pb-2">
               <button
