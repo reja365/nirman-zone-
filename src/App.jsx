@@ -2928,6 +2928,180 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
         )}
         </div>
         </div>
+            {/* অন্যান্য প্রয়োজনীয় টুলস */}
+<div className="pt-2 space-y-2.5">
+  <h3 className="text-sm font-black text-emerald-900 px-1">
+    অন্যান্য প্রয়োজনীয় টুলস
+  </h3>
+  <div className="grid grid-cols-2 gap-2.5">
+    {/* ১. জমি ও পিলার মাপ */}
+    <button
+      type="button"
+      onClick={() => setShowLandCalc(!showLandCalc)}
+      className="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 border-t-4 border-t-blue-500 flex items-center gap-2 text-left"
+    >
+      <span className="text-lg">📐</span>
+      <span className="text-xs font-bold text-slate-800">জমি ও পিলার মাপ</span>
+    </button>
+  </div>
+
+  {/* জমি ও পিলার মাপার ক্যালকুলেটর কার্ড */}
+  {showLandCalc && (
+    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 space-y-3">
+      <div className="flex gap-2">
+        <button
+          type="button"
+          onClick={() => setLandTab("diag")}
+          className={`flex-1 py-1.5 rounded-xl text-xs font-bold ${
+            landTab === "diag"
+              ? "bg-blue-600 text-white"
+              : "bg-slate-100 text-slate-600"
+          }`}
+        >
+          কর্ণ/৯০° কোণ
+        </button>
+        <button
+          type="button"
+          onClick={() => setLandTab("area")}
+          className={`flex-1 py-1.5 rounded-xl text-xs font-bold ${
+            landTab === "area"
+              ? "bg-blue-600 text-white"
+              : "bg-slate-100 text-slate-600"
+          }`}
+        >
+          জমির মাপ
+        </button>
+      </div>
+
+      {landTab === "diag" ? (
+        <div className="space-y-2.5">
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                দৈর্ঘ্য (ফুট)
+              </label>
+              <input
+                type="number"
+                value={diagLen}
+                onChange={(e) => setDiagLen(e.target.value)}
+                placeholder="যেমন: 20"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                প্রস্থ (ফুট)
+              </label>
+              <input
+                type="number"
+                value={diagWidth}
+                onChange={(e) => setDiagWidth(e.target.value)}
+                placeholder="যেমন: 15"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+            </div>
+          </div>
+          {Number(diagLen) > 0 && Number(diagWidth) > 0 && (() => {
+            const l = Number(diagLen);
+            const w = Number(diagWidth);
+            const d = Math.sqrt(l * l + w * w);
+            const ft = Math.floor(d);
+            const inch = Math.round((d - ft) * 12);
+            return (
+              <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-1">
+                <p className="font-black text-blue-900 text-xs">
+                  সঠিক কর্ণ (কোণাকুণি মাপ):
+                </p>
+                <p className="text-blue-800 text-xs">
+                  • মোট দৈর্ঘ্য: <b>{d.toFixed(2)} ফুট</b>
+                </p>
+                <p className="text-blue-800 text-xs">
+                  • ফুট ও ইঞ্চিতে: <b>{ft} ফুট {inch} ইঞ্চি</b>
+                </p>
+              </div>
+            );
+          })()}
+        </div>
+      ) : (
+        <div className="space-y-2.5">
+          <div className="grid grid-cols-2 gap-2">
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                উত্তর বাহু (ফুট)
+              </label>
+              <input
+                type="number"
+                value={landNorth}
+                onChange={(e) => setLandNorth(e.target.value)}
+                placeholder="যেমন: 50"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                দক্ষিণ বাহু (ফুট)
+              </label>
+              <input
+                type="number"
+                value={landSouth}
+                onChange={(e) => setLandSouth(e.target.value)}
+                placeholder="যেমন: 48"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                পূর্ব বাহু (ফুট)
+              </label>
+              <input
+                type="number"
+                value={landEast}
+                onChange={(e) => setLandEast(e.target.value)}
+                placeholder="যেমন: 40"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+            </div>
+            <div>
+              <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                পশ্চিম বাহু (ফুট)
+              </label>
+              <input
+                type="number"
+                value={landWest}
+                onChange={(e) => setLandWest(e.target.value)}
+                placeholder="যেমন: 42"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+            </div>
+          </div>
+          {Number(landNorth) > 0 && Number(landSouth) > 0 && Number(landEast) > 0 && Number(landWest) > 0 && (() => {
+            const avgLen = (Number(landNorth) + Number(landSouth)) / 2;
+            const avgWid = (Number(landEast) + Number(landWest)) / 2;
+            const sqft = avgLen * avgWid;
+            const shotok = sqft / 435.6;
+            const katha = sqft / 720;
+            return (
+              <div className="bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-1">
+                <p className="font-black text-blue-900 text-xs">
+                  জমির আনুমানিক পরিমাপ:
+                </p>
+                <p className="text-blue-800 text-xs">
+                  • মোট বর্গফুট: <b>{sqft.toFixed(2)} বর্গফুট</b>
+                </p>
+                <p className="text-blue-800 text-xs">
+                  • শতাংশ / ডিসিম: <b>{shotok.toFixed(2)} শতাংশ</b>
+                </p>
+                <p className="text-blue-800 text-xs">
+                  • কাঠা: <b>{katha.toFixed(2)} কাঠা</b>
+                </p>
+              </div>
+            );
+          })()}
+        </div>
+      )}
+    </div>
+  )}
+</div>
             {/* এডমিন প্রবেশ অপশন (হোমের মূল ৫ অপশনের বাইরে, একদম নিচে আলাদা করে) */}
             <div className="pt-2 pb-4 flex justify-center">
               <button
