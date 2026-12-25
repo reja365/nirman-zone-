@@ -1443,6 +1443,14 @@ export default function App() {
   const [earthWidth, setEarthWidth] = useState("");
   const [earthDepth, setEarthDepth] = useState("");
   const [earthRate, setEarthRate] = useState("");
+    const [showLandCalc, setShowLandCalc] = useState(false);
+  const [landTab, setLandTab] = useState("diag"); // "diag" = কর্ণ/৯০° কোণ, "area" = জমির মাপ
+  const [diagLen, setDiagLen] = useState("");
+  const [diagWidth, setDiagWidth] = useState("");
+  const [landNorth, setLandNorth] = useState("");
+  const [landSouth, setLandSouth] = useState("");
+  const [landEast, setLandEast] = useState("");
+  const [landWest, setLandWest] = useState("");
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
