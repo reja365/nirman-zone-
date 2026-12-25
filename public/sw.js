@@ -1,4 +1,4 @@
-const CACHE_NAME = "nirman-zone-v1";
+const CACHE_NAME = "nirman-zone-v2";
 const urlsToCache = ["/", "/index.html", "/manifest.json", "/logo.jpg"];
 
 self.addEventListener("install", (event) => {
