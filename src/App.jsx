@@ -1261,8 +1261,6 @@ export default function App() {
   // প্রোফাইল ছবি আপলোডের স্টেট ও ফাংশন (Cloudinary)
   const [photoURL, setPhotoURL] = useState("");
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
-  const [budgetTotal, setBudgetTotal] = useState("2000000");
-const [budgetLevel, setBudgetLevel] = useState("standard");
 
   const handleProfilePhotoUpload = async (e) => {
     const file = e.target.files[0];
