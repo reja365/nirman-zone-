@@ -1460,6 +1460,13 @@ export default function App() {
   const [expenses, setExpenses] = useState(() => {
     try { return JSON.parse(localStorage.getItem("nz_expenses") || "[]"); } catch { return []; }
   });
+    const [showAttendCalc, setShowAttendCalc] = useState(false);
+  const [attName, setAttName] = useState("");
+  const [attStatus, setAttStatus] = useState("পূর্ণ হাজিরা");
+  const [attPay, setAttPay] = useState("");
+  const [attendances, setAttendances] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("nz_attendances") || "[]"); } catch { return []; }
+  });
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
