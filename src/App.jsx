@@ -2986,6 +2986,15 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       <span className="text-lg">👷</span>
       <span className="text-xs font-bold text-slate-800">মিস্ত্রির হাজিরা</span>
     </button>
+        {/* ৫. কাজের চেকলিস্ট ও গাইড */}
+    <button
+      type="button"
+      onClick={() => setShowCheckCalc(!showCheckCalc)}
+      className="col-span-2 bg-white rounded-2xl p-3 shadow-sm border border-slate-100 border-t-4 border-t-teal-500 flex items-center gap-2 text-left"
+    >
+      <span className="text-lg">✅</span>
+      <span className="text-xs font-bold text-slate-800">কাজের চেকলিস্ট ও গাইড</span>
+    </button>
   </div>
 
   {/* জমি ও পিলার মাপার ক্যালকুলেটর কার্ড */}
