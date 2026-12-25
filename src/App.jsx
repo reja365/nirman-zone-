@@ -2955,6 +2955,15 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       <span className="text-lg">🔄</span>
       <span className="text-xs font-bold text-slate-800">একক রূপান্তর</span>
     </button>
+        {/* ৩. খরচের খাতা */}
+    <button
+      type="button"
+      onClick={() => setShowExpenseCalc(!showExpenseCalc)}
+      className="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 border-t-4 border-t-emerald-500 flex items-center gap-2 text-left"
+    >
+      <span className="text-lg">📒</span>
+      <span className="text-xs font-bold text-slate-800">খরচের খাতা</span>
+    </button>
   </div>
 
   {/* জমি ও পিলার মাপার ক্যালকুলেটর কার্ড */}
