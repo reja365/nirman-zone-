@@ -1451,6 +1451,9 @@ export default function App() {
   const [landSouth, setLandSouth] = useState("");
   const [landEast, setLandEast] = useState("");
   const [landWest, setLandWest] = useState("");
+    const [showUnitCalc, setShowUnitCalc] = useState(false);
+  const [unitType, setUnitType] = useState("shotok");
+  const [unitVal, setUnitVal] = useState("");
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
