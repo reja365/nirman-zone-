@@ -3820,6 +3820,13 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
         <span className="text-[11px] font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-lg">
           সম্পন্ন: {checkedItems.length}/৭
         </span>
+        <button
+  type="button"
+  onClick={() => setShowCheckCalc(false)}
+  className="text-sm font-bold text-slate-400 hover:text-rose-500 px-2 py-0.5 rounded-lg"
+>
+  ✕
+</button>
       </div>
 
       <div className="space-y-2">
