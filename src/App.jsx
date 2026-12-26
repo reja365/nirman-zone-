@@ -3373,6 +3373,16 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
   {/* জমি ও পিলার মাপার ক্যালকুলেটর কার্ড */}
   {showLandCalc && (
     <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 space-y-3">
+      <div className="flex items-center justify-between mb-2">
+  <h3 className="font-bold text-slate-800 text-sm">জমি ও পিলার মাপ</h3>
+  <button
+    type="button"
+    onClick={() => setShowLandCalc(false)}
+    className="text-sm font-bold text-slate-400 hover:text-rose-500 px-2 py-0.5 rounded-lg"
+  >
+    ✕
+  </button>
+</div>
       <div className="flex gap-2">
         <button
           type="button"
