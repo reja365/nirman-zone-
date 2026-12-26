@@ -2835,6 +2835,155 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             </p>
           </div>
         )}
+        {/* কাঠ ও দরজা (CFT) ক্যালকুলেটর প্যানেল */}
+{showWoodCalc && (
+  <div className="mt-3 p-4 bg-white rounded-2xl border border-amber-200 shadow-sm space-y-3">
+    <div className="flex items-center justify-between">
+      <h3 className="font-bold text-amber-900 text-sm flex items-center gap-2">
+        <span>🪵</span> কাঠের CFT ও দাম হিসাব
+      </h3>
+      <button
+        type="button"
+        onClick={() => setShowWoodCalc(false)}
+        className="text-xs font-bold text-slate-400 hover:text-rose-500 px-2 py-1"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div className="grid grid-cols-2 gap-2">
+      <button
+        type="button"
+        onClick={() => setWoodType("plank")}
+        className={`py-2 text-xs font-bold rounded-xl border ${
+          woodType === "plank"
+            ? "bg-amber-600 text-white border-amber-600"
+            : "bg-slate-50 text-slate-600 border-slate-200"
+        }`}
+      >
+        চেরাই কাঠ / তক্তা
+      </button>
+      <button
+        type="button"
+        onClick={() => setWoodType("round")}
+        className={`py-2 text-xs font-bold rounded-xl border ${
+          woodType === "round"
+            ? "bg-amber-600 text-white border-amber-600"
+            : "bg-slate-50 text-slate-600 border-slate-200"
+        }`}
+      >
+        গোল কাঠ (গুড়ি)
+      </button>
+    </div>
+
+    <div className="grid grid-cols-2 gap-2.5">
+      <div>
+        <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+          দৈর্ঘ্য (ফুট)
+        </label>
+        <input
+          type="number"
+          value={woodLen}
+          onChange={(e) => setWoodLen(e.target.value)}
+          placeholder="যেমন: 7"
+          className="w-full p-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-amber-500"
+        />
+      </div>
+
+      <div>
+        <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+          {woodType === "plank" ? "প্রস্থ / চওড়া (ইঞ্চি)" : "মাঝখানের বেড় (ইঞ্চি)"}
+        </label>
+        <input
+          type="number"
+          value={woodWidth}
+          onChange={(e) => setWoodWidth(e.target.value)}
+          placeholder={woodType === "plank" ? "যেমন: 4" : "যেমন: 36"}
+          className="w-full p-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-amber-500"
+        />
+      </div>
+
+      {woodType === "plank" && (
+        <div>
+          <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+            পুরুত্ব / থিকনেস (ইঞ্চি)
+          </label>
+          <input
+            type="number"
+            value={woodThick}
+            onChange={(e) => setWoodThick(e.target.value)}
+            placeholder="যেমন: 2.5"
+            className="w-full p-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-amber-500"
+          />
+        </div>
+      )}
+
+      <div>
+        <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+          পিস সংখ্যা
+        </label>
+        <input
+          type="number"
+          value={woodQty}
+          onChange={(e) => setWoodQty(e.target.value)}
+          placeholder="1"
+          className="w-full p-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-amber-500"
+        />
+      </div>
+
+      <div className={woodType === "plank" ? "col-span-2" : ""}>
+        <label className="block text-[11px] font-semibold text-slate-600 mb-1">
+          প্রতি CFT দাম (টাকা - ঐচ্ছিক)
+        </label>
+        <input
+          type="number"
+          value={woodRate}
+          onChange={(e) => setWoodRate(e.target.value)}
+          placeholder="যেমন: 1200"
+          className="w-full p-2 text-sm border border-slate-300 rounded-xl outline-none focus:ring-2 focus:ring-amber-500"
+        />
+      </div>
+    </div>
+
+    {(() => {
+      const L = Number(woodLen) || 0;
+      const W = Number(woodWidth) || 0;
+      const T = Number(woodThick) || 0;
+      const Q = Number(woodQty) || 1;
+      const R = Number(woodRate) || 0;
+
+      const oneCft =
+        woodType === "plank"
+          ? (L * W * T) / 144
+          : (W * W * L) / 2304;
+      const totalCft = oneCft * Q;
+      const totalPrice = totalCft * R;
+
+      if (totalCft <= 0) return null;
+
+      return (
+        <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 space-y-1.5 text-xs">
+          <div className="flex justify-between font-bold text-amber-900">
+            <span>মোট কাঠের পরিমাণ:</span>
+            <span>{totalCft.toFixed(2)} CFT</span>
+          </div>
+          {Q > 1 && (
+            <div className="flex justify-between text-amber-800">
+              <span>প্রতি পিস:</span>
+              <span>{oneCft.toFixed(2)} CFT</span>
+            </div>
+          )}
+          {R > 0 && (
+            <div className="flex justify-between font-bold text-emerald-700 pt-1 border-t border-amber-200">
+              <span>আনুমানিক মোট দাম:</span>
+              <span>{Math.round(totalPrice).toLocaleString("en-IN")} ৳</span>
+            </div>
+          )}
+        </div>
+      );
+    })()}
+  </div>
+)}
                   {/* মাটি কাটা ও বালি ভরাট ক্যালকুলেটর (আলাদা বক্স) */}
         {showEarthCalc && (
           <div className="bg-white rounded-2xl shadow-sm p-4 mt-2 space-y-2">
