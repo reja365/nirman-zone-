@@ -1,4 +1,4 @@
-const CACHE_NAME = "nirman-zone-offline-v4";
+const CACHE_NAME = "nirman-zone-offline-v2";
 const CORE_ASSETS = [
   "/",
   "/index.html",
