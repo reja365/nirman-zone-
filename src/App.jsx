@@ -1474,7 +1474,13 @@ export default function App() {
 const [showBudgetCalc, setShowBudgetCalc] = useState(false);
 const [budgetTotal, setBudgetTotal] = useState("2000000");
 const [budgetLevel, setBudgetLevel] = useState("standard");
-
+const [showWoodCalc, setShowWoodCalc] = useState(false);
+const [woodType, setWoodType] = useState("plank");
+const [woodLen, setWoodLen] = useState("");
+const [woodWidth, setWoodWidth] = useState("");
+const [woodThick, setWoodThick] = useState("");
+const [woodQty, setWoodQty] = useState("1");
+const [woodRate, setWoodRate] = useState("");
   const resetLocationFilters = () => {
     setFilterDivision("");
     setFilterDistrict("");
