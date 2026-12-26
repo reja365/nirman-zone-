@@ -3715,6 +3715,13 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
         <span className="text-xs font-bold text-purple-700 bg-purple-50 px-2.5 py-1 rounded-lg">
           মোট দেওয়া: ৳{attendances.reduce((sum, item) => sum + Number(item.pay || 0), 0).toLocaleString()}
         </span>
+        <button
+  type="button"
+  onClick={() => setShowAttendCalc(false)}
+  className="text-sm font-bold text-slate-400 hover:text-rose-500 px-2 py-0.5 rounded-lg"
+>
+  ✕
+</button>
       </div>
 
       <div className="grid grid-cols-2 gap-2">
