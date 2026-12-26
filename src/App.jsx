@@ -2597,9 +2597,7 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             </p>
           </div>
         )}
-                  {/* ইলেকট্রিক ও এসি ক্যালকুলেটর (আলাদা বক্স) */}
-      
-        
+                  {/* ইলেকট্রিক ও এসি ক্যালকুলেটর (আলাদা বক্স) */}        
         {showElecCalc && (
           <div className="bg-white rounded-2xl shadow-sm p-4 mt-2 space-y-2">
             <div className="grid grid-cols-2 gap-1.5">
