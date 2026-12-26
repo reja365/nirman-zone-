@@ -2750,6 +2750,16 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
 
         {showThaiCalc && (
           <div className="bg-white rounded-2xl shadow-sm p-4 mt-2 space-y-2">
+            <div className="flex items-center justify-between mb-2">
+  <h3 className="font-bold text-slate-800 text-sm">থাই গ্লাস ও অ্যালুমিনিয়াম</h3>
+  <button
+    type="button"
+    onClick={() => setShowThaiCalc(false)}
+    className="text-sm font-bold text-slate-400 hover:text-rose-500 px-2 py-0.5 rounded-lg"
+  >
+    ✕
+  </button>
+</div>
             <div>
               <label className="block font-bold text-slate-600 mb-1">
                 কাজের ধরন নির্বাচন করুন
