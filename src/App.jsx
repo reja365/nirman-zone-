@@ -2022,52 +2022,63 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             </span>
           </button>
         </div>
-        {/* ৮. কাঠ ও দরজা (CFT) ক্যালকুলেটর বাটন */}
-<button
-  type="button"
-  onClick={() => setShowWoodCalc((prev) => !prev)}
-  className={`w-full mt-2 p-3 rounded-2xl border shadow-sm flex items-center gap-3 active:scale-95 transition-all ${
-    showWoodCalc
-      ? "bg-amber-100 border-amber-500"
-      : "bg-amber-50/80 border-amber-200"
-  }`}
->
-  <div className="w-10 h-10 rounded-full bg-amber-200/70 flex items-center justify-center text-xl">
-    🪵
-  </div>
-  <div className="text-left">
-    <span className="block font-black text-amber-900 text-sm">কাঠ ও দরজা (CFT)</span>
-    <span className="block text-[10px] text-amber-800/80">চেরাই ও গোল কাঠের CFT ও দাম</span>
-  </div>
-</button>
-                {/* ৭. মাটি কাটা ও বালি ভরাট (পুরো চওড়া কার্ড) */}
-        <button
-          type="button"
-          onClick={() => setShowEarthCalc((prev) => !prev)}
-          className={`w-full mt-2 rounded-2xl p-3 border transition-all flex items-center justify-center gap-3 shadow-sm ${
-            showEarthCalc
-              ? "bg-amber-100 border-amber-500 ring-2 ring-amber-200"
-              : "bg-amber-50/80 border-amber-200"
-          }`}
-        >
-          <div className="w-10 h-10 rounded-full bg-amber-500/15 flex items-center justify-center text-2xl">
-            <svg viewBox="0 0 64 64" className="w-8 h-8" fill="none">
-  <path d="M8 46 L26 22 L42 46 Z" fill="#b45309" />
-  <path d="M26 46 L42 26 L56 46 Z" fill="#f59e0b" />
-  <path d="M26 22 L34 46 L26 46 Z" fill="#d97706" opacity="0.6" />
-  <path d="M42 26 L49 46 L42 46 Z" fill="#fbbf24" opacity="0.7" />
-  <rect x="4" y="46" width="56" height="5" rx="2.5" fill="#78350f" />
-</svg>
-          </div>
-          <div className="text-left">
-            <span className="block font-black text-amber-900 text-xs leading-tight">
-              মাটি কাটা ও বালি ভরাট
-            </span>
-            <span className="block text-[10px] text-amber-700 leading-tight mt-0.5">
-              CFT, ট্রাক ও খরচের হিসাব
-            </span>
-          </div>
-        </button>
+        <div className="grid grid-cols-2 gap-2.5 mt-2.5">
+  {/* ৮. কাঠ ও দরজা (CFT) */}
+  <button
+    type="button"
+    onClick={() => setShowWoodCalc((prev) => !prev)}
+    className={`rounded-2xl p-3 border shadow-sm flex items-center gap-2 text-left active:scale-95 transition-all ${
+      showWoodCalc
+        ? "bg-amber-100 border-amber-500"
+        : "bg-amber-50/80 border-amber-200"
+    }`}
+  >
+    <div className="w-9 h-9 rounded-full bg-amber-200/70 flex items-center justify-center shrink-0">
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="#92400e" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="5" y="3" width="14" height="18" rx="1" fill="#fde68a" />
+        <line x1="12" y1="3" x2="12" y2="21" />
+        <circle cx="14.5" cy="12" r="1" fill="#92400e" />
+      </svg>
+    </div>
+    <div className="min-w-0">
+      <span className="block font-black text-amber-900 text-xs leading-tight">
+        কাঠ ও দরজা
+      </span>
+      <span className="block text-[9px] text-amber-800/80 mt-0.5 truncate">
+        CFT ও দাম হিসাব
+      </span>
+    </div>
+  </button>
+
+  {/* ৭. মাটি কাটা ও বালি ভরাট */}
+  <button
+    type="button"
+    onClick={() => setShowEarthCalc((prev) => !prev)}
+    className={`rounded-2xl p-3 border shadow-sm flex items-center gap-2 text-left active:scale-95 transition-all ${
+      showEarthCalc
+        ? "bg-amber-100 border-amber-500"
+        : "bg-amber-50/80 border-amber-200"
+    }`}
+  >
+    <div className="w-9 h-9 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
+      <svg viewBox="0 0 64 64" className="w-6 h-6">
+        <path d="M8 46 L26 22 L42 46 Z" fill="#b45309" />
+        <path d="M26 46 L42 26 L56 46 Z" fill="#f59e0b" />
+        <path d="M26 22 L34 46 L26 46 Z" fill="#d97706" />
+        <path d="M42 26 L49 46 L42 46 Z" fill="#fbbf24" />
+        <rect x="4" y="46" width="56" height="5" rx="2" fill="#78350f" />
+      </svg>
+    </div>
+    <div className="min-w-0">
+      <span className="block font-black text-amber-900 text-xs leading-tight">
+        মাটি ও বালি ভরাট
+      </span>
+      <span className="block text-[9px] text-amber-800/80 mt-0.5 truncate">
+        CFT ও ট্রাক হিসাব
+      </span>
+    </div>
+  </button>
+</div>
       </div>
 {/* মেটেরিয়াল ক্যালকুলেটর */}
       <div>
