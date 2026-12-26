@@ -3007,19 +3007,10 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
 <button
   type="button"
   onClick={() => setShowBudgetCalc(!showBudgetCalc)}
-  className={`col-span-2 w-full flex items-center gap-3 p-3.5 rounded-2xl border transition-all shadow-sm ${
-    showBudgetCalc
-      ? "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-200"
-      : "bg-white border-slate-100 hover:border-emerald-300"
-  }`}
+  className="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 border-t-4 border-t-emerald-500 flex items-center gap-2 text-left"
 >
-  <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl shrink-0">
-    💰
-  </div>
-  <div className="text-left">
-    <h4 className="font-bold text-slate-800 text-sm">বাড়ির বাজেট প্ল্যানার</h4>
-    <p className="text-[11px] text-slate-500">মোট বাজেটকে ধাপে ধাপে ভাগ করুন</p>
-  </div>
+  <span className="text-lg">💰</span>
+  <span className="text-xs font-bold text-slate-800">বাড়ির বাজেট প্ল্যানার</span>
 </button>
 
 {/* বাড়ির বাজেট প্ল্যানার প্যানেল */}
