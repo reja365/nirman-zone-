@@ -2223,7 +2223,6 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
 </div>
                   {/* ইঞ্জিনিয়ারিং ওয়ার্কশপের ক্যালকুলেটর (আলাদা বক্স) */}
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
-
         {showIronCalc && (
           <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
             <div>
