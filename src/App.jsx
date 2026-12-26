@@ -2022,6 +2022,24 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
             </span>
           </button>
         </div>
+        {/* ৮. কাঠ ও দরজা (CFT) ক্যালকুলেটর বাটন */}
+<button
+  type="button"
+  onClick={() => setShowWoodCalc((prev) => !prev)}
+  className={`w-full mt-2 p-3 rounded-2xl border shadow-sm flex items-center gap-3 active:scale-95 transition-all ${
+    showWoodCalc
+      ? "bg-amber-100 border-amber-500"
+      : "bg-amber-50/80 border-amber-200"
+  }`}
+>
+  <div className="w-10 h-10 rounded-full bg-amber-200/70 flex items-center justify-center text-xl">
+    🪵
+  </div>
+  <div className="text-left">
+    <span className="block font-black text-amber-900 text-sm">কাঠ ও দরজা (CFT)</span>
+    <span className="block text-[10px] text-amber-800/80">চেরাই ও গোল কাঠের CFT ও দাম</span>
+  </div>
+</button>
                 {/* ৭. মাটি কাটা ও বালি ভরাট (পুরো চওড়া কার্ড) */}
         <button
           type="button"
