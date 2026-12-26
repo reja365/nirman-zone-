@@ -3267,9 +3267,18 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
 {/* বাড়ির বাজেট প্ল্যানার প্যানেল */}
 {showBudgetCalc && (
   <div className="col-span-2 mt-3 p-4 bg-white rounded-2xl border border-emerald-200 shadow-sm space-y-4">
-    <h3 className="font-bold text-emerald-800 text-base flex items-center gap-2">
-      <span>💰</span> বাড়ির বাজেট প্ল্যানার
-    </h3>
+    <div className="flex items-center justify-between mb-2">
+  <h3 className="font-bold text-emerald-700 text-sm flex items-center gap-1">
+    <span>💰</span> বাড়ির বাজেট প্ল্যানার
+  </h3>
+  <button
+    type="button"
+    onClick={() => setShowBudgetCalc(false)}
+    className="text-sm font-bold text-slate-400 hover:text-rose-500 px-2 py-0.5 rounded-lg"
+  >
+    ✕
+  </button>
+</div>
 
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
       <div>
