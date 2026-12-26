@@ -2084,6 +2084,16 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       <div>
         {showCalc && (
         <div className="mt-3 pt-3 border-t border-slate-100 space-y-3">
+          <div className="flex items-center justify-between mb-2">
+  <h3 className="font-bold text-slate-800 text-sm">নির্মাণ সামগ্রী (ইট, বালু, সিমেন্ট)</h3>
+  <button
+    type="button"
+    onClick={() => setShowCalc(false)}
+    className="text-sm font-bold text-slate-400 hover:text-rose-500 px-2 py-0.5 rounded-lg"
+  >
+    ✕
+  </button>
+</div>
           <div className="flex gap-2">
             <button
           type="button"
