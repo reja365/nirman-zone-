@@ -2225,6 +2225,16 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
       <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden mt-3">
         {showIronCalc && (
           <div className="px-4 pb-4 pt-1 space-y-2.5 border-t border-slate-100">
+            <div className="flex items-center justify-between mb-2">
+  <h3 className="font-bold text-slate-800 text-sm">ইঞ্জিনিয়ারিং ওয়ার্কশপ</h3>
+  <button
+    type="button"
+    onClick={() => setShowIronCalc(false)}
+    className="text-sm font-bold text-slate-400 hover:text-rose-500 px-2 py-0.5 rounded-lg"
+  >
+    ✕
+  </button>
+</div>
             <div>
               <label className="block font-bold text-slate-600 mb-1">
                 লোহার ধরন নির্বাচন করুন
