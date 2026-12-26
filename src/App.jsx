@@ -3539,9 +3539,16 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
     {/* একক রূপান্তর ক্যালকুলেটর কার্ড */}
   {showUnitCalc && (
     <div className="bg-white rounded-2xl shadow-sm border border-slate-100 p-4 space-y-3">
-      <h4 className="text-xs font-black text-orange-800">
-        সহজ একক রূপান্তর (Unit Converter)
-      </h4>
+      <div className="flex items-center justify-between mb-2">
+  <h3 className="font-bold text-slate-800 text-sm">সহজ একক রূপান্তর (Unit Converter)</h3>
+  <button
+    type="button"
+    onClick={() => setShowUnitCalc(false)}
+    className="text-sm font-bold text-slate-400 hover:text-rose-500 px-2 py-0.5 rounded-lg"
+  >
+    ✕
+  </button>
+</div>
       <div className="grid grid-cols-2 gap-2">
         <div>
           <label className="block text-[11px] font-bold text-slate-600 mb-1">
