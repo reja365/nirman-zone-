@@ -2186,15 +2186,18 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
         if (calcTab === "brick") {
           const isTen = Number(calcThick) === 10;
           const bricks = Math.ceil(area * (isTen ? 10 : 5));
-          const cement = Math.ceil(area * (isTen ? 0.14 : 0.07));
-          const sand = Math.ceil(area * (isTen ? 0.7 : 0.35));
-          return (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
-              <p className="font-black text-emerald-900">আনুমানিক হিসাব ({area} বর্গফুট):</p>
-              <p className="text-emerald-800">• ইট: <b>{bricks} টি</b></p>
-              <p className="text-emerald-800">• সিমেন্ট: <b>{cement} বস্তা</b></p>
-              <p className="text-emerald-800">• বালু: <b>{sand} সিএফটি (CFT)</b></p>
-            </div>
+           const sand = Math.ceil((bricks / 1000) * 40);
+const cementPrivate = Math.ceil(sand / 7); // মাঠ পর্যায় (৭ ফিট বালিতে ১ বস্তা)
+const cementGovt = Math.ceil(sand / 10);   // সরকারি কাজ (১০ ফিট বালিতে ১ বস্তা)
+return (
+  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+    <p className="font-black text-emerald-900">আনুমানিক হিসাব ({area} বর্গফুট):</p>
+    <p className="text-emerald-800">• ইট: <b>{bricks} টি</b></p>
+    <p className="text-emerald-800">• বালু: <b>{sand} সিএফটি (CFT)</b></p>
+    <p className="text-emerald-800">• সিমেন্ট (বাড়ির/মাঠ পর্যায়ের কাজ): <b>{cementPrivate} বস্তা</b></p>
+    <p className="text-emerald-800">• সিমেন্ট (সরকারি কাজ): <b>{cementGovt} বস্তা</b></p>
+  </div>
+);
           );
         }
         if (calcTab === "plaster") {
