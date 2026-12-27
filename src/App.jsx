@@ -2200,15 +2200,17 @@ return (
           );
         }
         if (calcTab === "plaster") {
-          const cement = Math.ceil(area * 0.035);
           const sand = Math.ceil(area * 0.22);
-          return (
-            <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
-              <p className="font-black text-emerald-900">আনুমানিক হিসাব ({area} বর্গফুট):</p>
-              <p className="text-emerald-800">• সিমেন্ট: <b>{cement} বস্তা</b></p>
-              <p className="text-emerald-800">• বালু: <b>{sand} সিএফটি (CFT)</b></p>
-            </div>
-          );
+const cementPrivate = Math.ceil(sand / 6); // মাঠ পর্যায় (৬ ফিট বালিতে ১ বস্তা)
+const cementGovt = Math.ceil(sand / 10);   // সরকারি কাজ (১০ ফিট বালিতে ১ বস্তা)
+return (
+  <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+    <p className="font-black text-emerald-900">আনুমানিক হিসাব ({area} বর্গফুট):</p>
+    <p className="text-emerald-800">• বালু: <b>{sand} সিএফটি (CFT)</b></p>
+    <p className="text-emerald-800">• সিমেন্ট (বাড়ির/মাঠ পর্যায়ের কাজ): <b>{cementPrivate} বস্তা</b></p>
+    <p className="text-emerald-800">• সিমেন্ট (সরকারি কাজ): <b>{cementGovt} বস্তা</b></p>
+  </div>
+);
         }
         const thickFt = (Number(calcThick) || 5) / 12;
         const cft = area * thickFt;
