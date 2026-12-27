@@ -2197,7 +2197,6 @@ return (
     <p className="text-emerald-800">• সিমেন্ট (বাড়ির/মাঠ পর্যায়ের কাজ): <b>{cementPrivate} বস্তা</b></p>
     <p className="text-emerald-800">• সিমেন্ট (সরকারি কাজ): <b>{cementGovt} বস্তা</b></p>
   </div>
-);
           );
         }
         if (calcTab === "plaster") {
