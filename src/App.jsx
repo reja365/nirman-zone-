@@ -2211,6 +2211,25 @@ return (
     <p className="text-emerald-800">• সিমেন্ট (সরকারি কাজ): <b>{cementGovt} বস্তা</b></p>
   </div>
 );
+          if (calcTab === "column") {
+  const cft = Number(colLen) * (Number(colWidth) / 12) * (Number(colDepth) / 12) * Number(colQty);
+  const cement = Math.ceil(cft * 0.22); // ১:১.৫:৩ অনুপাত (মজবুত ঢালাই)
+  const sand = Math.ceil(cft * 0.42);
+  const stone = Math.ceil(cft * 0.84);
+  const rodRate = colType === "column" ? 5 : 4; // গড়ে কলামে ৫ কেজি, বিমে ৪ কেজি রড প্রতি সিএফটিতে
+  const rodKg = Math.ceil(cft * rodRate);
+  return (
+    <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-1">
+      <p className="font-black text-emerald-900">
+        আনুমানিক হিসাব ({colQty}টি {colType === "column" ? "কলাম" : "বিম"}, {cft.toFixed(1)} সিএফটি):
+      </p>
+      <p className="text-emerald-800">• সিমেন্ট (১:১.৫:৩): <b>{cement} বস্তা</b></p>
+      <p className="text-emerald-800">• বালু: <b>{sand} সিএফটি (CFT)</b></p>
+      <p className="text-emerald-800">• পাথর/খোয়া: <b>{stone} সিএফটি (CFT)</b></p>
+      <p className="text-emerald-800">• আনুমানিক রড: <b>{rodKg} কেজি</b></p>
+    </div>
+  );
+}
         }
         const thickFt = (Number(calcThick) || 5) / 12;
         const cft = area * thickFt;
