@@ -2211,6 +2211,7 @@ return (
     <p className="text-emerald-800">• সিমেন্ট (সরকারি কাজ): <b>{cementGovt} বস্তা</b></p>
   </div>
 );
+        }
           if (calcTab === "column") {
   const cft = Number(colLen) * (Number(colWidth) / 12) * (Number(colDepth) / 12) * Number(colQty);
   const cement = Math.ceil(cft * 0.22); // ১:১.৫:৩ অনুপাত (মজবুত ঢালাই)
