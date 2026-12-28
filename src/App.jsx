@@ -2230,7 +2230,6 @@ return (
     </div>
   );
 }
-        }
         const thickFt = (Number(calcThick) || 5) / 12;
         const cft = area * thickFt;
         const cement = Math.ceil(cft * 0.22);
