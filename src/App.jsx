@@ -1408,6 +1408,11 @@ export default function App() {
   const [showRules, setShowRules] = useState(false);
   const [showCalc, setShowCalc] = useState(false);
   const [calcTab, setCalcTab] = useState("brick");
+  const [colType, setColType] = useState("column");
+const [colLen, setColLen] = useState("10");
+const [colWidth, setColWidth] = useState("12");
+const [colDepth, setColDepth] = useState("12");
+const [colQty, setColQty] = useState("1");
   const [calcLen, setCalcLen] = useState("");
   const [calcHeight, setCalcHeight] = useState("");
   const [calcThick, setCalcThick] = useState("5");  
