@@ -2169,6 +2169,64 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
           />
         </div>
       </div>
+{calcTab === "column" && (
+  <div className="space-y-3 bg-slate-50 p-3 rounded-xl border border-slate-200 mt-2">
+    <div>
+      <label className="block font-bold text-xs text-slate-700 mb-1">কাজের ধরন বেছে নিন</label>
+      <select
+        value={colType}
+        onChange={(e) => setColType(e.target.value)}
+        className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+      >
+        <option value="column">কলাম / পিলার (গড়ে ৫ কেজি রড/সিএফটি)</option>
+        <option value="beam">বিম / লিন্টেল (গড়ে ৪ কেজি রড/সিএফটি)</option>
+      </select>
+    </div>
+
+    <div className="grid grid-cols-2 gap-3">
+      <div>
+        <label className="block font-bold text-xs text-slate-700 mb-1">দৈর্ঘ্য / উচ্চতা (ফুট)</label>
+        <input
+          type="number"
+          value={colLen}
+          onChange={(e) => setColLen(e.target.value)}
+          placeholder="যেমন: 10"
+          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+        />
+      </div>
+      <div>
+        <label className="block font-bold text-xs text-slate-700 mb-1">সংখ্যা (কয়টি)</label>
+        <input
+          type="number"
+          value={colQty}
+          onChange={(e) => setColQty(e.target.value)}
+          placeholder="যেমন: 1"
+          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+        />
+      </div>
+      <div>
+        <label className="block font-bold text-xs text-slate-700 mb-1">প্রস্থ (ইঞ্চি)</label>
+        <input
+          type="number"
+          value={colWidth}
+          onChange={(e) => setColWidth(e.target.value)}
+          placeholder="যেমন: 12"
+          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+        />
+      </div>
+      <div>
+        <label className="block font-bold text-xs text-slate-700 mb-1">পুরুত্ব / গভীরতা (ইঞ্চি)</label>
+        <input
+          type="number"
+          value={colDepth}
+          onChange={(e) => setColDepth(e.target.value)}
+          placeholder="যেমন: 12"
+          className="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm"
+        />
+      </div>
+    </div>
+  </div>
+)}
 
       {calcTab === "brick" && (
         <div>
