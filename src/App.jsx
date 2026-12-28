@@ -2128,6 +2128,17 @@ const [showLogoPopup, setShowLogoPopup] = useState(false);
         >
           ছাদ/ঢালাই
         </button>
+            <button
+  type="button"
+  onClick={() => setCalcTab("column")}
+  className={`flex-1 py-1.5 rounded-lg text-xs font-bold transition-all ${
+    calcTab === "column"
+      ? "bg-emerald-600 text-white"
+      : "bg-slate-100 text-slate-600"
+  }`}
+>
+  কলাম/বিম
+</button>
       </div>
       <div className="grid grid-cols-2 gap-2">
         <div>
